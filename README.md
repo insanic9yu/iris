@@ -9,10 +9,9 @@ Iris gives you the simplicity of a console and the freedom of a PC, right in you
 
 [![CI](https://github.com/insanic9yu/iris/actions/workflows/ci.yml/badge.svg)](https://github.com/insanic9yu/iris/actions/workflows/ci.yml)
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
-[![Discord](https://img.shields.io/badge/Discord-join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/8JSqBnXFRJ)
 ![Platform: Windows](https://img.shields.io/badge/platform-Windows-0078D6?logo=windows&logoColor=white)
 
-[Why Iris](#why-i-made-iris) · [Features](#features) · [Screenshots](#screenshots) · [Getting started](#getting-started) · [User guide](docs/GUIDE.md) · [Help wanted](#help-wanted) · [Discord](https://discord.gg/8JSqBnXFRJ)
+[Why Iris](#why-i-made-iris) · [Features](#features) · [Screenshots](#screenshots) · [Getting started](#getting-started) · [User guide](docs/GUIDE.md) · [Help wanted](#help-wanted)
 
 <img src="docs/images/home.jpg" alt="The Iris home screen" width="900">
 
@@ -98,14 +97,14 @@ Then sign in to Steam under **Profile** (top right) to see your friends, your wi
 
 Iris is early, and I'm looking for:
 
-- **Testers.** Especially if you have a Windows handheld (ROG Ally, Legion Go, MSI Claw), Windows 10, or Windows in a language other than German, because that is what I can't test myself. Install it, use it, and tell me what breaks, in a [GitHub issue](https://github.com/insanic9yu/iris/issues) or on [Discord](https://discord.gg/8JSqBnXFRJ).
+- **Testers.** Especially if you have a Windows handheld (ROG Ally, Legion Go, MSI Claw), Windows 10, or Windows in a language other than German, because that is what I can't test myself. Install it, use it, and tell me what breaks, in a [GitHub issue](https://github.com/insanic9yu/iris/issues).
 - **Developers.** Iris is plain JavaScript in Electron, no framework. New stores and services go in as modules, and the itch.io module is a small, complete example to start from. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 What is planned and where help is needed most: see the **[roadmap](ROADMAP.md)**.
 
 ## How Iris is made
 
-I build Iris with a lot of help from an AI coding assistant (Claude Code), which is why it shows up as co-author in the commits. I have a lot of experience in backend programming myself, but frontend development was never my thing, so for the frontend I rely on Claude to turn my vision of it into code. Claude helps with the backend too, but there I know what the code does and steer it myself. The idea, the design, the decisions about what goes in and the testing on real hardware are mine. Every change goes through the same checks: automated tests, lint, and a screenshot comparison of the whole UI.
+I build Iris with a lot of help from an AI coding assistant (Claude Code). I have a lot of experience in backend programming myself, but frontend development was never my thing, so for the frontend I rely on Claude to turn my vision of it into code. Claude helps with the backend too, but there I know what the code does and steer it myself. The idea, the design, the decisions about what goes in and the testing on real hardware are mine. Every change goes through the same checks: automated tests, lint, and a screenshot comparison of the whole UI.
 
 ## Documentation
 
@@ -119,10 +118,9 @@ I build Iris with a lot of help from an AI coding assistant (Claude Code), which
 
 ## Community
 
-- **Discord:** [discord.gg/8JSqBnXFRJ](https://discord.gg/8JSqBnXFRJ), for questions, help, screenshots and ideas.
-- **Bugs and feature requests:** [GitHub issues](https://github.com/insanic9yu/iris/issues), so they stay findable.
+- **Questions, bugs and feature requests:** [GitHub issues](https://github.com/insanic9yu/iris/issues), so they stay findable.
 - **Contributing:** see [CONTRIBUTING.md](CONTRIBUTING.md).
-- **Security problems:** privately, see [SECURITY.md](SECURITY.md), never in public issues or on Discord.
+- **Security problems:** privately, see [SECURITY.md](SECURITY.md), never in public issues.
 
 ## License
 

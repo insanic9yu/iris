@@ -1,6 +1,6 @@
 # Roadmap
 
-Where Iris is going. There are no dates here on purpose: Iris is a side project, and things are done when they are done. Points marked **help wanted** are good places to join in. Ask on [Discord](https://discord.gg/8JSqBnXFRJ) or in an issue before you start on a big one, so nobody works on the same thing twice.
+Where Iris is going. There are no dates here on purpose: Iris is a side project, and things are done when they are done. Points marked **help wanted** are good places to join in. Ask in an [issue](https://github.com/insanic9yu/iris/issues) before you start on a big one, so nobody works on the same thing twice.
 
 ## Now
 

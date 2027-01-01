@@ -9,7 +9,7 @@ Iris runs with access to your games and accounts. Some parts deserve special car
 
 ## Reporting a vulnerability
 
-**Please do not report security problems in public issues or on Discord.**
+**Please do not report security problems in public issues.**
 
 Use GitHub's private reporting instead: open the repository's **Security** tab and choose **Report a vulnerability**. Only the maintainers can see the report.
 

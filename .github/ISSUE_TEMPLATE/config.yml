@@ -1,8 +1,5 @@
-blank_issues_enabled: false
+blank_issues_enabled: true
 contact_links:
-  - name: Questions and help on Discord
-    url: https://discord.gg/8JSqBnXFRJ
-    about: For questions, help with setup and chatting about ideas. Bugs and feature requests please here on GitHub.
   - name: Report a security problem
     url: https://github.com/insanic9yu/iris/security/advisories/new
     about: Privately, never in a public issue. See SECURITY.md.

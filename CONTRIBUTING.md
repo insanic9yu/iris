@@ -2,7 +2,7 @@
 
 Thanks for helping! Iris is a console-style launcher for Windows PCs, built with Electron and plain JavaScript (no framework). This page tells you how to set it up, what the rules are and how to send a change.
 
-Questions and ideas are welcome on our Discord server (see [Community](README.md#community)). Bugs and feature requests belong in [GitHub issues](https://github.com/insanic9yu/iris/issues), so they stay findable.
+Questions, ideas, bugs and feature requests belong in [GitHub issues](https://github.com/insanic9yu/iris/issues), so they stay findable.
 
 ## Setting up
 
@@ -66,4 +66,4 @@ By contributing, you agree that your contribution is licensed under the [GPL-3.0
 
 ## Reporting security problems
 
-Not in public issues or on Discord. See [SECURITY.md](SECURITY.md).
+Not in public issues. See [SECURITY.md](SECURITY.md).
