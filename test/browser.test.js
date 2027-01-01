@@ -5,8 +5,8 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { EventEmitter } = require('events');
-const B = require('../browser');
-const { rank } = require('../browser-preload');
+const B = require('../main/browser');
+const { rank } = require('../main/browser-preload');
 
 test('safeName: no path, no forbidden characters', () => {
   assert.strictEqual(B.safeName('..\\..\\Windows\\evil.exe'), 'evil.exe');

@@ -1,8 +1,8 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const os = require('os');
-const { pbVarint, pbParse } = require('../modules/steam-online/pb');
-const remote = require('../modules/steam-online/steam-remote');
+const { pbVarint, pbParse } = require('../main/modules/steam-online/pb');
+const remote = require('../main/modules/steam-online/steam-remote');
 
 // Field with a length prefix (bytes/string), field numbers < 16
 const pbBytes = (f, b) => Buffer.concat([Buffer.from([(f << 3) | 2, b.length]), b]);

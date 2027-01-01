@@ -5,7 +5,7 @@ const crypto = require('crypto');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const S = require('../modules/spotify/spotify');
+const S = require('../main/modules/spotify/spotify');
 
 const seal = { isEncryptionAvailable: () => true, encryptString: s => Buffer.from('x' + s), decryptString: b => b.toString().slice(1) };
 const CID = '0123456789abcdef0123456789abcdef';

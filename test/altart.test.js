@@ -4,7 +4,7 @@ const assert = require('node:assert');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const art = require('../modules/altstore/altart');
+const art = require('../main/modules/altstore/altart');
 
 test('altart: clean titles, only take similar matches, remember the result (failure too)', async () => {
   assert.strictEqual(art.clean('Cyberpunk 2077 v2.1 [FitGirl Repack] + DLC'), 'Cyberpunk 2077');

@@ -3,7 +3,7 @@ const assert = require('node:assert');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const PG = require('../popup-guard');
+const PG = require('../main/popup-guard');
 
 test('without a running helper: arm reports it in the log and does not throw', () => {
   const logs = [];
@@ -15,7 +15,7 @@ test(
   'with the Rust helper: arm sends "popup <names>", messages land in the log, also after a restart of the helper',
   { timeout: 20000 },
   async () => {
-    const G = require('../guide');
+    const G = require('../main/guide');
     const sleep = ms => new Promise(r => setTimeout(r, ms));
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'iris-pg-helper-'));
     const got = path.join(dir, 'got.txt'),

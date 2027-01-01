@@ -1,7 +1,7 @@
 // linkcheck.js: detect private addresses, only https without local targets, allowed download addresses.
 const test = require('node:test');
 const assert = require('node:assert');
-const L = require('../linkcheck');
+const L = require('../main/linkcheck');
 
 test('private and local addresses are detected', () => {
   for (const ip of [

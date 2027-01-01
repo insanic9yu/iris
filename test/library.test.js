@@ -6,8 +6,8 @@ const os = require('os');
 const path = require('path');
 
 function freshLibrary(dir) {
-  delete require.cache[require.resolve('../library')];
-  const lib = require('../library');
+  delete require.cache[require.resolve('../main/library')];
+  const lib = require('../main/library');
   lib.init(dir);
   return lib;
 }

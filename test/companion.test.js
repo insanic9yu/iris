@@ -6,7 +6,7 @@ const http = require('node:http');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { create } = require('../companion');
+const { create } = require('../main/companion');
 
 let comp = null,
   port = 0,

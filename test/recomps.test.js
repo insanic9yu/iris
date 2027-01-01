@@ -4,7 +4,7 @@ const assert = require('node:assert');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const R = require('../modules/recomps/recomps');
+const R = require('../main/modules/recomps/recomps');
 
 const SAMPLE = fs.readFileSync(path.join(__dirname, 'fixtures', 'recomp-catalog-sample.json'), 'utf8');
 const byId = (cat, id) => cat.apps.find(a => a.id === id);
@@ -290,7 +290,7 @@ test('the player\'s copy: flag → "--rom <file>" at launch; folder → the file
 });
 
 test('images: a SteamGridDB match with fitting year and name beats place 1', () => {
-  const { pickMatch } = require('../artwork');
+  const { pickMatch } = require('../main/artwork');
   const y = yr => Date.UTC(yr, 5, 1) / 1000;
   const list = [
     { id: 1, name: 'Silent Hill', release_date: y(2006) },

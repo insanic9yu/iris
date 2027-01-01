@@ -60,7 +60,7 @@ function createWindow() {
     fullscreen: true,
     autoHideMenuBar: true,
     backgroundColor: '#0C1729',
-    icon: path.join(__dirname, 'src', 'icon.png'),
+    icon: path.join(__dirname, '..', 'src', 'icon.png'),
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
@@ -75,7 +75,7 @@ function createWindow() {
   for (const e of ['blur', 'minimize']) win.on(e, () => gameHold.left());
   win.setMenuBarVisibility(false); // never show the menu bar (File/Edit/…) – the Alt hint on focusing would show it otherwise
   win.removeMenu();
-  win.loadFile(path.join(__dirname, 'src', 'index.html'));
+  win.loadFile(path.join(__dirname, '..', 'src', 'index.html'));
 }
 
 // Bring Iris to the front – even over a running game

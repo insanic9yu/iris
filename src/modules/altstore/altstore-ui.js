@@ -1,6 +1,6 @@
 // Module Altstore in the Iris UI: tile in the store list, TorBox entries in the Downloads row (with unpacking
 // and installing), rows under Settings → Stores. The store itself is in altstore-view.js (K.views.altstore, downloader texts
-// irisAltDl), the key dialog in torbox-key.js, the main process part in modules/altstore/. Connected through Iris.mods
+// irisAltDl), the key dialog in torbox-key.js, the main process part in main/modules/altstore/. Connected through Iris.mods
 // (util.js); formerly in store-hub.js, downloads.js and settings.js. Loads after itch-ui.js: its rows in Settings → Stores
 // come after those of itch.io, right before "Downloads folder" and "Clear downloads" of the core.
 (function () {

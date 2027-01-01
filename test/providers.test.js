@@ -4,7 +4,7 @@ const assert = require('node:assert');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const P = require('../providers');
+const P = require('../main/providers');
 
 test('modules: activate, errors stay with the one module, start/stop, Steam online, Altstore, Discord, Spotify, itch.io and Recomps register their commands', () => {
   const logs = [],

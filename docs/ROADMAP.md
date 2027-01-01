@@ -16,5 +16,5 @@ Where Iris is going. There are no dates here on purpose: Iris is a side project,
 
 Things that would fit Iris but are not planned yet. If you want one of them, say so, or build it.
 
-- **More launchers as modules**, such as the EA app, Battle.net or Amazon Games. **Help wanted**: the itch.io module is a small, complete example of how a module works, see [CONTRIBUTING.md](CONTRIBUTING.md).
+- **More launchers as modules**, such as the EA app, Battle.net or Amazon Games. **Help wanted**: the itch.io module is a small, complete example of how a module works, see [CONTRIBUTING.md](../.github/CONTRIBUTING.md).
 - **Recomps:** apply the game settings from the catalog (`boot.settings`), so recomps start with the recommended setup.

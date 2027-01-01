@@ -42,7 +42,7 @@ function useWay(fn) {
 function helperPath() {
   const list = [];
   if (process.resourcesPath) list.push(path.join(process.resourcesPath, 'iris-helper.exe'));
-  list.push(path.join(__dirname, 'helper', 'target', 'release', 'iris-helper.exe'));
+  list.push(path.join(__dirname, '..', 'helper', 'target', 'release', 'iris-helper.exe'));
   return (
     list.find(f => {
       try {

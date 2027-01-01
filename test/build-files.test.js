@@ -1,4 +1,4 @@
-// Installer: every file the main process loads (from main.js and preload.js) must be listed in package.json → build.files,
+// Installer: every file the main process loads (from main/main.js and main/preload.js) must be listed in package.json → build.files,
 // otherwise it is missing from the finished app (npm start does not notice).
 const test = require('node:test');
 const assert = require('node:assert');
@@ -22,8 +22,8 @@ test('all own main process files loaded by require are listed in build.files', (
       if (fs.existsSync(path.join(ROOT, next))) visit(next);
     }
   };
-  visit('main.js');
-  visit('preload.js');
+  visit('main/main.js');
+  visit('main/preload.js');
   assert.ok(seen.size > 20, 'dependencies found: ' + seen.size);
   assert.deepStrictEqual(missing, []);
 });

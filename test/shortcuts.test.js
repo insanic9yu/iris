@@ -4,7 +4,7 @@ const assert = require('node:assert');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const S = require('../shortcuts');
+const S = require('../main/shortcuts');
 
 test('parameters of the shortcut to exactly this .exe; quotes stay together; other targets do not count', () => {
   assert.deepStrictEqual(S.splitArgs(' -savetouserdir  -lang "de DE" '), ['-savetouserdir', '-lang', 'de DE']);

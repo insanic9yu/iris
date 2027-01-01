@@ -1,7 +1,7 @@
 // pb.js: protobuf kit for the Steam remote control (ClientComm)
 const test = require('node:test');
 const assert = require('node:assert');
-const { pbVarint, pbParse } = require('../modules/steam-online/pb');
+const { pbVarint, pbParse } = require('../main/modules/steam-online/pb');
 
 test('pbVarint encodes field number and value (known bytes)', () => {
   assert.strictEqual(pbVarint(1, 730).toString('hex'), '08da05'); // field 1, 730 = 0xDA 0x05

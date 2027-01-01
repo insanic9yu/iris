@@ -1,11 +1,11 @@
-// Iris Apps (modules/apps/apps.js): reading the catalog, what it may name, install and remove with fake download and installer.
+// Iris Apps (main/modules/apps/apps.js): reading the catalog, what it may name, install and remove with fake download and installer.
 const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const crypto = require('crypto');
-const A = require('../modules/apps/apps');
+const A = require('../main/modules/apps/apps');
 
 const SAMPLE = fs.readFileSync(path.join(__dirname, 'fixtures', 'apps-catalog.json'), 'utf8');
 const BASE = 'https://raw.githubusercontent.com/insanic9yu/iris-apps/main/catalog.json';

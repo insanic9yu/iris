@@ -4,9 +4,9 @@ const assert = require('node:assert');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const store = require('../store');
-const artwork = require('../artwork');
-const sysinfo = require('../sysinfo');
+const store = require('../main/store');
+const artwork = require('../main/artwork');
+const sysinfo = require('../main/sysinfo');
 
 // ---------- store.js ----------
 test('store.clean removes ®, ™, © and double spaces', () => {

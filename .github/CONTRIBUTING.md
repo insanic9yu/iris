@@ -44,12 +44,12 @@ If you added or removed an IPC command, run `npm run channels`.
 ## Rules for the code
 
 - **English only** in code, comments, docs and commit messages. The few German strings left are functional (they match German Windows or game texts) and are marked as such.
-- **Read [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) first.** It describes the structure, the IPC interface and how the UI files share names (`Iris.*`).
+- **Read [docs/DEVELOPMENT.md](../docs/DEVELOPMENT.md) first.** It describes the structure, the IPC interface and how the UI files share names (`Iris.*`).
 - **New stores, downloaders or services go in as modules**, not into the core:
   - main process: `modules/<id>/index.js`, registered in `providers.js`;
   - UI: `src/modules/<id>/`, hooked in through `Iris.mods` (the hooks are listed in DEVELOPMENT.md).
 
-  Look at `modules/itch/` and `src/modules/itch/` for a small, complete example.
+  Look at `main/modules/itch/` and `src/modules/itch/` for a small, complete example.
 - **Don't remove existing features** as a side effect of a refactor. If something seems unused, ask in the issue or the pull request.
 - **Keep changes focused:** one topic per pull request. A refactor that only moves code should say so and should not change behavior.
 - **Security:** new addresses Iris may open must go into the allow lists (DEVELOPMENT.md, "Allowed addresses"). Secrets and tokens are only stored through `safeStorage` and never logged.
@@ -62,7 +62,7 @@ If you added or removed an IPC command, run `npm run channels`.
 3. Run the checks above.
 4. Open a pull request and fill in the template.
 
-By contributing, you agree that your contribution is licensed under the [GPL-3.0](LICENSE), like the rest of Iris.
+By contributing, you agree that your contribution is licensed under the [GPL-3.0](../LICENSE), like the rest of Iris.
 
 ## Reporting security problems
 

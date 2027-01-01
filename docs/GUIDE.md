@@ -36,7 +36,7 @@ npm start
 - Dependencies: `steam-user`, `steam-session` (Steam sign-in), `qrcode` (QR codes), `@ghostery/adblocker-electron` (ad blocker in the Iris browser), dev: `electron`, `electron-builder`, `eslint`, `globals`, `prettier`.
 - For the Rust helpers (`helper/`): Rust with `cargo`. `build.bat` does everything in one go (npm install, build the helpers, tests, installer; `build.bat notest` skips the tests).
 - Checks: `npm test` (automated tests), `npm run lint` (finds typos in names), `npm run format` (consistent style via Prettier) and `node_modules/.bin/electron tools/shot.js` (screenshot test of the UI, see the [developer docs](DEVELOPMENT.md#11-testing-and-debugging)).
-- After changes to **`main.js`** or other files in the main folder, Iris must be **fully quit and restarted**. Changes in the `src/` folder also take effect after reloading the window.
+- After changes to files in the `main/` folder, Iris must be **fully quit and restarted**. Changes in the `src/` folder also take effect after reloading the window.
 - Only one instance runs. A second start brings the existing window to the front.
 - Iris runs mainly on **Windows**. Parts (game detection for Epic, GOG, Ubisoft, Xbox, process tree, shutdown) are Windows-specific; on Linux, Steam detection and the basic features work.
 
@@ -104,7 +104,7 @@ Y (options) on a Steam game:
 - **When it is installed:** *Uninstall game* (deletes the game files from the PC, press A twice). While Steam works, the card shows "…"; afterwards the game is back among the not installed ones.
 - Epic, GOG and other stores are not affected.
 
-### Recomps (`modules/recomps/`, `src/modules/recomps/`)
+### Recomps (`main/modules/recomps/`, `src/modules/recomps/`)
 Native PC versions of console games (recomps, decomps, ports) directly in Iris: list, install, update, start. **Stores → Recomps**.
 - **Catalog:** `https://recomplauncher.com/pc-catalog.json` (the stripped-down `pc-catalog-web.json` is no good for installing; not an officially documented API, so it is read defensively: fields are checked, `catalogVersion` is compared). Iris asks at most once per hour (**Y → Refresh** right away) and stores it as `recomps-catalog.json`; without a network the stored state applies. The source is shown on the page and in every detail view.
 - **Only "Easy Setup":** a launch .exe, Windows download as .zip, no setup/script (a preparation step only from a `launcher` recipe, see below), at most one file or folder as your own copy, no multiple discs/keys/BIOS. Iris reads the launch data from the catalog's `boot` field, or else from its `launcher` recipe (start program, arguments, which file or folder you bring; not recipes with environment variables). State of the catalog on 2026-12-05: 577 of 2391 games. The filter is `easyReason()` in `recomps.js` (it says for every game why it is left out).
@@ -118,7 +118,7 @@ Native PC versions of console games (recomps, decomps, ports) directly in Iris: 
 - **Images:** from SteamGridDB (key from Settings) through the library's image chain, searched by the name of the original game; with several matches the release year from IGDB (`about.released`) decides. Without a match: cover from the catalog, otherwise a placeholder.
 - The old integration with the RecompLauncher app has been removed; library entries that started via `RecompLauncher.exe` are removed by Iris on the next scan.
 
-### Iris Apps (`modules/apps/`, `src/modules/apps/`)
+### Iris Apps (`main/modules/apps/`, `src/modules/apps/`)
 A small, curated store of open source apps that work fully with a controller (for example YouTube or Twitch clients for the TV). **Stores → Apps → Iris Apps**, or **Library → Apps → Get more apps**.
 - **Catalog:** `catalog.json` in the repository `insanic9yu/iris-apps` on GitHub. Iris asks at most once per hour (**Y → Refresh the list** right away) and stores it as `apps-catalog.json`; without a network the stored state applies. Only apps that meet the rules of that repository get in: open source, full controller support, an official Windows installer in the project's own GitHub release.
 - **Page:** wide tiles in the color of each app, tabs **All, Installed** and one per category (*Video, Music, Streaming, Social, Tools*; only those with apps), **LT / RT** switches. **A** opens the detail page: **Install**, later **Open**, **Update to …** (when the catalog has a newer version), **Uninstall** (press A twice) and **Project page** (the GitHub page in the Iris browser).
@@ -141,7 +141,7 @@ Steam areas (see [Steam integration](#9-steam-integration)): store with wishlist
 
 **Stores** is a hub for all stores (`store-hub.js`): large tiles for **Steam**, **Altstore**, **itch.io** and **Recomps**, below them the row **Apps** with a wide tile for **Iris Apps** (apps are not games, so they have their own row). **A** opens the store, **B** at the start of a store leads back to the list, **B** in the list to Home. What "Stores" shows when opened is set in **Settings → Stores → Stores opens**: the last visited store (default) or always the list.
 
-**itch.io store** (`modules/itch/`, `src/modules/itch/`): indie games for Windows from itch.io's public RSS feeds, tabs **Popular, Top rated, New & popular, Free, On sale, Installed, Search**. **A** opens the detail page with **Install** (for paid games only if you bought them on itch.io), **Open on itch.io**, later **Open game folder** and **Uninstall**.
+**itch.io store** (`main/modules/itch/`, `src/modules/itch/`): indie games for Windows from itch.io's public RSS feeds, tabs **Popular, Top rated, New & popular, Free, On sale, Installed, Search**. **A** opens the detail page with **Install** (for paid games only if you bought them on itch.io), **Open on itch.io**, later **Open game folder** and **Uninstall**.
 - Installing needs an **itch.io API key** (itch.io → Settings → API keys; in Iris under **Settings → Stores → itch.io** or on the first install). It is stored encrypted and only goes to itch.io.
 - Flow: game ID (`data.json`) → the game's uploads → a fitting Windows upload (no soundtracks/demos if the full version exists, 64 bit preferred) → download to `Downloads\Iris\itch` → unpack to `C:\Games\itch\<name>` → the game `.exe` goes into the library with the source **itch.io**. Games with their own setup are not installed by Iris (then **Open on itch.io**).
 - While downloading Iris shows **speed and remaining time**; if the connection drops, Iris resumes by itself (see *Robust download* in the Altstore). If an attempt still fails, what was started stays and **Install** continues there. Iris reports too little disk space before the download.
@@ -150,9 +150,9 @@ Steam areas (see [Steam integration](#9-steam-integration)): store with wishlist
 - **Covers:** installed itch.io games get the itch.io cover first in the library (banners still from SteamGridDB); **Settings → Stores → itch.io covers** reverses that (SteamGridDB first, itch.io as a fallback). Without a SteamGridDB key there is always the itch.io cover. Under **Edit game → Cover** the itch.io cover comes first in the choice (`artwork.setFallback`).
 - Uninstalling deletes the game folder (only below `C:\Games\itch`) and removes the game from the library; no admin rights needed.
 
-**Recomps** (`modules/recomps/`, `src/modules/recomps/`): list, install and start recomps (native PC versions of console games) directly in Iris; see the section *Recomps*.
+**Recomps** (`main/modules/recomps/`, `src/modules/recomps/`): list, install and start recomps (native PC versions of console games) directly in Iris; see the section *Recomps*.
 
-**Iris Apps** (`modules/apps/`, `src/modules/apps/`): open source apps that work with a controller, installed with their official installer; see the section *Iris Apps*.
+**Iris Apps** (`main/modules/apps/`, `src/modules/apps/`): open source apps that work with a controller, installed with their official installer; see the section *Iris Apps*.
 
 **Steam, Altstore and itch.io** are laid out like Recomps: tabs at the top, an **info line** for the selected entry and a grid of covers (eight per row, two rows), button hints at the bottom right. The description of a game is on its detail page.
 
@@ -173,8 +173,8 @@ Steam areas (see [Steam integration](#9-steam-integration)): store with wishlist
 - **Friend status:** Steam only sends data about your friends (who is online, what they play) if you are not "Offline" yourself. So after sign-in Iris automatically sets **the same status your account has** right now (nothing changes for your friends). If Steam runs nowhere and the account is offline, Iris goes online **invisibly**: friends keep seeing you as offline, but you see their status. If you choose *Offline* in Iris yourself, Iris shows no friend status anymore.
 - **Changing the status:** **X** (or the "Change status" button in the header, or **Y → Set status…**) opens the choice **Online, Away, Busy, Invisible, Offline**. The status applies to your whole Steam account, so also to the Steam client on the PC, until something else is chosen there (or in Iris). *Invisible* shows you as offline to friends, but you still see everything.
 
-### Altstore: downloader and install (`modules/altstore/`: `torbox.js`, `repack.js`)
-What is special about a source (e.g. for FitGirl the setup names, the name from the folder and skipping QuickSFV) is in a recipe under `modules/altstore/installers/` (developer docs, "Install recipes").
+### Altstore: downloader and install (`main/modules/altstore/`: `torbox.js`, `repack.js`)
+What is special about a source (e.g. for FitGirl the setup names, the name from the folder and skipping QuickSFV) is in a recipe under `main/modules/altstore/installers/` (developer docs, "Install recipes").
 Entries from the Altstore go to your TorBox account via **Send to TorBox**; the **Downloader** tab shows the progress and loads finished downloads to `Downloads\Iris`.
 - **Automatically to the PC:** whatever you send to TorBox, Iris downloads by itself as soon as TorBox is done (Iris asks every 20 seconds in the background, also after a restart). Meanwhile the downloader shows *… · saves to this PC when done*.
 - **Robust download** (`dl.js`, also for itch.io): if the connection drops, Iris tries again up to five times (after 2, 4, 8, 15, 30 seconds, each time with a fresh link) and **resumes where it stopped** instead of starting over. A started download also survives a restart of Iris (it then shows as *Paused*, **A** continues). Beforehand Iris checks whether enough **disk space** is free (twice the size for ZIPs, for unpacking). The downloader shows **speed and remaining time**.
@@ -218,7 +218,7 @@ The **categories** are on the left, the settings of the selected category on the
 | Sound | UI sounds, UI sound volume, Menu music |
 | Library & Games | Search programs, add your own program (.exe or shortcut), restore hidden games (with count) |
 | Steam & Artwork | Sign in to/out of the Steam account (shows the name), set/change/remove the SteamGridDB key |
-| Stores | **General:** *Stores opens* (last visited store or the store list). **itch.io:** API key, *Controller games only*, *Covers* (itch.io or SteamGridDB covers first). **Altstore:** installed scrapers (modules in the `scrapers` folder that provide the entries; contract at the top of `modules/altstore/scrapers.js`, example `modules/altstore/scrapers/fitgirl.js`), TorBox key, open the download folder (`Downloads\Iris`), *Clear downloads* |
+| Stores | **General:** *Stores opens* (last visited store or the store list). **itch.io:** API key, *Controller games only*, *Covers* (itch.io or SteamGridDB covers first). **Altstore:** installed scrapers (modules in the `scrapers` folder that provide the entries; contract at the top of `main/modules/altstore/scrapers.js`, example `main/modules/altstore/scrapers/fitgirl.js`), TorBox key, open the download folder (`Downloads\Iris`), *Clear downloads* |
 | Browser | *Ad blocker* (with the number of blocked requests), *Clear browser data* |
 | PhoneLink | Status (paired and connected phones), address, QR code to connect, forget all phones |
 | Discord | Status, *Voice chat* (set up or open the overlay), *Forget Discord* |
@@ -350,7 +350,7 @@ File `src/osk.js`. It opens when a text field gets the focus **and** the control
 
 ## 9. Steam integration
 
-Module `modules/steam-online/` (main process; `steam.js` for the account, `store.js` in the core for store data). Detecting installed Steam games is part of the core (`scanner.js`). Iris uses the public Steam interfaces via `steam-session` and `steam-user`, **not** the Steam client itself for sign-in and data.
+Module `main/modules/steam-online/` (main process; `steam.js` for the account, `store.js` in the core for store data). Detecting installed Steam games is part of the core (`scanner.js`). Iris uses the public Steam interfaces via `steam-session` and `steam-user`, **not** the Steam client itself for sign-in and data.
 
 - **Sign-in** under *Profile*: via **QR code** (confirm in the Steam Mobile app). There is no username and password input in Iris. The token is stored encrypted with Electron's `safeStorage` (Windows user account) in the data folder.
 - **Friends**: list with status and game activity.
@@ -389,7 +389,7 @@ The client secret and access token are stored encrypted with `safeStorage` in th
 
 If Discord is not running, the overlay shows that; Iris is unaffected. After a Discord restart Iris reconnects by itself (a quiet attempt every 30 s).
 
-### Spotify (`modules/spotify/`, `src/modules/spotify/`)
+### Spotify (`main/modules/spotify/`, `src/modules/spotify/`)
 Iris shows what plays on your Spotify account and controls it with the controller, through the **Spotify Web API**. Controlling only works with **Premium**; with Spotify Free Iris only displays.
 - **Guide menu:** the area **Music** (section 5) with a card showing cover, title, artist and progress; **X** play/pause and **LT/RT** volume in steps of 10 from every area, next and previous track as entries (previous: after 3 seconds it jumps to the start of the track, as in Spotify). Also in the overlay over the running game.
 - **Top bar:** while Iris knows a track, it is shown at the top left, before the navigation (the cover spins, green bars while it plays). Can be turned off under **Settings → Spotify → Now playing in the top bar**.
@@ -524,66 +524,68 @@ The project folder only contains program code.
 
 ```
 Iris/
-├─ main.js           Main process: window, Guide/overlay, power menu, shortcuts;
-│                    connects the building blocks
-├─ launcher.js       Start, watch and quit games, process tree, play time
-├─ ipc-library.js    IPC commands of the library (search, add, edit games)
-├─ ipc-art.js        IPC commands for covers & banners, hue
-├─ ipc-downloads.js  IPC commands for installed games (uninstall), download folder, run as administrator
-├─ ipc-files.js      IPC commands of the file manager, show folders
-├─ ipc-browser.js    IPC commands of the Iris browser and the clipboard
-├─ ipc-remote.js     Phone remote (server, pairing)
-├─ preload.js        Bridge UI ⇄ main process (invoke / listen)
-├─ game-hold.js      When the game stays paused while you are in Iris
-├─ audio-loopback.js Lets the window hear the sound of the PC (Spotify visualizer)
-├─ userdata.js       Set the data folder, take over the old folder
-├─ limits.js         Times and limits in one place (intervals, timeouts)
+├─ main/             Main process
+│  ├─ main.js           Main process: window, Guide/overlay, power menu, shortcuts;
+│  │                    connects the building blocks
+│  ├─ launcher.js       Start, watch and quit games, process tree, play time
+│  ├─ ipc-library.js    IPC commands of the library (search, add, edit games)
+│  ├─ ipc-art.js        IPC commands for covers & banners, hue
+│  ├─ ipc-downloads.js  IPC commands for installed games (uninstall), download folder, run as administrator
+│  ├─ ipc-files.js      IPC commands of the file manager, show folders
+│  ├─ ipc-browser.js    IPC commands of the Iris browser and the clipboard
+│  ├─ ipc-remote.js     Phone remote (server, pairing)
+│  ├─ preload.js        Bridge UI ⇄ main process (invoke / listen)
+│  ├─ game-hold.js      When the game stays paused while you are in Iris
+│  ├─ audio-loopback.js Lets the window hear the sound of the PC (Spotify visualizer)
+│  ├─ userdata.js       Set the data folder, take over the old folder
+│  ├─ limits.js         Times and limits in one place (intervals, timeouts)
+│  │
+│  │  Games and library
+│  ├─ providers.js      Provider list: parts with the same task (e.g. the scanners) behind one interface
+│  ├─ scanner.js        Detects installed games (Steam, Epic, GOG, Ubisoft, Xbox)
+│  ├─ library.js        Library: detected + own games, changes, play time
+│  ├─ programs.js       Finds more programs/games to add
+│  ├─ shortcuts.js      Takes launch parameters from Windows shortcuts
+│  ├─ admin.js          "Run as administrator" per game (RUNASADMIN)
+│  ├─ processes.js      Process list, process tree, quitting games with their child processes
+│  ├─ artwork.js        Covers and banners (SteamGridDB, own images, hue)
+│  │
+│  │  Guide, overlay, system integration
+│  ├─ guide.js          System-wide Guide button, focus, freezing (starts helper/)
+│  ├─ overlay-window.js Overlay window over the game (guide and power menu)
+│  ├─ popup-guard.js    Guard against Steam's "Game starting…" window
+│  ├─ modules/altstore/ Module Altstore: scrapers (scrapers.js, scraper-host.js, scrapers/ e.g. fitgirl.js; isolated process),
+│  │                    covers (altart.js), TorBox (torbox.js), unpack repacks and install them silently (repack.js),
+│  │                    install recipes (installers/), IPC commands (index.js)
+│  ├─ modules/discord/  Module Discord: connection to the local client (discord.js, Local RPC), IPC commands (index.js)
+│  ├─ modules/spotify/  Module Spotify: connection via the Web API (spotify.js) and its IPC commands (index.js)
+│  ├─ modules/recomps/  Module Recomps: native PC versions of console games (recomps.js), IPC commands (index.js)
+│  ├─ modules/apps/     Module Iris Apps: catalog and silent install of open source apps (apps.js), IPC commands (index.js)
+│  ├─ modules/itch/     Module itch.io: browse (RSS), install, uninstall (itch.js), IPC commands (index.js)
+│  ├─ files.js          File manager: list, copy, move, recycle bin
+│  ├─ companion.js      PhoneLink web server (pairing, commands, events)
+│  ├─ sysinfo.js        CPU/RAM/GPU and process list for the phone
+│  │
+│  │  Steam
+│  ├─ store.js          Steam store data and image addresses (also used by the Altstore and the phone)
+│  ├─ modules/steam-online/  Module Steam online: sign-in, friends, owned games, wishlist (steam.js),
+│  │                    install, pause, cancel, uninstall Steam games (installs.js; first via the remote control,
+│  │                    otherwise Steam's own dialog), remote control of this PC ("ClientComm", steam-remote.js,
+│  │                    protobuf kit pb.js), pending updates (steam-updates.js), IPC commands (index.js)
+│  │
+│  │  More stores and downloads
+│  ├─ install-kit.js    Shared by installs from downloads: unpack, names, find the game .exe
+│  ├─ elevate.js        Jobs with admin rights via iris-elevate.exe (setup, uninstall, end, run as administrator)
+│  ├─ dl.js             Shared file download (resume, retry)
+│  ├─ linkcheck.js      Check addresses (only allowed targets, no local addresses)
+│  ├─ net.js            Network requests with a time limit (fetchT)
+│  │
+│  │  Browser
+│  ├─ browser.js        Iris browser, main process part (own storage, ad blocker)
+│  └─ browser-preload.js Runs in every web page: controller use ("jump navigation")
 │
-│  Games and library
-├─ providers.js      Provider list: parts with the same task (e.g. the scanners) behind one interface
-├─ scanner.js        Detects installed games (Steam, Epic, GOG, Ubisoft, Xbox)
-├─ library.js        Library: detected + own games, changes, play time
-├─ programs.js       Finds more programs/games to add
-├─ shortcuts.js      Takes launch parameters from Windows shortcuts
-├─ admin.js          "Run as administrator" per game (RUNASADMIN)
-├─ processes.js      Process list, process tree, quitting games with their child processes
-├─ artwork.js        Covers and banners (SteamGridDB, own images, hue)
-│
-│  Guide, overlay, system integration
-├─ guide.js          System-wide Guide button, focus, freezing (starts helper/)
 ├─ helper/           Rust: iris-helper.exe and iris-elevate.exe (admin tasks), ps/ = setup scripts embedded by iris-elevate.exe
 │                    (Cargo project; build output in helper/target, not in Git)
-├─ overlay-window.js Overlay window over the game (guide and power menu)
-├─ popup-guard.js    Guard against Steam's "Game starting…" window
-├─ modules/altstore/ Module Altstore: scrapers (scrapers.js, scraper-host.js, scrapers/ e.g. fitgirl.js; isolated process),
-│                    covers (altart.js), TorBox (torbox.js), unpack repacks and install them silently (repack.js),
-│                    install recipes (installers/), IPC commands (index.js)
-├─ modules/discord/  Module Discord: connection to the local client (discord.js, Local RPC), IPC commands (index.js)
-├─ modules/spotify/  Module Spotify: connection via the Web API (spotify.js) and its IPC commands (index.js)
-├─ modules/recomps/  Module Recomps: native PC versions of console games (recomps.js), IPC commands (index.js)
-├─ modules/apps/     Module Iris Apps: catalog and silent install of open source apps (apps.js), IPC commands (index.js)
-├─ modules/itch/     Module itch.io: browse (RSS), install, uninstall (itch.js), IPC commands (index.js)
-├─ files.js          File manager: list, copy, move, recycle bin
-├─ companion.js      PhoneLink web server (pairing, commands, events)
-├─ sysinfo.js        CPU/RAM/GPU and process list for the phone
-│
-│  Steam
-├─ store.js          Steam store data and image addresses (also used by the Altstore and the phone)
-├─ modules/steam-online/  Module Steam online: sign-in, friends, owned games, wishlist (steam.js),
-│                    install, pause, cancel, uninstall Steam games (installs.js; first via the remote control,
-│                    otherwise Steam's own dialog), remote control of this PC ("ClientComm", steam-remote.js,
-│                    protobuf kit pb.js), pending updates (steam-updates.js), IPC commands (index.js)
-│
-│  More stores and downloads
-├─ install-kit.js    Shared by installs from downloads: unpack, names, find the game .exe
-├─ elevate.js        Jobs with admin rights via iris-elevate.exe (setup, uninstall, end, run as administrator)
-├─ dl.js             Shared file download (resume, retry)
-├─ linkcheck.js      Check addresses (only allowed targets, no local addresses)
-├─ net.js            Network requests with a time limit (fetchT)
-│
-│  Browser
-├─ browser.js        Iris browser, main process part (own storage, ad blocker)
-├─ browser-preload.js Runs in every web page: controller use ("jump navigation")
 │
 ├─ docs/             Developer docs (DEVELOPMENT.md)
 ├─ test/             Automated tests (npm test)
@@ -710,6 +712,6 @@ Iris/
 npm run build
 ```
 
-`electron-builder` creates an NSIS installer on Windows and an AppImage on Linux (settings in `package.json`). New files in the main folder must be listed in `build.files` (all existing ones are listed; a test checks this); the folders `src/` and `modules/` are taken along completely. `build.bat` additionally builds the Rust helpers and runs the tests first.
+`electron-builder` creates an NSIS installer on Windows and an AppImage on Linux (settings in `package.json`). The folders `main/` and `src/` are taken along completely. `build.bat` additionally builds the Rust helpers and runs the tests first.
 
 **Backup:** the easiest way to create a backup is from the last commit: `git archive --format=zip -o backup\iris-backup-<date>-<HHMM>.zip HEAD` (the folder `backup\` is ignored by Git).

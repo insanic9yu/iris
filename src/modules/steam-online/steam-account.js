@@ -2,7 +2,7 @@
 // account state (K.A) and avatar at the top right, QR sign-in (K.signIn; the account row in Settings), the
 // "sign in" hint (K.needLogin), store cards (K.gameCard, K.moneyLine) and the Steam tile in the store list.
 // The shared frame (window.irisViewKit, menus, text input, tabs) is in src/view-kit.js; the Steam views are in
-// steam-store.js, steam-profile.js and steam-friends.js. Main process: modules/steam-online.
+// steam-store.js, steam-profile.js and steam-friends.js. Main process: main/modules/steam-online.
 (function () {
   var K = window.irisViewKit;
   if (!K) return;

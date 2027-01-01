@@ -4,7 +4,7 @@ const assert = require('node:assert');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const T = require('../modules/altstore/torbox');
+const T = require('../main/modules/altstore/torbox');
 
 const seal = { isEncryptionAvailable: () => true, encryptString: s => Buffer.from('x' + s), decryptString: b => b.toString().slice(1) };
 const KEY = 'abcdefghijklmnop1234';

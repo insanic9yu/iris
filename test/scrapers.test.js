@@ -4,7 +4,7 @@ const assert = require('node:assert');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const S = require('../modules/altstore/scrapers');
+const S = require('../main/modules/altstore/scrapers');
 
 // Every create() starts a scraper process: end it after every test, otherwise node --test waits for it
 const open = [];

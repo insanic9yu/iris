@@ -13,7 +13,7 @@
   "bugs": {
     "url": "https://github.com/insanic9yu/iris/issues"
   },
-  "main": "main.js",
+  "main": "main/main.js",
   "scripts": {
     "start": "electron .",
     "build": "electron-builder",
@@ -41,42 +41,7 @@
   "build": {
     "appId": "de.iris.frontend",
     "files": [
-      "main.js",
-      "audio-loopback.js",
-      "launcher.js",
-      "providers.js",
-      "limits.js",
-      "ipc-browser.js",
-      "ipc-library.js",
-      "ipc-art.js",
-      "ipc-downloads.js",
-      "ipc-files.js",
-      "ipc-remote.js",
-      "scanner.js",
-      "programs.js",
-      "library.js",
-      "companion.js",
-      "sysinfo.js",
-      "guide.js",
-      "artwork.js",
-      "net.js",
-      "popup-guard.js",
-      "overlay-window.js",
-      "game-hold.js",
-      "processes.js",
-      "userdata.js",
-      "store.js",
-      "modules/**/*",
-      "dl.js",
-      "shortcuts.js",
-      "files.js",
-      "admin.js",
-      "elevate.js",
-      "install-kit.js",
-      "linkcheck.js",
-      "browser.js",
-      "browser-preload.js",
-      "preload.js",
+      "main/**/*",
       "src/**/*"
     ],
     "extraResources": [
@@ -96,8 +61,8 @@
       }
     ],
     "asarUnpack": [
-      "modules/altstore/scraper-host.js",
-      "modules/altstore/scrapers/**/*"
+      "main/modules/altstore/scraper-host.js",
+      "main/modules/altstore/scrapers/**/*"
     ],
     "win": {
       "target": "nsis",

@@ -4,8 +4,8 @@ const assert = require('node:assert');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const R = require('../modules/altstore/repack');
-const K = require('../install-kit'); // shared helpers (unpacking, names, game .exe)
+const R = require('../main/modules/altstore/repack');
+const K = require('../main/install-kit'); // shared helpers (unpacking, names, game .exe)
 // Scripts that iris-elevate.exe embeds at build time (Windows PowerShell 5.1 reads them without BOM: ASCII only)
 const script = n => fs.readFileSync(path.join(__dirname, '..', 'helper', 'ps', n), 'utf8').replace(/\r\n/g, '\n');
 
@@ -426,7 +426,7 @@ test('uninstall helper: pure ASCII, waits for the uninstaller to disappear, remo
 });
 
 test('setup progress: the almost full, frozen bar (FitGirl) does not count; the real one rises, the display never goes backwards', () => {
-  const { pickBar } = require('../modules/altstore/repack');
+  const { pickBar } = require('../main/modules/altstore/repack');
   const t = {};
   // Values as in the real log (SILENT HILL f): bar 1 is at 99.8 % from the first second and never moves
   assert.strictEqual(pickBar(t, []), -1); // no bars yet: unknown
@@ -447,7 +447,7 @@ test(
   'unpacking into a folder with Japanese characters (tar.exe cannot do that): via a temp folder',
   { skip: process.platform !== 'win32' },
   async () => {
-    const { extractArchive } = require('../install-kit');
+    const { extractArchive } = require('../main/install-kit');
     const { execFileSync } = require('child_process');
     const base = tmp();
     const src = path.join(base, 'src');
@@ -466,7 +466,7 @@ test(
 );
 
 test('install recipes: FitGirl as a recipe, all others as before; the check refuses nonsense', () => {
-  const I = require('../modules/altstore/installers');
+  const I = require('../main/modules/altstore/installers');
   assert.deepStrictEqual(I.SETUP_NAMES, ['setup-fixed.exe', 'setup-fixed-ost.exe', 'setup.exe']); // precedence as formerly hard-coded in repack.js
   assert.strictEqual(I.recipeFor('Moonlighter 2 [FitGirl Repack]').id, 'fitgirl');
   assert.strictEqual(I.recipeFor('Some Game-DODI').id, 'inno');

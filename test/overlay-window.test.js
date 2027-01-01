@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const { EventEmitter } = require('events');
-const O = require('../overlay-window');
+const O = require('../main/overlay-window');
 
 // Window stand-in: remembers calls, the test fires "did-finish-load" itself
 class FakeWin extends EventEmitter {

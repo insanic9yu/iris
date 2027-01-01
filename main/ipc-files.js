@@ -17,7 +17,7 @@ function register({ handle, log, send, app, shell, userDir }) {
       const sys = process.env.SystemRoot || 'C:\\Windows',
         drive = (process.env.SystemDrive || 'C:') + '\\';
       return {
-        trees: [sys, userDir(), app.isPackaged ? path.dirname(app.getPath('exe')) : __dirname],
+        trees: [sys, userDir(), app.isPackaged ? path.dirname(app.getPath('exe')) : path.join(__dirname, '..')],
         roots: [
           process.env.ProgramFiles,
           process.env['ProgramFiles(x86)'],

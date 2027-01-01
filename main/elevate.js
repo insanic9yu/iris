@@ -25,7 +25,7 @@ function elevateExe() {
   if (process.platform !== 'win32') return '';
   const list = [];
   if (process.resourcesPath) list.push(path.join(process.resourcesPath, 'iris-elevate.exe'));
-  list.push(path.join(__dirname, 'helper', 'target', 'release', 'iris-elevate.exe'));
+  list.push(path.join(__dirname, '..', 'helper', 'target', 'release', 'iris-elevate.exe'));
   return (
     list.find(f => {
       try {

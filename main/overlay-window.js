@@ -86,7 +86,7 @@ function create(deps) {
       ready = false;
       if (was) toggled(false);
     });
-    w.loadFile(path.join(__dirname, 'src', 'overlay.html'));
+    w.loadFile(path.join(__dirname, '..', 'src', 'overlay.html'));
     return w;
   }
 

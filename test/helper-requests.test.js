@@ -4,8 +4,8 @@ const assert = require('node:assert');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const G = require('../guide');
-const P = require('../processes');
+const G = require('../main/guide');
+const P = require('../main/processes');
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const HELPER = G.helperPath();

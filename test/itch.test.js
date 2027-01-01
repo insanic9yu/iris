@@ -4,7 +4,7 @@ const assert = require('node:assert');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const I = require('../modules/itch/itch');
+const I = require('../main/modules/itch/itch');
 
 const FEED = `<?xml version="1.0" encoding="UTF-8" ?><rss version="2.0"><channel><title>Top free games for Windows - itch.io</title>
 <item><guid>https://punkcake.itch.io/spaghetti-celesti</guid>

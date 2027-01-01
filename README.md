@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="icon.png" alt="Iris logo" width="128">
+<img src="docs/images/icon.png" alt="Iris logo" width="128">
 
 # Iris
 
@@ -98,9 +98,9 @@ Then sign in to Steam under **Profile** (top right) to see your friends, your wi
 Iris is early, and I'm looking for:
 
 - **Testers.** Especially if you have a Windows handheld (ROG Ally, Legion Go, MSI Claw), Windows 10, or Windows in a language other than German, because that is what I can't test myself. Install it, use it, and tell me what breaks, in a [GitHub issue](https://github.com/insanic9yu/iris/issues).
-- **Developers.** Iris is plain JavaScript in Electron, no framework. New stores and services go in as modules, and the itch.io module is a small, complete example to start from. See [CONTRIBUTING.md](CONTRIBUTING.md).
+- **Developers.** Iris is plain JavaScript in Electron, no framework. New stores and services go in as modules, and the itch.io module is a small, complete example to start from. See [CONTRIBUTING.md](.github/CONTRIBUTING.md).
 
-What is planned and where help is needed most: see the **[roadmap](ROADMAP.md)**.
+What is planned and where help is needed most: see the **[roadmap](docs/ROADMAP.md)**.
 
 ## How Iris is made
 
@@ -112,15 +112,15 @@ I build Iris with a lot of help from an AI coding assistant (Claude Code). I hav
 |---|---|
 | [User guide](docs/GUIDE.md) | Controls, every area of Iris, Steam, PhoneLink, settings, where your data is, troubleshooting |
 | [Developer docs](docs/DEVELOPMENT.md) | Architecture, IPC interface, modules and hooks, testing |
-| [Contributing](CONTRIBUTING.md) | Setting up, checks, rules and pull requests |
-| [Roadmap](ROADMAP.md) | What is planned and where help is needed |
-| [Security](SECURITY.md) | How to report a vulnerability privately |
+| [Contributing](.github/CONTRIBUTING.md) | Setting up, checks, rules and pull requests |
+| [Roadmap](docs/ROADMAP.md) | What is planned and where help is needed |
+| [Security](.github/SECURITY.md) | How to report a vulnerability privately |
 
 ## Community
 
 - **Questions, bugs and feature requests:** [GitHub issues](https://github.com/insanic9yu/iris/issues), so they stay findable.
-- **Contributing:** see [CONTRIBUTING.md](CONTRIBUTING.md).
-- **Security problems:** privately, see [SECURITY.md](SECURITY.md), never in public issues.
+- **Contributing:** see [CONTRIBUTING.md](.github/CONTRIBUTING.md).
+- **Security problems:** privately, see [SECURITY.md](.github/SECURITY.md), never in public issues.
 
 ## License
 

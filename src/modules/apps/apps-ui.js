@@ -1,6 +1,6 @@
 // Module Iris Apps in the Iris UI: wide tile in the row "Apps" of the store list (section 'apps', store-hub.js) and
 // entries in the Downloads row (event apps-progress). The page itself is in apps-view.js (K.views.apps, window.irisApps),
-// the main process part in modules/apps/. Connected through Iris.mods (util.js).
+// the main process part in main/modules/apps/. Connected through Iris.mods (util.js).
 (function () {
   var N = window.irisNative;
   var DL = window.irisDownloads;

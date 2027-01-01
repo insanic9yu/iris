@@ -26,7 +26,7 @@
   Iris.library.lzone = 'grid';
   var lchip = 0;
   var LTABS = ['all', 'fav', 'recent', 'apps']; // 'own' (not installed games) is only reached through the Y menu
-  var APP = 'App'; // store of the apps (modules/apps/apps.js)
+  var APP = 'App'; // store of the apps (main/modules/apps/apps.js)
   // Games in an account that are not installed yet (filled by a module: Steam, src/modules/steam-online/steam-library.js)
   var OWN = [];
   Iris.library.ownState = 'idle'; // idle | loading | ready | login | error

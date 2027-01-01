@@ -1,5 +1,5 @@
 // Page "Iris Apps" in the store list: a curated list of open source apps that work fully with a controller
-// (YouTube and Twitch clients and the like). Data and install: modules/apps/ in the main process (apps_list, apps_install …,
+// (YouTube and Twitch clients and the like). Data and install: main/modules/apps/ in the main process (apps_list, apps_install …,
 // event 'apps-progress'). Installed apps land in the library like games (store "App").
 // Controls: D-pad/stick in the grid, A details, B back, LT/RT category, Y options. Detail page: install / open / update /
 // uninstall, project page.

@@ -4,7 +4,7 @@ const assert = require('node:assert');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const D = require('../dl');
+const D = require('../main/dl');
 
 const lookup = async () => ['93.184.216.34'];
 // Answer with bytes; cut: after this many bytes the connection drops

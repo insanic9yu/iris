@@ -5,7 +5,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 
-const net = require('../net');
+const net = require('../main/net');
 const calls = [];
 let sgdb = { search: [], grids: [], heroes: [] };
 net.fetchT = async url => {
@@ -22,7 +22,7 @@ net.fetchT = async url => {
   if (/\/heroes\//.test(url)) return ok(sgdb.heroes);
   return { ok: false, status: 404, json: async () => ({}) };
 };
-const A = require('../artwork');
+const A = require('../main/artwork');
 const ITCH = 'https://img.itch.zone/aW1nLzE=/315x250%23c/cover.png';
 const until = async fn => {
   for (let i = 0; i < 200 && !fn(); i++) await new Promise(r => setTimeout(r, 10));

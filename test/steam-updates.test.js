@@ -3,7 +3,7 @@ const assert = require('node:assert');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const updates = require('../modules/steam-online/steam-updates');
+const updates = require('../main/modules/steam-online/steam-updates');
 
 function lib(apps) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'iris-upd-'));

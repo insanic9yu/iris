@@ -11,8 +11,8 @@ function register({ handle, log, send, userDir, artwork, artDir, launcher, overl
       dir: userDir(),
       send,
       log,
-      page: path.join(__dirname, 'src', 'remote.html'),
-      icon: path.join(__dirname, 'src', 'icon.png'),
+      page: path.join(__dirname, '..', 'src', 'remote.html'),
+      icon: path.join(__dirname, '..', 'src', 'icon.png'),
       art: id => {
         const g = artwork.cached(artDir(), id).grid;
         return g ? fileURLToPath(g.split('?')[0]) : null;

@@ -1,8 +1,8 @@
 // steam.js: pure helper functions (persons, game names, status after sign-in); no network, no real Steam client
 const test = require('node:test');
 const assert = require('node:assert');
-const store = require('../store');
-const { _test } = require('../modules/steam-online/steam');
+const store = require('../main/store');
+const { _test } = require('../main/modules/steam-online/steam');
 const { persona, nameGames, startPresence, setClient, S } = _test;
 
 test('persona: game ID "0" means no game (bug "Playing App 0")', () => {

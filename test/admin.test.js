@@ -1,7 +1,7 @@
 // "Run as administrator" per game (admin.js). reg.exe and the UAC prompt are replaced.
 const test = require('node:test');
 const assert = require('node:assert');
-const A = require('../admin');
+const A = require('../main/admin');
 
 const EXE = 'C:\\Games\\Moonlighter 2 - The Endless Vault\\Moonlighter 2 The Endless Vault.exe';
 

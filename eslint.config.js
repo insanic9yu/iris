@@ -51,7 +51,7 @@ module.exports = [
   { ignores: ['node_modules/**', 'backup/**', 'dist/**', 'out/**', 'tools/out/**', 'tools/baseline/**'] },
   {
     // Main process, tests, tools: Node (CommonJS)
-    files: ['*.js', 'modules/**/*.js', 'test/**/*.js', 'tools/**/*.js'],
+    files: ['main/**/*.js', 'test/**/*.js', 'tools/**/*.js'],
     ignores: ['eslint.config.js'],
     languageOptions: { ecmaVersion: 'latest', sourceType: 'commonjs', globals: { ...globals.node } },
     rules

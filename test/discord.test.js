@@ -4,7 +4,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { EventEmitter } = require('events');
-const D = require('../modules/discord/discord');
+const D = require('../main/modules/discord/discord');
 
 const ID = '123456789012345678',
   SECRET = 'abcdefghijklmnopqrstuvwxyz012345';

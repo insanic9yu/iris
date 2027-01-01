@@ -1,6 +1,6 @@
 // Module Recomps in the Iris UI: tile in the store list and entries in the Downloads row (event
 // recomps-progress). The page itself is in recomp-view.js (K.views.recomp, window.irisRecomps), the main process part in
-// modules/recomps/. Connected through Iris.mods (util.js); formerly in store-hub.js and downloads.js.
+// main/modules/recomps/. Connected through Iris.mods (util.js); formerly in store-hub.js and downloads.js.
 (function () {
   var N = window.irisNative;
   var DL = window.irisDownloads;

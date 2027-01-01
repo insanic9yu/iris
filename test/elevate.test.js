@@ -6,7 +6,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { spawn } = require('child_process');
-const R = require('../elevate');
+const R = require('../main/elevate');
 
 const EXE = R.elevateExe();
 const skip = process.platform !== 'win32' || !EXE;

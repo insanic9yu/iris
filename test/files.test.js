@@ -4,7 +4,7 @@ const assert = require('node:assert');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const F = require('../files');
+const F = require('../main/files');
 
 function setup(extra) {
   const base = fs.mkdtempSync(path.join(os.tmpdir(), 'iris-files-'));

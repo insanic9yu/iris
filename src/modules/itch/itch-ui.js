@@ -1,6 +1,6 @@
 // Module itch.io in the Iris UI: tile in the store list, entries in the Downloads row, rows under
 // Settings → Stores and its own defaults. The store itself is in itch-view.js (K.views.itch), the
-// main process part in modules/itch/. Connected through Iris.mods (util.js); formerly in store-hub.js, downloads.js and settings.js.
+// main process part in main/modules/itch/. Connected through Iris.mods (util.js); formerly in store-hub.js, downloads.js and settings.js.
 (function () {
   // from other files of the UI (namespace Iris, see util.js)
   var { toast } = Iris.app;

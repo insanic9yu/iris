@@ -4,7 +4,7 @@ const assert = require('node:assert');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { splitArgs, isLikely, makeKnown, isKnown, parseDesktop, bestExe } = require('../programs');
+const { splitArgs, isLikely, makeKnown, isKnown, parseDesktop, bestExe } = require('../main/programs');
 
 test('splitArgs splits at spaces and respects quotes', () => {
   assert.deepStrictEqual(splitArgs('a "b c" d'), ['a', 'b c', 'd']);

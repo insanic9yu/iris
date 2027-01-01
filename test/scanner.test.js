@@ -4,7 +4,7 @@ const assert = require('node:assert');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { steamInstallState } = require('../scanner');
+const { steamInstallState } = require('../main/scanner');
 
 function lib(manifests) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'iris-steam-'));

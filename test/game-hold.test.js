@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const H = require('../game-hold');
-const LIM = require('../limits');
+const H = require('../main/game-hold');
+const LIM = require('../main/limits');
 
 function make(t, state = {}) {
   t.mock.timers.enable({ apis: ['setTimeout', 'setInterval'] });

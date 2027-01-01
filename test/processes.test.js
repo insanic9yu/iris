@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const P = require('../processes');
+const P = require('../main/processes');
 
 const list = [
   { pid: 1, ppid: 0, name: 'init', path: '' },

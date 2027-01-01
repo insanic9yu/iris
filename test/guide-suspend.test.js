@@ -3,7 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');
 const { spawn } = require('child_process');
-const G = require('../guide');
+const G = require('../main/guide');
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 

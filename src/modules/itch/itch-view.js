@@ -1,6 +1,6 @@
 // itch.io store in the store list (store-hub.js). Same layout as Steam and Altstore: banner with the selected
 // game, below it the cover row, at the top the tabs: Popular, Top rated, New & popular, Free, On sale, Installed, Search.
-// Data and install come from the main process (modules/itch/itch.js): itch_browse, itch_install, itch_uninstall …
+// Data and install come from the main process (main/modules/itch/itch.js): itch_browse, itch_install, itch_uninstall …
 // Installing needs an itch.io API key (Settings → Stores or on the first install).
 (function () {
   // from other files of the UI (namespace Iris, see util.js)
