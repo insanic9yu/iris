@@ -1,0 +1,9 @@
+/* itch.io store (src/modules/itch/itch-view.js): itch covers are landscape (315×250) – on the cards the whole image over a blurred copy */
+/* Cards are portrait, the covers landscape: show the whole cover, the same image blurred behind it */
+.it-c img.it-cblur{object-fit:cover;filter:blur(18px) saturate(1.3);transform:scale(1.25);opacity:.75}
+.it-c img.it-cf{object-fit:contain}
+.it-badge{font-style:normal;font-weight:700}
+.it-det{display:flex;gap:28px;margin:10px 0 18px;align-items:flex-start}
+.it-dcov{width:300px;height:238px;object-fit:cover;border-radius:18px;flex:none}
+.it-dtx{flex:1;min-width:0}
+.it-desc{margin:0;font:500 var(--fs-m)/1.45 Inter,sans-serif;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}

@@ -1,0 +1,407 @@
+/* Liquid Glass: shared material and focus for the whole UI. Loaded as the last file so it overrides the individual styles. */
+/* ================= Liquid Glass =================
+   Shared glass look for all surfaces: translucent material with blur, a bright edge at the top, a light shimmer.
+   The values are variables so every theme can set its own; the pill under the selected tab (.navpill) uses them too. */
+:root {
+  --glass: rgba(44, 70, 110, 0.4);
+  --glass-row: rgba(44, 70, 110, 0.34);
+  --glass-edge: rgba(255, 255, 255, 0.3);
+  --glass-low: rgba(255, 255, 255, 0.08);
+  --glass-sheen: rgba(255, 255, 255, 0.14);
+  --glass-blur: blur(18px) saturate(1.7);
+}
+/* Large surfaces: bar, windows, keyboard, cards */
+:is(nav, .sx-pane, .gm-box, .rq-box, .mg-box, .osk-box, .kb, .dc-box, .fr-card, .padchip, #q, .pill, .sv-chip, .pf-s) {
+  background:
+    linear-gradient(180deg, var(--glass-sheen), transparent 45%),
+    var(--glass);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+:is(nav, .sx-pane, .padchip, #q, .pill, .pf-s) {
+  box-shadow:
+    inset 0 1px 1px var(--glass-edge),
+    inset 0 -1px 2px var(--glass-low),
+    0 10px 30px color-mix(in srgb, var(--shade) 14%, transparent);
+}
+:is(.gm-box, .rq-box, .mg-box, .osk-box, .kb, .dc-box, .fr-card) {
+  box-shadow:
+    inset 0 1px 1px var(--glass-edge),
+    inset 0 -1px 2px var(--glass-low),
+    0 24px 60px rgba(0, 0, 0, 0.35);
+}
+/* Rows and tabs with a focus ring: only material, the ring stays untouched */
+:is(.fr-r, .cat.sel) {
+  background:
+    linear-gradient(180deg, var(--glass-sheen), transparent 55%),
+    var(--glass-row);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+/* Selected button in groups: the pill floats below it, the button itself stays transparent */
+:is(.pill, .sv-chip, .opt)[aria-pressed='true'],
+.pill.on {
+  background: transparent;
+  color: #fff;
+}
+:is(.pills, .opts) {
+  position: relative;
+}
+:is(.pills, .opts) > :is(.pill, .opt) {
+  position: relative;
+  z-index: 1;
+}
+.pill[aria-pressed='true'] {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+/* Windows lie over changing content: a bit denser so text stays readable */
+:is(.gm-box, .rq-box, .mg-box, .osk-box, .kb, .dc-box) {
+  background:
+    linear-gradient(180deg, var(--glass-sheen), transparent 45%),
+    color-mix(in srgb, var(--card) 66%, transparent);
+}
+
+/* ---------- Focus: soft glass ring instead of a hard frame ----------
+   A bright ring in the accent color (--ring) with glow and a fine light edge. Dangerous entries set --ring to red. */
+:root {
+  --ring: var(--cyan);
+}
+.danger,
+.dc-r.danger {
+  --ring: #e8392b;
+}
+:is(.row.foc, .cat.foc, .mg-o.foc, .gm-o.foc, .dc-r.foc, .sv-chip.foc, .sv-btn.foc, .osk-k.foc, .pk-t.foc, .mg-search:focus, #q:focus) {
+  box-shadow:
+    0 0 0 3px var(--ring),
+    0 0 0 4px rgba(255, 255, 255, 0.5),
+    0 0 26px 3px color-mix(in srgb, var(--ring) 55%, transparent),
+    inset 0 1px 1px rgba(255, 255, 255, 0.55);
+}
+.cat.sel.foc {
+  box-shadow:
+    inset 6px 0 0 var(--accent),
+    0 0 0 3px var(--ring),
+    0 0 0 4px rgba(255, 255, 255, 0.5),
+    0 0 26px 3px color-mix(in srgb, var(--ring) 55%, transparent);
+}
+:is(.card.on, .sv-g.on .sv-c, .hub-t.on, .al-d.on) {
+  box-shadow:
+    0 0 0 4px var(--ring),
+    0 0 0 5px rgba(255, 255, 255, 0.5),
+    0 0 34px 6px color-mix(in srgb, var(--ring) 50%, transparent),
+    0 12px 28px color-mix(in srgb, var(--accent) 35%, transparent); /* not deeper: the Home shelf stands close to the bottom edge of the window */
+}
+:is(.fr-r.on, .mg-row.foc) {
+  box-shadow:
+    inset 0 0 0 3px var(--ring),
+    inset 0 0 22px color-mix(in srgb, var(--ring) 45%, transparent),
+    inset 0 1px 1px rgba(255, 255, 255, 0.55);
+}
+/* Selection backgrounds in focus: glass brightening instead of a flat color */
+:is(.gm-o.foc, .mg-o.foc, .dc-r.foc, .mg-row.foc, .row.foc) {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.22), transparent 60%),
+    color-mix(in srgb, var(--ring) 22%, transparent);
+}
+
+/* ---------- Tinted glass: buttons, chips and badges ----------
+   --tint sets the color; the material (shimmer, edge, blur) is the same everywhere. */
+.sv-btn,
+.opt.act.on,
+.dc-pill,
+.pv-g.on .sv-c .pv-b {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0) 55%),
+    color-mix(in srgb, var(--tint, var(--accent)) 82%, transparent);
+  -webkit-backdrop-filter: blur(6px) saturate(1.6);
+  backdrop-filter: blur(6px) saturate(1.6);
+}
+.sv-btn,
+.opt.act.on,
+.dc-pill {
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.55),
+    inset 0 -2px 6px rgba(255, 255, 255, 0.12),
+    0 6px 18px color-mix(in srgb, var(--tint, var(--accent)) 38%, transparent);
+}
+.sv-btn.foc {
+  box-shadow:
+    0 0 0 3px var(--ring),
+    0 0 0 4px rgba(255, 255, 255, 0.5),
+    0 0 26px 3px color-mix(in srgb, var(--ring) 55%, transparent),
+    inset 0 1px 1px rgba(255, 255, 255, 0.55);
+}
+.opt.act.danger.on {
+  --tint: #e8392b;
+}
+.dc-pill {
+  --tint: #3ba55d;
+  color: #fff;
+}
+.dc-pill.off {
+  --tint: #e8392b;
+}
+.sv-btn.alt {
+  background:
+    linear-gradient(180deg, var(--glass-sheen), transparent 55%),
+    var(--glass);
+  color: var(--ink);
+}
+/* Badges on covers and the running hint: dark or light glass */
+.pv-g .sv-c .pv-b {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.22), transparent 60%),
+    color-mix(in srgb, var(--shade) 50%, transparent);
+  -webkit-backdrop-filter: blur(8px) saturate(1.5);
+  backdrop-filter: blur(8px) saturate(1.5);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35);
+}
+.pv-g.on .sv-c .pv-b {
+  --tint: var(--accent);
+}
+#runbadge,
+.toast,
+#toast {
+  background:
+    linear-gradient(180deg, var(--glass-sheen), transparent 55%),
+    var(--glass);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow:
+    inset 0 1px 1px var(--glass-edge),
+    0 8px 22px color-mix(in srgb, var(--shade) 20%, transparent);
+  color: var(--ink);
+}
+/* Hours card on Home */
+.vmu {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16), transparent 55%),
+    color-mix(in srgb, var(--shade) 34%, transparent);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow:
+    inset 0 1px 1px var(--glass-edge),
+    inset 0 -1px 2px var(--glass-low),
+    0 10px 30px color-mix(in srgb, var(--shade) 14%, transparent);
+}
+/* Button hints at the bottom: transparent pill */
+.legend button {
+  background: var(--glass-row);
+  -webkit-backdrop-filter: blur(10px) saturate(1.5);
+  backdrop-filter: blur(10px) saturate(1.5);
+  box-shadow: inset 0 1px 1px var(--glass-edge);
+  padding: 4px 14px 4px 6px;
+}
+/* Messages must always be readable: denser than the other surfaces */
+#toast {
+  background:
+    linear-gradient(180deg, var(--glass-sheen), transparent 55%),
+    color-mix(in srgb, var(--card) 88%, transparent);
+}
+
+/* ---------- Do not cut off the glow ----------
+   The ring of a selected element glows outward, about 48 px for an enlarged card. Every container that clips its
+   content (overflow other than visible: grids, rows, lists, scroll areas) gets --glow-room as padding on the sides
+   where selectable children can reach, and the same negative margin outside, so nothing shifts.
+   tools/shot.js checks this in every scene (tools/glow-check.js): each selectable element is selected on trial and
+   the main views are walked through; a cut-off glow fails the test. Rule: docs/DEVELOPMENT.md, "Focus glow". */
+:root {
+  --glow-room: 52px;
+}
+.gridwrap {
+  margin: calc(14px - var(--glow-room)) calc(-1 * var(--glow-room)) 0;
+  padding: var(--glow-room) var(--glow-room) 0;
+  height: calc(692px + var(--glow-room));
+}
+.shelf {
+  height: 500px;
+  margin: -32px -96px -98px;
+  /* fade out softly at the edges like the store rows, instead of cutting cards off hard */
+  -webkit-mask-image: linear-gradient(90deg, transparent 20px, #000 66px, #000 calc(100% - 90px), transparent calc(100% - 30px));
+  mask-image: linear-gradient(90deg, transparent 20px, #000 66px, #000 calc(100% - 90px), transparent calc(100% - 30px));
+}
+.track {
+  padding: 66px 0;
+}
+/* Store views: room on the sides and at the top (the first row or list entry). The room at the top lies over the
+   tabs of the view; it lets clicks through to them, only the content inside takes clicks. */
+.sv-view {
+  margin: calc(-1 * var(--glow-room)) calc(-1 * var(--glow-room)) 0;
+  padding: var(--glow-room) var(--glow-room) 0;
+  pointer-events: none;
+}
+.sv-view > * {
+  pointer-events: auto;
+}
+/* the profile sits 10 px higher than the other views (formerly an inline style, which overrode the room above) */
+.sv-view.pf-view {
+  margin-top: calc(-10px - var(--glow-room));
+}
+/* Recomps grid (steam.css): the content stays where it was (14 px from the top), the visible height too */
+.rc-grid {
+  height: calc(692px + var(--glow-room));
+  margin: calc(14px - var(--glow-room)) calc(-1 * var(--glow-room)) 0;
+  padding: var(--glow-room) var(--glow-room) 0;
+}
+.pf {
+  margin: 0 calc(-1 * var(--glow-room));
+  padding: 0 var(--glow-room);
+}
+
+/* Rows and cards in lists that are faded (mask-image) or animated on open: no blur behind them.
+   backdrop-filter is error-prone in such a container (bright stripes, flicker when scrolling); the glass stays via gradient and edge. */
+.fr-r,
+.pf-s,
+.fr-list .fr-r {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background:
+    linear-gradient(180deg, var(--glass-sheen), transparent 55%),
+    color-mix(in srgb, var(--card) 70%, transparent);
+}
+
+/* Home: instead of tabs a heading like "Most played" in the profile: title, thin line, the count on the right */
+.filters {
+  top: -14px;
+  gap: 20px;
+}
+.filters .pills {
+  flex: 1;
+  align-items: center;
+  gap: 20px;
+  padding-left: 4px;
+}
+.filters .pills b {
+  font-family: Michroma, sans-serif;
+  font-weight: 400;
+  font-size: var(--fs-l);
+  letter-spacing: 4px;
+  color: var(--ink2);
+}
+.filters .pills i {
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--muted) 45%, transparent), transparent);
+}
+
+/* Library search: only a magnifier icon until it is opened (/, up from the first row or typing). That gives the info row on the left space. */
+#q {
+  height: 56px;
+  transition:
+    flex-basis 0.3s cubic-bezier(0.32, 0.72, 0, 1),
+    width 0.3s cubic-bezier(0.32, 0.72, 0, 1),
+    min-width 0.3s cubic-bezier(0.32, 0.72, 0, 1),
+    padding 0.3s;
+}
+#q:not(:focus):placeholder-shown {
+  flex: 0 0 58px;
+  width: 58px;
+  min-width: 58px;
+  padding: 0;
+  color: transparent;
+  cursor: pointer;
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 24 24' fill='none' stroke='%23a9bbd6' stroke-width='2.4' stroke-linecap='round'><circle cx='10.5' cy='10.5' r='6.5'/><path d='M15.5 15.5L21 21'/></svg>"),
+    linear-gradient(180deg, var(--glass-sheen), transparent 45%);
+  background-repeat: no-repeat;
+  background-position: center, 0 0;
+  background-size: 26px 26px, auto;
+}
+#q:not(:focus):placeholder-shown::placeholder {
+  color: transparent;
+}
+#q::-webkit-search-cancel-button {
+  display: none;
+}
+
+/* Store tabs: the focus ring of the selected tab belongs to the pill and glides with it (before, it jumped right away and the pill came after) */
+.sv-chips .sv-chip.foc[aria-pressed='true'] {
+  box-shadow: none;
+  transform: none;
+  animation: none;
+}
+.navpill {
+  transition:
+    transform 0.55s cubic-bezier(0.32, 0.72, 0, 1),
+    width 0.55s cubic-bezier(0.32, 0.72, 0, 1),
+    filter 0.3s,
+    opacity 0.2s,
+    box-shadow 0.3s;
+}
+.navpill.foc {
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.55),
+    inset 0 -2px 6px rgba(255, 255, 255, 0.12),
+    0 0 0 3px var(--ring),
+    0 0 0 4px rgba(255, 255, 255, 0.5),
+    0 0 26px 3px color-mix(in srgb, var(--ring) 55%, transparent);
+}
+/* No brightening in the store while gliding: that looked like a blue flash */
+.sv-chips .navpill.swim {
+  filter: none;
+}
+
+/* ---------- Store tabs: fill instead of a sliding pill (chipFill in app.js) ----------
+   The pill (.navpill) stays off here; the selected tab carries the blue itself in ::before. On a switch the new tab
+   fills from the side you come from, the old one empties toward the same side. So blue is never over the background. */
+.sv-chips .navpill {
+  display: none;
+}
+.sv-chips .sv-chip {
+  isolation: isolate;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s, color 0.3s;
+}
+/* the selected tab keeps its glass underneath, so it is not briefly transparent while filling */
+.sv-chips .sv-chip[aria-pressed='true'] {
+  background:
+    linear-gradient(180deg, var(--glass-sheen), transparent 45%),
+    var(--glass);
+}
+.sv-chips .sv-chip[aria-pressed='true']::before,
+.sv-chips .sv-chip:is(.out-l, .out-r)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0) 55%),
+    color-mix(in srgb, var(--accent) 82%, transparent);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.55),
+    inset 0 -2px 6px rgba(255, 255, 255, 0.12),
+    0 6px 18px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+/* The pill itself grows or shrinks (left/right) instead of being uncovered: so it stays round, and its glow
+   grows with it. chipFill in app.js does the motion (Web Animations, survives redraws while loading). */
+/* Focus ring back on the tab itself (before, the pill carried it) */
+.sv-head .sv-chips .sv-chip.foc[aria-pressed='true'] {
+  transform: scale(1.08);
+  box-shadow:
+    0 0 0 3px var(--ring),
+    0 0 0 4px rgba(255, 255, 255, 0.5),
+    0 0 26px 3px color-mix(in srgb, var(--ring) 55%, transparent),
+    inset 0 1px 1px rgba(255, 255, 255, 0.55);
+}
+
+/* ---------- Controller buttons: the same transparent look everywhere (no longer colorful) ---------- */
+:is(.mg-foot b, .legend b, .st-hint b, .hub-h b, .al-dh b, .gm-hint b, .gb-hint b, .bw-hint b, .osk-h b, .rq-h b, .su-foot b, .sv-btn .kk, .pf-chg .kk) {
+  background: color-mix(in srgb, var(--muted) 55%, transparent) !important;
+  color: #fff !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35), inset 0 -1px 2px color-mix(in srgb, var(--shade) 18%, transparent);
+}
+.al-dh b.w {
+  width: auto;
+  min-width: 40px;
+  padding: 0 9px;
+  border-radius: 15px;
+}
+.al-dh span:has(b.w) {
+  gap: 6px;
+}
+.al-dh.rc-keys {
+  bottom: 18px;
+}

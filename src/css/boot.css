@@ -1,0 +1,817 @@
+/* Iris – boot animation (#boot) (formerly in styles.css; mind the order of the files in index.html and overlay.html).
+   Two styles, chosen in Settings → Startup animation: "Reactor" (#boot.reactor, the default) and "Legacy" (#boot.ufo).
+   boot.js sets the class and builds the effect elements of the chosen style. */
+#boot {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  --T: 3.5;
+  --cy: 470px; /* center of the logo, boot.js measures it */
+}
+/* Background as its own layer, so it can fade out during the transition while the logo stays */
+#boot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(circle at 50% 42%, var(--hexfill), var(--bg2) 110%);
+}
+#boot.exit::before {
+  animation: bgOut 0.65s 0.1s ease-in forwards;
+}
+@keyframes bgOut {
+  to {
+    opacity: 0;
+  }
+}
+#boot:not(.go),
+#boot:not(.go) * {
+  animation-play-state: paused !important;
+}
+#boot svg {
+  position: relative;
+  z-index: 2;
+  width: 230px;
+  height: 230px;
+}
+.bcore {
+  display: none;
+}
+
+/* ===== Style "Legacy" (a saucer, class "ufo"), timed to src/sounds/boot.wav =====
+   Every time is a share of --T (sound length + 0.4 s, about 7.9 s): six rising bells 4.4 % … 17 %, the chord
+   sets in at 19 %, a high shimmer at 20 %, the chord peaks at 30 %. The scene is always night, also in the
+   theme Legacy. Effects that only light things up use mix-blend-mode: screen. */
+#boot.ufo {
+  --ry: calc(var(--cy) + 185px); /* center of the saucer rim, under the logo */
+}
+#boot.ufo::before {
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 44%, color-mix(in srgb, var(--accent) 22%, #07101f), transparent 75%),
+    radial-gradient(ellipse at 50% 120%, #0a1830, #030710 70%);
+}
+#boot.ufo svg {
+  animation:
+    warp calc(var(--T) * 1s) both,
+    logoGlow calc(var(--T) * 1s) both,
+    logoScan calc(var(--T) * 1s) both;
+}
+/* The logo materializes when the chord sets in, then hovers gently */
+@keyframes warp {
+  0%,
+  18% {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  19% {
+    opacity: 1;
+  }
+  24% {
+    transform: scale(1.08);
+    animation-timing-function: ease-in-out;
+  }
+  30% {
+    transform: scale(0.98);
+    animation-timing-function: ease-in-out;
+  }
+  35% {
+    transform: none;
+    animation-timing-function: ease-in-out;
+  }
+  58% {
+    transform: translateY(-8px);
+    animation-timing-function: ease-in-out;
+  }
+  80% {
+    transform: translateY(2px);
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    transform: none;
+  }
+}
+/* Built up line by line from the top, like a transporter; the margin of the inset keeps the glow uncut */
+@keyframes logoScan {
+  0%,
+  19% {
+    clip-path: inset(-40% -40% 140% -40%);
+  }
+  25%,
+  100% {
+    clip-path: inset(-40%);
+  }
+}
+/* Short color split while it materializes, then a calm glow */
+@keyframes logoGlow {
+  0%,
+  19% {
+    filter: blur(6px) drop-shadow(7px 0 0 rgba(255, 60, 170, 0.85)) drop-shadow(-7px 0 0 rgba(60, 235, 255, 0.85));
+  }
+  23% {
+    filter: blur(1px) drop-shadow(3px 0 0 rgba(255, 60, 170, 0.6)) drop-shadow(-3px 0 0 rgba(60, 235, 255, 0.6));
+  }
+  26% {
+    filter: blur(0) drop-shadow(0 0 0 transparent) drop-shadow(0 0 44px var(--cyan)) brightness(1.6);
+  }
+  36% {
+    filter: blur(0) drop-shadow(0 0 0 transparent) drop-shadow(0 0 22px var(--cyan)) brightness(1.1);
+  }
+  100% {
+    filter: blur(0) drop-shadow(0 0 0 transparent) drop-shadow(0 0 14px var(--cyan)) brightness(1);
+  }
+}
+#boot.ufo .bcore {
+  display: inline;
+  opacity: 0.85;
+}
+/* Nebula: big soft clouds that drift slowly */
+.bneb {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  animation: fadein calc(var(--T) * 0.2s) both;
+}
+.bneb i {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(50px);
+  animation: drift calc(var(--T) * 1s) ease-in-out both;
+}
+.bneb i:nth-child(1) {
+  left: 180px;
+  top: 120px;
+  width: 900px;
+  height: 520px;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 34%, transparent), transparent);
+  --mx: 70px;
+}
+.bneb i:nth-child(2) {
+  left: 980px;
+  top: 300px;
+  width: 820px;
+  height: 600px;
+  background: radial-gradient(closest-side, rgba(126, 80, 255, 0.24), transparent);
+  --mx: -80px;
+}
+.bneb i:nth-child(3) {
+  left: 600px;
+  top: 640px;
+  width: 900px;
+  height: 420px;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--cyan) 16%, transparent), transparent);
+  --mx: 40px;
+}
+@keyframes drift {
+  from {
+    transform: translateX(calc(var(--mx) * -0.5)) scale(0.92);
+  }
+  to {
+    transform: translateX(var(--mx)) scale(1.06);
+  }
+}
+/* Night sky: the whole field drifts slowly towards the viewer, stars fade in and twinkle */
+.bstars {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  animation: starDrift calc(var(--T) * 1s) linear both;
+}
+@keyframes starDrift {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.07);
+  }
+}
+.bstar {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--sz);
+  height: var(--sz);
+  margin: calc(var(--sz) / -2);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 6px 1px color-mix(in srgb, var(--c, var(--cyan)) 60%, transparent);
+  opacity: 0;
+  animation:
+    starIn calc(var(--T) * 0.12s) calc(var(--T) * var(--dl) * 1s) ease-out forwards,
+    twinkle var(--tw) calc(var(--T) * 0.2s) ease-in-out infinite alternate;
+}
+/* A few bright stars with a cross of light */
+.bstar.g::before,
+.bstar.g::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 34px;
+  height: 1px;
+  margin: -0.5px 0 0 -17px;
+  background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.9), transparent);
+}
+.bstar.g::after {
+  transform: rotate(90deg);
+}
+@keyframes starIn {
+  to {
+    opacity: var(--o);
+  }
+}
+@keyframes twinkle {
+  from {
+    opacity: var(--o);
+  }
+  to {
+    opacity: calc(var(--o) * 0.3);
+  }
+}
+/* Glow around the logo: grows with the low swell, flares up with the chord */
+#boot.ufo .bglow {
+  position: absolute;
+  left: 50%;
+  top: var(--cy);
+  z-index: -1;
+  width: 1100px;
+  height: 1100px;
+  margin: -550px 0 0 -550px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 34%, transparent), transparent);
+  mix-blend-mode: screen;
+  animation: ufoGlow calc(var(--T) * 1s) both;
+}
+@keyframes ufoGlow {
+  0% {
+    opacity: 0;
+    transform: scale(0.15);
+  }
+  15% {
+    opacity: 0.5;
+    transform: scale(0.35);
+  }
+  19% {
+    opacity: 0.55;
+    transform: scale(0.4);
+  }
+  28% {
+    opacity: 1;
+    transform: scale(0.95);
+  }
+  42% {
+    opacity: 0.7;
+    transform: scale(0.85);
+  }
+  100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+}
+/* The saucer rim and its lights lie flat under the hovering logo (centered on --ry) */
+.bdepth {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+/* Rim of the saucer: a flat ring with streaks of light running around it */
+.bhalo {
+  position: absolute;
+  left: 50%;
+  top: var(--ry);
+  width: 0;
+  height: 0;
+  transform: scaleY(0.2);
+  mix-blend-mode: screen;
+  animation: halo calc(var(--T) * 1s) both;
+}
+.bhalo i {
+  position: absolute;
+  width: 700px;
+  height: 700px;
+  margin: -350px;
+  border-radius: 50%;
+  background:
+    conic-gradient(
+      from 0deg,
+      transparent,
+      var(--cyan) 8%,
+      transparent 20%,
+      color-mix(in srgb, var(--accent) 80%, #fff) 36%,
+      transparent 48%,
+      #fff 58%,
+      transparent 66%,
+      #a58bff 82%,
+      transparent
+    ),
+    color-mix(in srgb, var(--cyan) 22%, transparent);
+  -webkit-mask: radial-gradient(closest-side, transparent 88%, #000 93%, #000 95%, transparent);
+  mask: radial-gradient(closest-side, transparent 88%, #000 93%, #000 95%, transparent);
+  filter: blur(1.5px);
+  animation: bspin calc(var(--T) * 1s) cubic-bezier(0.45, 0, 0.3, 1) both;
+}
+/* soft light under the rim */
+.bhalo::before {
+  content: '';
+  position: absolute;
+  width: 820px;
+  height: 820px;
+  margin: -410px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, transparent 70%, color-mix(in srgb, var(--cyan) 18%, transparent) 86%, transparent);
+}
+@keyframes halo {
+  0%,
+  4% {
+    opacity: 0;
+    transform: scaleY(0.2) scale(0.7);
+  }
+  19% {
+    opacity: 0.6;
+    transform: scaleY(0.2) scale(0.96);
+  }
+  27% {
+    opacity: 1;
+    transform: scaleY(0.2) scale(1);
+  }
+  60%,
+  100% {
+    opacity: 0.45;
+    transform: scaleY(0.2) scale(1);
+  }
+}
+@keyframes bspin {
+  0% {
+    transform: rotate(0);
+  }
+  19% {
+    transform: rotate(50deg);
+  }
+  42% {
+    transform: rotate(420deg);
+  }
+  100% {
+    transform: rotate(640deg);
+  }
+}
+/* Ring of lights: one per bell. They run along an ellipse (motion path), so their streaks of light stay
+   horizontal; fast while the chord swells */
+.borbit {
+  position: absolute;
+  left: 50%;
+  top: var(--ry);
+  width: 0;
+  height: 0;
+  mix-blend-mode: screen;
+}
+.borb {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  offset-path: path('M 328 0 A 328 66 0 1 1 -328 0 A 328 66 0 1 1 328 0 Z');
+  offset-rotate: 0deg;
+  animation:
+    orbit calc(var(--T) * 1s) cubic-bezier(0.45, 0, 0.3, 1) both,
+    borbDim calc(var(--T) * 0.4s) calc(var(--T) * 0.5s) ease-in both;
+}
+@keyframes orbit {
+  0% {
+    offset-distance: calc(var(--p) * 1%);
+  }
+  19% {
+    offset-distance: calc(var(--p) * 1% + 14%);
+  }
+  42% {
+    offset-distance: calc(var(--p) * 1% + 117%);
+  }
+  100% {
+    offset-distance: calc(var(--p) * 1% + 178%);
+  }
+}
+@keyframes borbDim {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.45;
+  }
+}
+/* the light itself: a white core with a colored glow … */
+.borb::before {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  margin: -8px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 35%, var(--c));
+  box-shadow:
+    0 0 16px 4px var(--c),
+    0 0 54px 12px color-mix(in srgb, var(--c) 45%, transparent);
+  animation: borbOn calc(var(--T) * 0.14s) calc(var(--T) * var(--at) * 1s) cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+/* … and a horizontal streak, like a light seen through a camera lens */
+.borb::after {
+  content: '';
+  position: absolute;
+  width: 200px;
+  height: 2px;
+  margin: -1px 0 0 -100px;
+  background: linear-gradient(to right, transparent, color-mix(in srgb, var(--c) 70%, transparent), #fff, color-mix(in srgb, var(--c) 70%, transparent), transparent);
+  animation: streakOn calc(var(--T) * 0.2s) calc(var(--T) * var(--at) * 1s) ease-out both;
+}
+@keyframes borbOn {
+  0% {
+    opacity: 0;
+    transform: scale(3);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes streakOn {
+  0% {
+    opacity: 0;
+    transform: scaleX(0.2);
+  }
+  12% {
+    opacity: 1;
+    transform: scaleX(1.6);
+  }
+  100% {
+    opacity: 0.35;
+    transform: scaleX(0.7);
+  }
+}
+/* Waves of light that run outwards from the rim */
+#boot.ufo .bring {
+  position: absolute;
+  left: 50%;
+  top: var(--ry);
+  z-index: 1;
+  width: 700px;
+  height: 700px;
+  margin: -350px 0 0 -350px;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    transparent 72%,
+    color-mix(in srgb, var(--cyan) 50%, transparent) 88%,
+    var(--w, rgba(255, 255, 255, 0.9)) 94%,
+    transparent
+  );
+  mix-blend-mode: screen;
+  opacity: 0;
+  animation: ufoRing calc(var(--T) * 0.32s) calc(var(--T) * var(--at) * 1s) cubic-bezier(0.1, 0.6, 0.3, 1) both;
+}
+@keyframes ufoRing {
+  0% {
+    opacity: 0;
+    transform: scaleY(0.2) scale(0.95);
+  }
+  6% {
+    opacity: calc(0.95 * var(--k));
+  }
+  100% {
+    opacity: 0;
+    transform: scaleY(0.2) scale(calc(1 + 2.6 * var(--k)));
+  }
+}
+/* Beam of light that rises from the saucer rim and carries the logo: wide at the rim, narrow above the logo,
+   with soft edges and lines that run upwards. It lies behind the rim and the logo. */
+.bbeam {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--cy) - 130px);
+  z-index: 0;
+  width: 600px;
+  height: calc(var(--ry) - var(--cy) + 130px);
+  margin-left: -300px;
+  filter: blur(5px);
+  mix-blend-mode: screen;
+  transform-origin: bottom;
+  animation: bbeam calc(var(--T) * 1s) both;
+}
+.bbeam i {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%);
+  -webkit-mask: linear-gradient(to top, #000 45%, transparent); /* fades out above the logo */
+  mask: linear-gradient(to top, #000 45%, transparent);
+  background:
+    linear-gradient(to right, transparent 20%, rgba(255, 255, 255, 0.14) 50%, transparent 80%),
+    linear-gradient(to top, color-mix(in srgb, var(--cyan) 55%, transparent), color-mix(in srgb, var(--accent) 14%, transparent) 75%, transparent);
+}
+.bbeam i::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: calc(100% + 26px);
+  background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.09) 0 3px, transparent 3px 26px);
+  animation: scan 0.45s linear infinite;
+}
+@keyframes scan {
+  to {
+    transform: translateY(-26px);
+  }
+}
+@keyframes bbeam {
+  0%,
+  19% {
+    opacity: 0;
+    transform: scaleY(0);
+  }
+  26% {
+    opacity: 0.85;
+    transform: scaleY(1);
+  }
+  45% {
+    opacity: 0.5;
+    transform: scaleY(1);
+  }
+  72%,
+  100% {
+    opacity: 0;
+    transform: scaleY(1);
+  }
+}
+/* Light on the rim where the beam starts, and specks that the beam carries up to the logo */
+.bpool {
+  position: absolute;
+  left: 50%;
+  top: var(--ry);
+  z-index: 0;
+  width: 760px;
+  height: 150px;
+  margin: -75px 0 0 -380px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--cyan) 40%, transparent), transparent);
+  mix-blend-mode: screen;
+  animation: bpool calc(var(--T) * 1s) both;
+}
+.bparts {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  animation: bpool calc(var(--T) * 1s) both;
+}
+@keyframes bpool {
+  0%,
+  21% {
+    opacity: 0;
+  }
+  28% {
+    opacity: 1;
+  }
+  48% {
+    opacity: 0.7;
+  }
+  74%,
+  100% {
+    opacity: 0;
+  }
+}
+.bp {
+  position: absolute;
+  left: 50%;
+  top: var(--ry);
+  width: var(--sz);
+  height: var(--sz);
+  margin: calc(var(--sz) / -2);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 10px 2px var(--cyan);
+  opacity: 0;
+  animation: rise var(--d) calc(var(--T) * 0.2s + var(--dl)) cubic-bezier(0.4, 0, 0.7, 1) infinite;
+}
+@keyframes rise {
+  0% {
+    opacity: 0;
+    transform: translate(var(--x), 0);
+  }
+  15% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--x2), calc(var(--cy) - var(--ry) - 40px)) scale(0.4);
+  }
+}
+/* Horizontal streak of light across the screen on the high shimmer and on the peak */
+.bstreak {
+  position: absolute;
+  left: 0;
+  top: var(--ry);
+  z-index: 1;
+  width: 100%;
+  height: 3px;
+  margin-top: -1.5px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    color-mix(in srgb, var(--cyan) 50%, transparent) 25%,
+    #fff 50%,
+    color-mix(in srgb, var(--cyan) 50%, transparent) 75%,
+    transparent
+  );
+  box-shadow: 0 0 18px 3px color-mix(in srgb, var(--cyan) 50%, transparent);
+  mix-blend-mode: screen;
+  opacity: 0;
+  animation: bstreak calc(var(--T) * 0.16s) calc(var(--T) * var(--at) * 1s) ease-out both;
+}
+@keyframes bstreak {
+  0% {
+    opacity: 0;
+    transform: scaleX(0.1);
+  }
+  12% {
+    opacity: var(--k);
+    transform: scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(1.3) scaleY(0.3);
+  }
+}
+/* Short flash on the high shimmer */
+.bflash {
+  position: absolute;
+  left: 50%;
+  top: var(--cy);
+  z-index: 3;
+  width: 560px;
+  height: 560px;
+  margin: -280px 0 0 -280px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.9), color-mix(in srgb, var(--cyan) 30%, transparent) 45%, transparent);
+  mix-blend-mode: screen;
+  opacity: 0;
+  animation: bflash calc(var(--T) * 0.12s) calc(var(--T) * 0.2s) ease-out both;
+}
+@keyframes bflash {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  15% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+/* Dark edges and a fine film grain over everything */
+.bvig {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background: radial-gradient(ellipse 75% 70% at 50% 45%, transparent 55%, rgba(0, 0, 0, 0.6));
+}
+.bgrain {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* general keyframes (fadein is used by the nebula above) */
+@keyframes ringin {
+  from {
+    transform: rotate(calc(var(--s) * -200deg)) scale(0.2);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes fadein {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes bootout {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(1.08);
+  }
+}
+
+/* ===== Style "Reactor", timed to src/sounds/boot-reactor.wav (hum until 19 % of --T, then the chord) =====
+   Dark and green; in the theme Reactor it takes the chosen accent color (--rx-turn). */
+#boot.reactor {
+  --accent: hsl(calc(82.8 + var(--rx-turn, 0)) 100% 61.4%);
+  --cyan: hsl(calc(83.2 + var(--rx-turn, 0)) 100% 80.2%);
+  color: hsl(calc(94.3 + var(--rx-turn, 0)) 72.4% 94.3%);
+}
+#boot.reactor::before {
+  background: radial-gradient(circle at 50% 44%, hsl(calc(105 + var(--rx-turn, 0)) 71.4% 11%), hsl(calc(108 + var(--rx-turn, 0)) 71.4% 1.4%) 70%);
+}
+#boot.reactor svg.bsph {
+  position: absolute;
+  left: 50%;
+  top: var(--cy);
+  width: 900px;
+  height: 900px;
+  margin: -450px 0 0 -450px;
+  z-index: 0;
+  fill: none;
+  stroke: hsl(calc(92.3 + var(--rx-turn, 0)) 74.6% 52.2%);
+  stroke-width: 2;
+  opacity: 0.55;
+  animation: rxSpin calc(var(--T) * 1s) cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+#boot.reactor .bsph path {
+  stroke-dasharray: 1;
+  animation: rxDraw calc(var(--T) * 0.3s) ease-in-out both;
+}
+#boot.reactor .bsph .rx-back {
+  opacity: 0.35;
+}
+#boot.reactor .bsph circle {
+  fill: hsl(calc(83.2 + var(--rx-turn, 0)) 100% 80.2%);
+  stroke: none;
+  animation: rxFade calc(var(--T) * 0.1s) calc(var(--T) * 0.19s) both;
+}
+#boot.reactor #bootart {
+  filter: drop-shadow(0 0 18px hsl(calc(92.3 + var(--rx-turn, 0)) 74.6% 52.2%));
+}
+/* the gem assembles face by face, then the ring runs around it */
+#boot.reactor #bootart polygon[class^='gf'] {
+  animation: rxFade calc(var(--T) * 0.05s) calc(var(--T) * (0.17s + var(--n) * 0.007s)) both;
+}
+#boot.reactor #bootart .gring {
+  stroke-dasharray: 1;
+  animation:
+    rxDraw calc(var(--T) * 0.12s) calc(var(--T) * 0.24s) ease-in-out both,
+    rxFade 0.01s calc(var(--T) * 0.24s) both;
+}
+#boot.reactor .bglow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% var(--cy), hsl(calc(93.7 + var(--rx-turn, 0)) 100% 59.8% / 0.4), transparent 32%);
+  animation: rxFade calc(var(--T) * 0.2s) calc(var(--T) * 0.14s) both;
+}
+#boot.reactor .bring {
+  position: absolute;
+  left: 50%;
+  top: var(--cy);
+  width: 900px;
+  height: 900px;
+  margin: -450px 0 0 -450px;
+  border: 3px solid hsl(calc(82.8 + var(--rx-turn, 0)) 100% 61.4%);
+  border-radius: 50%;
+  opacity: 0;
+  animation: rxWave calc(var(--T) * 0.25s) calc(var(--T) * var(--at) * 1s) ease-out forwards;
+}
+@keyframes rxSpin {
+  from {
+    transform: rotate(-70deg) scale(0.7);
+  }
+}
+@keyframes rxDraw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes rxFade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes rxWave {
+  from {
+    transform: scale(0.25);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}

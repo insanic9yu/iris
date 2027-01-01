@@ -1,0 +1,241 @@
+/* Theme "Reactor" (setting Theme): dark, with a glow in its accent color (green by default; every color below is turned by
+   --rx-turn, set by app.js), a floor grid and a wireframe sphere. Own design for Iris.
+   Loaded last: it only sets the color variables and the background; layout and focus stay as in the other themes. */
+:root[data-theme='reactor'] {
+  --bg1: hsl(calc(108 + var(--rx-turn, 0)) 71.4% 1.4%);
+  --bg2: hsl(calc(109.6 + var(--rx-turn, 0)) 65.7% 6.9%);
+  --ink: hsl(calc(94.3 + var(--rx-turn, 0)) 72.4% 94.3%);
+  --ink2: hsl(calc(100 + var(--rx-turn, 0)) 29.6% 68.2%);
+  --card: hsl(calc(109.1 + var(--rx-turn, 0)) 57.9% 7.5% / 0.9);
+  --hexfill: hsl(calc(107 + var(--rx-turn, 0)) 59% 7.6%);
+  --hexstroke: hsl(calc(94.3 + var(--rx-turn, 0)) 65.7% 41.2%);
+  --fade: hsl(calc(111.4 + var(--rx-turn, 0)) 63.6% 2.2%);
+  --shade: hsl(calc(108 + var(--rx-turn, 0)) 60% 6%);
+  --muted: hsl(calc(100 + var(--rx-turn, 0)) 15% 55%);
+  --l1: 28%;
+  --l2: 16%;
+  --toast: hsl(calc(95.6 + var(--rx-turn, 0)) 100% 88.4%);
+  --toastink: hsl(calc(106.2 + var(--rx-turn, 0)) 68.4% 3.7%);
+  --glass: hsl(calc(104.5 + var(--rx-turn, 0)) 58.5% 20.8% / 0.34);
+  --glass-row: hsl(calc(102.2 + var(--rx-turn, 0)) 55.2% 26.3% / 0.28);
+  --glass-edge: hsl(calc(88.9 + var(--rx-turn, 0)) 100% 73.5% / 0.34);
+  --glass-low: hsl(calc(88.9 + var(--rx-turn, 0)) 100% 73.5% / 0.08);
+  --glass-sheen: hsl(calc(92.9 + var(--rx-turn, 0)) 100% 69.6% / 0.1);
+}
+.rx-bg {
+  display: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+:root[data-theme='reactor'] .rx-bg {
+  display: block;
+}
+:root[data-theme='reactor'] .bg {
+  display: none;
+}
+:root[data-theme='reactor'] .glow {
+  background:
+    radial-gradient(ellipse at 76% 42%, hsl(calc(94.3 + var(--rx-turn, 0)) 100% 57.8% / 0.3) 0, hsl(calc(96 + var(--rx-turn, 0)) 83.3% 47.1% / 0.1) 30%, transparent 60%),
+    radial-gradient(ellipse at 50% 108%, hsl(calc(96 + var(--rx-turn, 0)) 83.3% 47.1% / 0.22), transparent 55%);
+}
+:root[data-theme='reactor'] .avatar {
+  background: linear-gradient(135deg, hsl(calc(93.8 + var(--rx-turn, 0)) 100% 92.4%), hsl(calc(90.9 + var(--rx-turn, 0)) 73.4% 63.1%));
+}
+.rx-bg svg {
+  position: absolute;
+  fill: none;
+  stroke: hsl(calc(92.3 + var(--rx-turn, 0)) 74.6% 52.2%);
+}
+/* floor: a flat grid tilted away; it moves by exactly one cell and starts over, so it seems to come closer endlessly */
+.rx-floor {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 1920px;
+  height: 380px;
+  overflow: hidden;
+  perspective: 420px;
+  perspective-origin: 50% 0;
+  opacity: 0.3;
+  /* faded out well before the horizon: the lines there are thinner than a pixel and would flicker while moving */
+  -webkit-mask-image: linear-gradient(transparent 22%, #000 82%);
+  mask-image: linear-gradient(transparent 22%, #000 82%);
+}
+.rx-floor i {
+  position: absolute;
+  left: -960px;
+  bottom: 0;
+  width: 3840px;
+  height: 900px;
+  transform-origin: 50% 100%;
+  transform: rotateX(76deg);
+  overflow: hidden;
+}
+.rx-floor i::before {
+  content: '';
+  position: absolute;
+  inset: -120px 0 0;
+  background:
+    repeating-linear-gradient(90deg, hsl(calc(92.3 + var(--rx-turn, 0)) 74.6% 52.2%) 0 3px, transparent 3px 120px),
+    repeating-linear-gradient(hsl(calc(92.3 + var(--rx-turn, 0)) 74.6% 52.2%) 0 3px, transparent 3px 120px);
+  animation: rx-run 3s linear infinite;
+}
+@keyframes rx-run {
+  to {
+    transform: translateY(120px);
+  }
+}
+.rx-orb,
+.rx-rings {
+  right: 40px;
+  top: 60px;
+  width: 960px;
+  height: 960px;
+}
+.rx-orb {
+  stroke-width: 1.5;
+  opacity: 0.3;
+  animation: rx-turn 160s linear infinite;
+}
+.rx-orb .rx-back {
+  opacity: 0.35;
+}
+.rx-orb circle {
+  fill: hsl(calc(88.2 + var(--rx-turn, 0)) 100% 77.1%);
+  stroke: none;
+}
+.rx-rings {
+  stroke-width: 2;
+  opacity: 0.28;
+  animation: rx-turn 90s linear infinite reverse;
+}
+@keyframes rx-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rx-orb,
+  .rx-rings,
+  .rx-floor i::before {
+    animation: none;
+  }
+}
+
+/* Controller buttons A, B, X, Y: colored like on a translucent controller, with only a soft sheen (data-pad: pad-buttons.js).
+   !important because the shared gray look in css/glass.css uses it. */
+:root[data-theme='reactor'] [data-pad] {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 55%),
+    color-mix(in srgb, var(--pad) 82%, #000) !important;
+  color: var(--pad-ink) !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.22), inset 0 -1px 2px rgba(0, 0, 0, 0.3);
+}
+:root[data-theme='reactor'] [data-pad='a'] {
+  --pad: #0b9a5c;
+  --pad-ink: hsl(calc(147.8 + var(--rx-turn, 0)) 100% 92%);
+}
+:root[data-theme='reactor'] [data-pad='b'] {
+  --pad: #d11610;
+  --pad-ink: #ffe0dc;
+}
+:root[data-theme='reactor'] [data-pad='x'] {
+  --pad: #0d4bb5;
+  --pad-ink: #dbe8ff;
+}
+:root[data-theme='reactor'] [data-pad='y'] {
+  --pad: #e29c00;
+  --pad-ink: #fff6d1;
+}
+
+/* Home with a game banner: the picture gets the area. It is fully opaque, sphere and rings fade out so they do not shine
+   through. The floor grid is only shown where the bottom of the screen is free: on Home (fainter, behind the cards) and
+   in the store hub. In other views content covers it, and the visible scraps look like rays out of the middle. */
+:root[data-theme='reactor'] :is(.rx-orb, .rx-rings, .rx-floor) {
+  transition: opacity 0.5s;
+}
+:root[data-theme='reactor'] #stage.has-hero:is(:not([data-view]), [data-view='home']) :is(.rx-orb, .rx-rings) {
+  opacity: 0;
+}
+:root[data-theme='reactor'] #stage[data-view]:not([data-view='home'], [data-view='store'][data-sub='hub']) .rx-floor {
+  opacity: 0;
+}
+:root[data-theme='reactor'] #stage:is(:not([data-view]), [data-view='home']) .rx-floor {
+  opacity: 0.14;
+}
+:root[data-theme='reactor'] #stage.has-hero .herobg {
+  opacity: 1;
+}
+
+/* Stores: dark green glass with a wire grid instead of the bright store colors; the color of a store (--c, store-hub.js)
+   stays as a small light so the tiles can still be told apart. !important because the color is set inline. */
+:root[data-theme='reactor'] .hub-t {
+  background:
+    radial-gradient(ellipse at 100% 0, color-mix(in srgb, var(--c) 30%, transparent), transparent 62%),
+    linear-gradient(180deg, hsl(calc(92.9 + var(--rx-turn, 0)) 100% 69.6% / 0.09), transparent 45%),
+    repeating-linear-gradient(90deg, hsl(calc(92.3 + var(--rx-turn, 0)) 74.6% 52.2% / 0.09) 0 1px, transparent 1px 44px),
+    repeating-linear-gradient(0deg, hsl(calc(92.3 + var(--rx-turn, 0)) 74.6% 52.2% / 0.09) 0 1px, transparent 1px 44px),
+    hsl(calc(112.2 + var(--rx-turn, 0)) 62.2% 7.3% / 0.84) !important;
+  border: 1px solid hsl(calc(92.3 + var(--rx-turn, 0)) 74.6% 52.2% / 0.34);
+}
+:root[data-theme='reactor'] .hub-t::before {
+  content: '';
+  position: absolute;
+  left: 40px;
+  top: 38px;
+  width: 54px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--c);
+  box-shadow: 0 0 16px 2px color-mix(in srgb, var(--c) 70%, transparent);
+}
+:root[data-theme='reactor'] .hub-t.hub-wide::before {
+  left: 0;
+  top: 24px;
+  width: 6px;
+  height: 46px;
+}
+:root[data-theme='reactor'] .hub-t.on {
+  border-color: hsl(calc(82.8 + var(--rx-turn, 0)) 100% 61.4%);
+}
+:root[data-theme='reactor'] .hub-t.on .hub-n {
+  color: hsl(calc(83.2 + var(--rx-turn, 0)) 100% 80.2%);
+  text-shadow: 0 0 18px hsl(calc(93.7 + var(--rx-turn, 0)) 100% 59.8% / 0.5);
+}
+:root[data-theme='reactor'] .hub-s {
+  color: var(--ink2);
+  opacity: 1;
+}
+:root[data-theme='reactor'] .hub-l {
+  background: hsl(calc(92.3 + var(--rx-turn, 0)) 74.6% 52.2% / 0.18);
+  color: hsl(calc(83.2 + var(--rx-turn, 0)) 100% 80.2%);
+}
+
+/* Home without a banner: the big hexagons turn green (their color is a hue per game, --h, set inline: !important).
+   On "All games" they are gone, the sphere alone is the picture there. */
+:root[data-theme='reactor'] .art polygon {
+  fill: hsl(calc(92.3 + var(--rx-turn, 0)) 74.6% 52.2% / 0.07) !important;
+  stroke: hsl(calc(87.9 + var(--rx-turn, 0)) 67.7% 53.9%) !important;
+}
+:root[data-theme='reactor'] #stage:has(.shelf .card.more.on) .art {
+  display: none;
+}
+
+/* "All games" tile: the same glass and wire grid as the store tiles */
+:root[data-theme='reactor'] .shelf .card.more {
+  background:
+    linear-gradient(180deg, hsl(calc(92.9 + var(--rx-turn, 0)) 100% 69.6% / 0.09), transparent 45%),
+    repeating-linear-gradient(90deg, hsl(calc(92.3 + var(--rx-turn, 0)) 74.6% 52.2% / 0.09) 0 1px, transparent 1px 44px),
+    repeating-linear-gradient(0deg, hsl(calc(92.3 + var(--rx-turn, 0)) 74.6% 52.2% / 0.09) 0 1px, transparent 1px 44px),
+    hsl(calc(112.2 + var(--rx-turn, 0)) 62.2% 7.3% / 0.88);
+  border: 1px solid hsl(calc(92.3 + var(--rx-turn, 0)) 74.6% 52.2% / 0.34);
+}
+:root[data-theme='reactor'] .shelf .card.more.on {
+  border-color: hsl(calc(82.8 + var(--rx-turn, 0)) 100% 61.4%);
+  color: hsl(calc(83.2 + var(--rx-turn, 0)) 100% 80.2%);
+}
+:root[data-theme='reactor'] .shelf .card.more i {
+  color: hsl(calc(82.8 + var(--rx-turn, 0)) 100% 61.4%);
+}

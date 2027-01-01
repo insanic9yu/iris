@@ -1,0 +1,105 @@
+{
+  "name": "iris",
+  "productName": "Iris",
+  "version": "0.1.0",
+  "description": "Iris – console frontend",
+  "license": "GPL-3.0-only",
+  "author": "brathu",
+  "homepage": "https://github.com/insanic9yu/iris#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/insanic9yu/iris.git"
+  },
+  "bugs": {
+    "url": "https://github.com/insanic9yu/iris/issues"
+  },
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder",
+    "test": "node --test test/",
+    "lint": "eslint .",
+    "format": "prettier --write \"**/*.js\"",
+    "format:check": "prettier --check \"**/*.js\"",
+    "channels": "node tools/channels.js",
+    "shot": "electron tools/shot.js",
+    "check": "npm test && npm run lint && npm run format:check && npm run shot"
+  },
+  "dependencies": {
+    "@ghostery/adblocker-electron": "^2.5.0",
+    "qrcode": "^1.5.4",
+    "steam-session": "^1.9.3",
+    "steam-user": "^5.2.3"
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0",
+    "eslint": "^10.16.0",
+    "globals": "^17.14.0",
+    "prettier": "3.10.1"
+  },
+  "build": {
+    "appId": "de.iris.frontend",
+    "files": [
+      "main.js",
+      "audio-loopback.js",
+      "launcher.js",
+      "providers.js",
+      "limits.js",
+      "ipc-browser.js",
+      "ipc-library.js",
+      "ipc-art.js",
+      "ipc-downloads.js",
+      "ipc-files.js",
+      "ipc-remote.js",
+      "scanner.js",
+      "programs.js",
+      "library.js",
+      "companion.js",
+      "sysinfo.js",
+      "guide.js",
+      "artwork.js",
+      "net.js",
+      "popup-guard.js",
+      "overlay-window.js",
+      "game-hold.js",
+      "processes.js",
+      "userdata.js",
+      "store.js",
+      "modules/**/*",
+      "dl.js",
+      "shortcuts.js",
+      "files.js",
+      "admin.js",
+      "elevate.js",
+      "install-kit.js",
+      "linkcheck.js",
+      "browser.js",
+      "browser-preload.js",
+      "preload.js",
+      "src/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "helper/target/release",
+        "to": ".",
+        "filter": [
+          "iris-helper.exe",
+          "iris-elevate.exe"
+        ]
+      }
+    ],
+    "asarUnpack": [
+      "modules/altstore/scraper-host.js",
+      "modules/altstore/scrapers/**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "src/icon.png"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "src/icon.png"
+    }
+  }
+}

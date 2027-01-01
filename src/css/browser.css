@@ -1,0 +1,378 @@
+/* Iris browser (src/browser-view.js).
+   The area always stays in the document (only invisible), so the open page does not reload on a tab switch. */
+#browser {
+  position: absolute;
+  left: 96px;
+  top: 160px;
+  width: 1728px;
+  height: 860px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  visibility: hidden;
+  pointer-events: none;
+}
+#stage[data-view='browser'] #browser {
+  position: relative;
+  left: auto;
+  top: auto;
+  width: auto;
+  height: auto;
+  flex: 1;
+  min-height: 0;
+  margin-top: 26px;
+  visibility: visible;
+  pointer-events: auto;
+}
+#stage[data-view='browser'] :is(.hero, .filters, .shelf, .art) {
+  display: none;
+}
+/* no game banner behind the browser */
+#stage[data-view='browser'] .herobg {
+  display: none !important;
+}
+
+/* Bar */
+.bw-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  container-type: inline-size;   /* cqw: width of the bar, for moving aside at the bottom */
+}
+.bw-b,
+.bw-addr {
+  height: 64px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--card);
+  color: var(--ink);
+  font: 600 var(--fs-2xl)/1 Inter, sans-serif;
+  cursor: pointer;
+  transition:
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.2s,
+    opacity 0.2s;
+}
+.bw-b {
+  width: 64px;
+  flex: 0 0 64px;
+  display: grid;
+  place-items: center;
+  font-size: var(--fs-3xl);
+}
+.bw-b.dis {
+  color: color-mix(in srgb, var(--muted) 55%, transparent);
+}
+.bw-addr {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 28px;
+  font-size: var(--fs-l);
+  font-weight: 500;
+  text-align: left;
+}
+.bw-url {
+  line-height: 1.5; /* the button has line height 1: descenders (g, y, p) were cut off by overflow otherwise */
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--ink2);
+}
+.bw-dl {
+  font-weight: 700;
+  color: var(--cyan);
+}
+.bw-lock {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--muted) 50%, transparent);
+}
+.bw-lock.ok {
+  background: #2e9e3f;
+}
+.bw-lock.warn {
+  background: #e8a92b;
+}
+:is(.bw-b, .bw-addr).foc {
+  z-index: 1;
+  transform: scale(1.06);
+  box-shadow:
+    0 0 0 3px var(--ring),
+    0 0 0 4px rgba(255, 255, 255, 0.5),
+    0 0 26px 3px color-mix(in srgb, var(--ring) 55%, transparent),
+    inset 0 1px 1px rgba(255, 255, 255, 0.55);
+}
+
+/* The focused address field grows by 3 % per side (width = bar − 4 buttons − 4 gaps = 100cqw − 304px);
+   the buttons left and right move aside by exactly that much plus some air, instead of being covered */
+.bw-bar:has(.bw-addr.foc) .bw-b {
+  --dodge: calc(3cqw - 9px + 10px);
+  transform: translateX(calc(var(--dodge) * -1));
+}
+.bw-bar:has(.bw-addr.foc) .bw-addr ~ .bw-b {
+  transform: translateX(var(--dodge));
+}
+
+/* Loading bar */
+.bw-load {
+  height: 4px;
+  margin: -4px 30px 0;
+  border-radius: var(--r-xs);
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.bw-load.on {
+  opacity: 1;
+}
+.bw-load i {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: var(--cyan);
+  transition: width 0.4s ease-out;
+}
+.bw-load.on i {
+  animation: bwLoad 1.6s ease-in-out infinite;
+}
+@keyframes bwLoad {
+  0% { width: 15%; }
+  60% { width: 80%; }
+  100% { width: 92%; }
+}
+
+/* Page */
+.bw-frame {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+.bw-wv {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+}
+.bw-start {
+  overflow: hidden;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 54px;
+  background: var(--card);
+}
+#browser.on-start .bw-start {
+  display: flex;
+}
+#browser.on-start .bw-frame {
+  background: transparent;
+}
+#browser.on-start .bw-wv {
+  visibility: hidden;
+}
+/* large search field */
+.bw-search {
+  width: 900px;
+  height: 84px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0 34px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--muted) 16%, transparent);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.18);
+  color: var(--ink2);
+  font: 500 var(--fs-xl) Inter, sans-serif;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s, background 0.2s;
+}
+.bw-mag {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  border: 3px solid currentColor;
+  border-radius: 50%;
+}
+.bw-mag::after {
+  content: '';
+  position: absolute;
+  right: -9px;
+  bottom: -7px;
+  width: 10px;
+  height: 3px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+/* Speed dial cards */
+.bw-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  max-width: 1512px;
+}
+.bw-tile {
+  width: 232px;
+  height: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 0;
+  border-radius: var(--r-l);
+  background: color-mix(in srgb, var(--muted) 14%, transparent);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.18);
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s, background 0.2s;
+}
+.bw-ico {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  margin-bottom: 4px;
+  display: grid;
+  place-items: center;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+}
+.bw-ico b {
+  font: 700 var(--fs-3xl) Michroma, sans-serif;
+  color: #fff;
+}
+.bw-ico img {
+  position: absolute;
+  inset: 18px;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+.bw-tn {
+  max-width: 208px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font: 700 var(--fs-xl) Inter, sans-serif;
+  line-height: 1.4;
+}
+.bw-td {
+  max-width: 208px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font: 500 var(--fs-s) Inter, sans-serif;
+  color: var(--ink2);
+  line-height: 1.4;
+}
+:is(.bw-tile, .bw-search).foc {
+  transform: scale(1.06);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.22), transparent 60%),
+    color-mix(in srgb, var(--ring) 22%, transparent);
+  box-shadow:
+    0 0 0 3px var(--ring),
+    0 0 0 4px rgba(255, 255, 255, 0.5),
+    0 0 26px 3px color-mix(in srgb, var(--ring) 55%, transparent),
+    inset 0 1px 1px rgba(255, 255, 255, 0.55);
+}
+.bw-search.foc {
+  color: var(--ink);
+  transform: scale(1.03);
+}
+.bw-note {
+  font: 500 var(--fs-m) Inter, sans-serif;
+  color: var(--ink2);
+  opacity: 0.8;
+}
+
+/* button help at the bottom right, as in the other areas */
+.bw-hint {
+  display: flex;
+  align-self: flex-end;
+  justify-content: flex-end;
+  gap: 24px;
+  font: 500 var(--fs-m) Inter, sans-serif;
+  color: var(--ink2);
+}
+.bw-hint span {
+  display: flex;
+  align-items: center;
+}
+.bw-hint b {
+  display: inline-grid;
+  place-items: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: var(--r-pill);
+  margin-right: 9px;
+  color: #fff;
+  font-size: var(--fs-xs);
+}
+.bw-hint b.wide {
+  background: color-mix(in srgb, var(--muted) 45%, transparent);
+}
+
+/* Pointer mode */
+.bw-cursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 3;
+  display: none;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.55));
+}
+.bw-cursor.click svg {
+  transform: scale(0.8);
+  transform-origin: 20% 15%;
+}
+
+/* Full screen: the page fills the whole stage (1920 × 1080), header, bar and button help are gone */
+#stage.bw-full > header,
+#stage.bw-full > .legend { display: none; }
+#stage.bw-full[data-view='browser'] #browser {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  margin: 0;
+  gap: 0;
+  z-index: 6;
+}
+#stage.bw-full #browser :is(.bw-bar, .bw-load, .bw-hint) { display: none; }
+#stage.bw-full #browser .bw-frame { border-radius: 0; box-shadow: none; }
+
+.bw-ico.has b {
+  visibility: hidden;
+}
+.bw-ico.full img {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

@@ -1,0 +1,199 @@
+/* Iris – Settings page (categories left, rows right) (formerly in styles.css; mind the order of the files in index.html and overlay.html) */
+#settings {
+  display: none;
+  position: relative;
+  margin-top: 36px;
+  flex: 1;
+  min-height: 0;
+}
+#stage[data-view='settings'] #settings {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+#stage[data-view='settings'] :is(.hero, .filters, .shelf, .art, .legend [data-act='x'], .legend [data-act='y']) {
+  display: none;
+}
+.sh {
+  font-family: Michroma, sans-serif;
+  font-weight: 400;
+  font-size: 60px;
+  letter-spacing: 6px;
+}
+/* Settings: categories on the left, the settings of the selected category on the right */
+.sx {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+  flex: 1;
+  min-height: 0;          /* long categories scroll in the panel instead of running out of the picture at the bottom */
+  padding-bottom: 48px;   /* gap to the bottom bar */
+}
+.sx-cats {
+  width: 504px;            /* 440 px categories + 2 × 32 px buffer (border-box) */
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 100%;
+  overflow-y: auto;        /* many categories: the list scrolls instead of running out of the picture at the bottom */
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  padding: 32px;           /* space for the focus ring, glow (~30 px) and enlargement, otherwise overflow cuts it off */
+  margin: -32px;
+}
+.sx-cats::-webkit-scrollbar {
+  display: none;
+}
+.cat {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  height: 58px; /* 11 categories × 58 + gaps fit exactly into the visible list (744 px), without cutting off "System" */
+  padding: 0 28px;
+  border-radius: 22px;
+  font-size: var(--fs-xl);
+  font-weight: 600;
+  color: var(--ink2);
+  text-align: left;
+  transition:
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.2s,
+    background 0.2s,
+    color 0.2s;
+}
+.cat.sel {
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: inset 6px 0 0 var(--accent);
+}
+.cat.foc {
+  box-shadow: 0 0 0 4px var(--cyan);
+  transform: scale(1.03);
+}
+.cat.sel.foc {
+  box-shadow:
+    inset 6px 0 0 var(--accent),
+    0 0 0 4px var(--cyan);
+}
+.sx-pane {
+  width: 1180px;
+  max-height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  scroll-padding: 28px 0;  /* selected row with some air to the edge */
+  padding: 10px 36px 28px; /* room for enlargement and glow of the selected row (the pane is the visible box, so the room is inside) */
+  border-radius: var(--r-l);
+  background: var(--card);
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--shade) 12%, transparent);
+}
+.sx-t {
+  padding: 14px 24px 8px;
+  font-family: Michroma, sans-serif;
+  font-size: var(--fs-m);
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--ink2);
+}
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 88px;
+  padding: 10px 24px;
+  border-radius: var(--r-m);
+  font-size: var(--fs-xl);
+  font-weight: 600;
+}
+.row.ro {
+  min-height: 64px;
+}
+/* Subheading inside a category (e.g. Stores: General / itch.io / Altstore) */
+.sx-h {
+  margin: 14px 24px 2px;
+  padding-top: 12px;
+  border-top: 1px solid color-mix(in srgb, var(--muted) 22%, transparent);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--ink2);
+}
+.sx-pane::-webkit-scrollbar {
+  display: none;
+}
+.sx-t + .sx-h {
+  margin-top: 4px;
+  padding-top: 0;
+  border-top: 0;
+}
+.rl {
+  flex: 1;
+  min-width: 0;
+}
+.rl small {
+  display: block;
+  margin-top: 3px;
+  font-size: var(--fs-m);
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--ink2);
+}
+.rv {
+  flex: none;
+  font-size: var(--fs-l);
+  font-weight: 600;
+  color: var(--ink2);
+}
+.row {
+  transition: transform 0.3s cubic-bezier(.34,1.56,.64,1), box-shadow 0.2s, background 0.2s;
+}
+.row.foc {
+  box-shadow: 0 0 0 4px var(--cyan);
+  background: color-mix(in srgb, var(--cyan) 14%, transparent);
+  transform: scale(1.02);
+}
+.opts {
+  display: flex;
+  flex: none;
+  gap: 10px;
+}
+.opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 24px;
+  border-radius: var(--r-pill);
+  font-size: var(--fs-l);
+  font-weight: 600;
+  background: color-mix(in srgb, var(--muted) 18%, transparent);
+  color: var(--ink2);
+}
+.opt[aria-pressed='true'] {
+  background: var(--accent);
+  color: #fff;
+}
+/* Action buttons (not switches): gray, the selected button of the selected row is colored */
+.opt.act.on {
+  background: var(--accent);
+  color: #fff;
+}
+.opt.act.danger.on {
+  background: #e8392b;
+}
+.opt.dis {
+  opacity: 0.45;
+}
+.sw {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.7);
+}
+/* :where() = specificity 0. Before, the rule was so strong (3 IDs) that it overrode the own transitions
+   of #toast (sliding in) and .herobg. */
+:where(#stage > :not(#launch, #boot)) {
+  transition: opacity 0.4s;
+}

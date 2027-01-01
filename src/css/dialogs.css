@@ -1,0 +1,84 @@
+/* Iris – SteamGridDB key window (#keybox) and toast (formerly in styles.css; mind the order of the files in index.html and overlay.html) */
+#keybox {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  display: none;
+  place-items: center;
+  background: color-mix(in srgb, var(--shade) 55%, transparent);
+  backdrop-filter: blur(8px);
+}
+#keybox.on {
+  display: grid;
+}
+.kb {
+  width: 900px;
+  padding: 44px 48px 36px;
+  border-radius: var(--r-xl);
+  background: var(--card);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+.kt {
+  font-family: Michroma, sans-serif;
+  font-size: var(--fs-l);
+  letter-spacing: 6px;
+  color: var(--ink2);
+}
+.kb p {
+  margin: 18px 0 22px;
+  font-size: var(--fs-xl);
+  color: var(--ink2);
+}
+#kin {
+  width: 100%;
+  padding: 20px 26px;
+  border-radius: var(--r-m);
+  border: 0;
+  background: color-mix(in srgb, var(--muted) 18%, transparent);
+  color: var(--ink);
+  font:
+    600 var(--fs-xl) ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+  outline: none;
+  box-shadow: 0 0 0 4px var(--cyan);
+}
+.kh {
+  margin-top: 18px;
+  font-size: var(--fs-l);
+  color: var(--ink2);
+}
+#toast {
+  position: absolute;
+  left: 50%;
+  top: 150px;
+  transform: translateX(-50%);
+  padding: 16px 34px;
+  border-radius: var(--r-pill);
+  background: var(--toast);
+  color: var(--toastink);
+  font-size: var(--fs-xl);
+  opacity: 0;
+  transition: opacity 0.25s;
+  pointer-events: none;
+  z-index: 5;
+}
+#toast.show {
+  opacity: 1;
+}
+.padchip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  border-radius: var(--r-pill);
+  background: var(--card);
+  font-family: Inter, system-ui, sans-serif;
+  font-weight: 600;
+  font-size: var(--fs-m);
+  letter-spacing: 0;
+}
+#paddot.off {
+  background: #9aa9c0;
+}

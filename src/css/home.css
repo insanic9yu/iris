@@ -1,0 +1,422 @@
+/* Iris – header, navigation, avatar, Home (banner, title, play time, filter, shelf with cards) (formerly in styles.css; mind the order of the files in index.html and overlay.html) */
+.bg,
+.glow,
+.art {
+  position: absolute;
+  pointer-events: none;
+}
+.bg {
+  inset: 0;
+}
+.glow {
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 74% 30%,
+    hsl(var(--h) 90% 70%/0.7) 0,
+    hsl(var(--h) 90% 70%/0.3) 32%,
+    hsl(var(--h) 90% 70%/0) 62%
+  );
+}
+.art {
+  right: 170px;
+  top: 130px;
+  width: 580px;
+  height: 580px;
+}
+.herobg {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 1450px;
+  height: 780px;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.5s;
+  pointer-events: none;
+  /* faded softly on the left, bottom and top (top: runs out gently behind the header) */
+  -webkit-mask-image:
+    linear-gradient(to left, #000 35%, transparent 100%), linear-gradient(to bottom, #000 55%, transparent 100%),
+    linear-gradient(to bottom, transparent 10%, #000 30%);
+  -webkit-mask-composite: source-in, source-in;
+  mask-image:
+    linear-gradient(to left, #000 35%, transparent 100%), linear-gradient(to bottom, #000 55%, transparent 100%),
+    linear-gradient(to bottom, transparent 10%, #000 30%);
+  mask-composite: intersect, intersect;
+}
+#stage.has-hero .herobg {
+  opacity: 0.85;
+}
+.herobg::before,
+.hpi::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--img, none) var(--gx, 50%) var(--gy, 0%) / cover no-repeat;
+  transform: scale(var(--gz, 1));
+  transform-origin: var(--gx, 50%) var(--gy, 0%);
+}
+#stage.has-hero .art {
+  display: none;
+}
+#stage:is(
+    [data-view='settings'],
+    [data-view='library'],
+    [data-view='store'],
+    [data-view='altstore'],
+    [data-view='friends'],
+    [data-view='profile'],
+    [data-view='media']
+  )
+  .herobg {
+  display: none;
+}
+.card.art-on {
+  background-color: var(--shade);
+}
+.card.art-on::before {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  clip-path: none;
+  background: var(--img) var(--gx, 50%) var(--gy, 50%) / cover no-repeat;
+  transform: scale(var(--gz, 1));
+  transform-origin: var(--gx, 50%) var(--gy, 50%);
+}
+.card.art-on::after {
+  display: none;
+}
+header {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+header .right {
+  margin-left: auto; /* stays at the right edge, with or without the Spotify pill on the left */
+}
+nav {
+  display: flex;
+  gap: 4px;
+  padding: 7px;
+  border-radius: var(--r-pill);
+  background: var(--card);
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--shade) 12%, transparent);
+}
+nav button {
+  font-family: Inter, sans-serif;
+  font-weight: 600;
+  font-size: var(--fs-s);
+  letter-spacing: 1.6px;
+  padding: 15px 14px;
+  border-radius: var(--r-pill);
+}
+nav button[aria-current] {
+  background: var(--accent);
+  color: #fff;
+}
+.navwrap {
+  /* Navigation centered on the screen, independent of the width of the Spotify pill and the right group */
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.bump {
+  min-width: 64px;
+  padding: 10px 18px;
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--shade) 12%, transparent);
+  font-family: Michroma, sans-serif;
+  font-size: var(--fs-xs);
+  letter-spacing: 2px;
+  text-align: center;
+  color: var(--ink2);
+  transition:
+    transform 0.12s,
+    background 0.12s,
+    color 0.12s;
+}
+.bump.hit {
+  transform: scale(0.88);
+  background: var(--accent);
+  color: #fff;
+}
+.right {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-family: Michroma, sans-serif;
+  font-size: var(--fs-l);
+  letter-spacing: 2px;
+  color: var(--ink2);
+}
+.avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fff, #bdeafb);
+  box-shadow:
+    0 0 0 4px var(--cyan),
+    0 8px 20px color-mix(in srgb, var(--accent) 25%, transparent);
+  display: grid;
+  place-items: center;
+}
+/* The avatar is the way into the profile (formerly the PROFILE tab): clickable, glows while the profile is open */
+.avatar {
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s;
+}
+.avatar.on {
+  transform: scale(1.1);
+  box-shadow:
+    0 0 0 4px var(--cyan),
+    0 0 0 6px rgba(255, 255, 255, 0.5),
+    0 0 30px 6px color-mix(in srgb, var(--cyan) 60%, transparent);
+}
+#nav.none .navpill {
+  opacity: 0;
+}
+.hero {
+  position: relative;
+  margin-top: 130px;
+}
+/* long game names: smaller and at most two lines, so nothing slides onto the play time and the row below (setTitle in app.js) */
+.hero h1 {
+  max-width: 1300px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  /* Michroma has deep descenders (g, y): with line height 1.2 they were cut off by overflow */
+  line-height: 1.34;
+  margin-bottom: -6px;
+}
+.hero h1.long {
+  font-size: 68px;
+  letter-spacing: 4px;
+}
+.hero h1.xlong {
+  font-size: 52px;
+  letter-spacing: 3px;
+}
+h1 {
+  font-family: Michroma, sans-serif;
+  font-weight: 400;
+  font-size: 88px;
+  line-height: 1.2;
+  letter-spacing: 6px;
+}
+.meta {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: var(--fs-xl);
+  color: var(--ink2);
+}
+.dot {
+  width: 12px;
+  height: 13px;
+  background: var(--accent);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+.vmu {
+  margin-top: 26px;
+  display: flex;
+  width: 420px;
+  border-radius: 24px;
+  background: color-mix(in srgb, var(--shade) 42%, transparent);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.22);
+  overflow: hidden;
+}
+/* Play time display: glass tile in the accent color */
+.lcd {
+  flex: 1;
+  padding: 14px 22px 16px;
+  color: var(--ink);
+}
+.lcd b {
+  font-family: Michroma, sans-serif;
+  font-weight: 400;
+  font-size: var(--fs-2xl);
+  letter-spacing: 2px;
+}
+.lcd small {
+  display: block;
+  font-size: var(--fs-s);
+  margin-top: 4px;
+  color: var(--ink2);
+}
+.segs {
+  display: flex;
+  gap: 5px;
+  margin-top: 12px;
+}
+.segs i {
+  flex: 1;
+  height: 8px;
+  border-radius: var(--r-xs);
+  background: color-mix(in srgb, var(--muted) 25%, transparent);
+}
+.segs i.on {
+  background: var(--cyan);
+  box-shadow: 0 0 10px var(--cyan);
+}
+.filters {
+  position: relative;
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.pills {
+  display: flex;
+  gap: 12px;
+}
+.pill {
+  padding: 14px 30px;
+  border-radius: var(--r-pill);
+  background: var(--card);
+  font-weight: 600;
+  font-size: var(--fs-l);
+  letter-spacing: 1px;
+}
+.pill[aria-pressed='true'],
+.pill.on {
+  background: var(--accent);
+  color: #fff;
+}
+.count {
+  font-size: var(--fs-l);
+  color: var(--ink2);
+}
+.shelf {
+  position: relative;
+  height: 420px;
+  flex-shrink: 0;
+  margin: 8px -96px -58px;
+  padding: 0 96px;
+  overflow: hidden;
+}
+.track {
+  display: flex;
+  gap: 30px;
+  padding: 26px 0;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.card {
+  position: relative;
+  flex: 0 0 260px;
+  height: 320px;
+  display: flex;
+  align-items: flex-end;
+  padding: 22px;
+  border-radius: var(--r-l);
+  text-align: left;
+  overflow: hidden;
+  background: linear-gradient(160deg, hsl(var(--h) 60% var(--l1)), hsl(var(--h) 70% var(--l2)));
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--shade) 16%, transparent);
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s;
+}
+.card::before,
+.card::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  transform: translate(-50%, -50%);
+  clip-path: polygon(50% 0, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+}
+.card::before {
+  width: 300px;
+  height: 300px;
+  background: hsl(var(--h) 85% 60%/0.35);
+}
+.card::after {
+  width: 180px;
+  height: 180px;
+  background: rgba(255, 255, 255, 0.5);
+}
+.card.on {
+  transform: scale(1.1);
+  z-index: 2;
+  box-shadow:
+    0 0 0 5px var(--cyan),
+    0 16px 32px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+.c {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.t {
+  font-weight: 600;
+  font-size: var(--fs-xl);
+  line-height: 1.15;
+}
+.g {
+  font-size: var(--fs-m);
+  color: var(--ink2);
+}
+.fav {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 46px;
+  height: 50px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  background: #f2c230;
+  color: #1b2a41;
+  font-style: normal;
+  font-size: var(--fs-l);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+.fav.dl {
+  background: var(--cyan);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+}
+.empty {
+  font-size: var(--fs-xl);
+  color: var(--ink2);
+  padding: 140px 0 0 6px;
+}
+.legend {
+  position: relative;
+  margin-top: 2px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 26px;
+  font-size: var(--fs-s);
+  color: var(--ink2);
+  opacity: 0.9;
+}
+.legend button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border-radius: var(--r-pill);
+  padding: 2px 6px;
+}
+.legend b {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: var(--fs-xs);
+  color: #fff;
+}

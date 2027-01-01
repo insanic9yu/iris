@@ -1,0 +1,38 @@
+/* Iris Apps (apps-view.js): tiles in the brand color of each app, detail page. Info line, progress bar and keys from the
+   Recomps page (.rc-info, .rc-bar, .rc-src, .rc-keys in css/steam.css). */
+/* Two rows of tiles; rows outside them are hidden by opacity (.off), so the grid keeps --glow-room on every side */
+.ap-grid{height:calc(550px + 2 * var(--glow-room));margin:calc(14px - var(--glow-room)) calc(-1 * var(--glow-room));padding:var(--glow-room);overflow:hidden}
+.ap-track{display:grid;grid-template-columns:repeat(3,1fr);column-gap:36px;row-gap:30px;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.ap-g{position:relative;height:260px;border:0;border-radius:32px;padding:30px 36px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;text-align:left;color:#fff;cursor:pointer;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.3);transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .25s,opacity .25s;font-family:Inter,sans-serif}
+.ap-g.off{opacity:0;pointer-events:none}
+.ap-g::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.2),transparent 42%);box-shadow:inset 0 1px 1px rgba(255,255,255,.45)}
+.ap-g.on{z-index:2;transform:scale(1.05);box-shadow:0 0 0 4px var(--ring),0 0 0 5px rgba(255,255,255,.5),0 0 34px 6px color-mix(in srgb,var(--ring) 50%,transparent)}
+.ap-icon{position:absolute;left:36px;top:30px;width:84px;height:84px;border-radius:22px;overflow:hidden;display:grid;place-items:center;background:rgba(255,255,255,.16);box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.ap-icon img,.ap-dicon img{width:100%;height:100%;object-fit:cover}
+.ap-icon b{font:700 44px Michroma,Inter,sans-serif}
+.ap-n{font:700 34px Michroma,Inter,sans-serif;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ap-s{font:500 var(--fs-s)/1.35 Inter,sans-serif;opacity:.88;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ap-badge{position:absolute;right:28px;top:28px;padding:6px 16px;border-radius:var(--r-pill);background:#2fbf71;color:#fff;font:700 var(--fs-xs) Inter,sans-serif;font-style:normal}
+.ap-badge.up{background:#e8a92b}
+.ap-badge.run{background:color-mix(in srgb, var(--shade) 60%, transparent)}
+/* Detail page */
+.ap-det .ap-dh{display:flex;gap:40px;margin-bottom:8px}
+.ap-dart{position:relative;width:520px;height:300px;flex:none;border-radius:var(--r-m);overflow:hidden;display:grid;place-items:center;box-shadow:0 14px 34px rgba(0,0,0,.4)}
+.ap-shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ap-dicon{position:relative;width:132px;height:132px;border-radius:32px;overflow:hidden;display:grid;place-items:center;background:rgba(255,255,255,.16);box-shadow:0 10px 28px rgba(0,0,0,.35);color:#fff}
+.ap-shot ~ .ap-dicon{position:absolute;left:22px;bottom:22px;width:88px;height:88px;border-radius:22px}
+.ap-dicon b{font:700 64px Michroma,Inter,sans-serif}
+.ap-dtx{min-width:0;flex:1}
+.ap-dtx .mg-sub{margin:6px 0 4px}
+.ap-tag{font-size:var(--fs-l);color:var(--ink)}
+.ap-meta{margin-top:6px;font-size:var(--fs-m);color:var(--ink2)}
+.ap-desc{margin:14px 0 0;font-size:var(--fs-s);line-height:1.45;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.ap-det .mg-o{height:64px;margin-top:8px}
+/* Row "Apps" in the store list (store-hub.js): one wide tile per app store */
+.hub-dl.hub-apps{margin-top:30px}
+.hub-apps .hub-drow{margin-top:12px}
+.hub-t.hub-wide{flex:none;width:100%;height:96px;padding:0 40px;border-radius:26px;flex-direction:row;align-items:center;justify-content:flex-start;gap:28px}
+.hub-t.hub-wide.on{transform:scale(1.01)}   /* the tile is as wide as the view: more would push its glow past --glow-room */
+.hub-t.hub-wide .hub-n{font-size:32px}
+.hub-t.hub-wide .hub-l{top:50%;transform:translateY(-50%)}
+.hub-row:has(~ .hub-apps) .hub-t{height:250px}   /* room for the row "Apps" below */

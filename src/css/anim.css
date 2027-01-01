@@ -1,0 +1,239 @@
+/* Iris – animations (fade-in, focus bounces up, opening one after another) (formerly in styles.css; mind the order of the files in index.html and overlay.html) */
+/* ===== Animations ===== */
+@keyframes vIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.93);
+  }
+}
+@keyframes titleIn {
+  from {
+    opacity: 0;
+    transform: translateX(-34px);
+  }
+}
+@keyframes metaIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@keyframes heroIn {
+  from {
+    opacity: 0.15;
+    transform: scale(1.045);
+  }
+}
+@keyframes heroOut {
+  from {
+    opacity: 0.85;
+  }
+  to {
+    opacity: 0;
+  }
+}
+/* old banner that fades out over the new one */
+.herobg.herofade {
+  animation: heroOut 0.45s ease forwards;
+}
+@keyframes rowIn {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+}
+@keyframes boxIn {
+  from {
+    opacity: 0;
+    transform: translateY(34px) scale(0.95);
+  }
+}
+@keyframes navPop {
+  0% {
+    transform: scale(0.9);
+  }
+  60% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+/* The views only slide in, without fading: while a glass surface or a parent of it is see-through (opacity below 1), the
+   sharp background shows through, so tab bars, tiles and panels were clear at first and turned blurry only afterwards */
+#settings,
+#library,
+#steamv,
+.hero,
+.filters {
+  animation: vSlide 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+.shelf {
+  animation: vIn 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) 0.06s backwards; /* only covers, no glass */
+}
+@keyframes vSlide {
+  from {
+    transform: translateY(24px);
+  }
+}
+.filters {
+  animation-delay: 0.03s;
+}
+#title.in {
+  animation: titleIn 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.meta.in,
+.vmu.in {
+  animation: metaIn 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.herobg.in {
+  animation: heroIn 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+nav button {
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+nav button[aria-current] {
+  animation: navPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+#mgr,
+#gmenu,
+#keybox {
+  animation: fadeIn 0.22s ease-out;
+}
+#mgr > .mg-box,
+.gm-box,
+.kb {
+  animation: boxIn 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.1) backwards;
+}
+/* Focus: the selected element bounces up – even if it was just redrawn */
+@keyframes focPop {
+  from {
+    transform: scale(1);
+  }
+}
+:is(.card.on, .sv-g.on .sv-c, .fr-r.on, .row.foc, .cat.foc, .mg-o.foc, .mg-row.foc, .pk-t.foc, .gm-o.foc, .sv-chip.foc, .sv-btn.foc) {
+  animation: focPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.grid .card {
+  transition:
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.25s,
+    opacity 0.25s;
+}
+
+/* when scrolling fast only glide softly, do not bounce on every step */
+#stage.fast :is(.card.on, .sv-g.on .sv-c, .fr-r.on, .row.foc, .cat.foc, .mg-o.foc, .mg-row.foc, .pk-t.foc, .gm-o.foc, .sv-chip.foc, .sv-btn.foc) {
+  animation: none;
+}
+
+/* Opening: tiles and rows fade in one after another (once per page/window).
+   The selected element also gets the focus effect; the same animation names
+   make sure nothing restarts when moving on. */
+.anim-in :is(.card, .sv-g, .pk-t) {
+  animation: popIn 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+.anim-in :is(.fr-r, .row, .mg-o, .mg-row) {
+  animation: rowIn 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+.anim-in :is(.card.on, .pk-t.foc) {
+  animation:
+    popIn 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) backwards,
+    focPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.anim-in :is(.fr-r.on, .row.foc, .cat.foc, .mg-o.foc, .mg-row.foc) {
+  animation:
+    rowIn 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) backwards,
+    focPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+:is(.anim-in, .anim-in .sv-track) > :nth-child(2):not(.on):not(.foc) { animation-delay: 0.025s; }
+:is(.anim-in, .anim-in .sv-track) > :nth-child(3):not(.on):not(.foc) { animation-delay: 0.05s; }
+:is(.anim-in, .anim-in .sv-track) > :nth-child(4):not(.on):not(.foc) { animation-delay: 0.075s; }
+:is(.anim-in, .anim-in .sv-track) > :nth-child(5):not(.on):not(.foc) { animation-delay: 0.1s; }
+:is(.anim-in, .anim-in .sv-track) > :nth-child(6):not(.on):not(.foc) { animation-delay: 0.12s; }
+:is(.anim-in, .anim-in .sv-track) > :nth-child(n + 7):not(.on):not(.foc) { animation-delay: 0.14s; }
+.card {
+  transition:
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.25s;
+}
+.legend b {
+  transition: transform 0.15s;
+}
+.legend button:active b {
+  transform: scale(0.88);
+}
+#toast {
+  transform: translate(-50%, -14px);
+  transition:
+    opacity 0.25s,
+    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+#toast.show {
+  transform: translate(-50%, 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  #boot {
+    display: none;
+  }
+}
+
+/* "All games" tile at the end of the Home shelf */
+.card.more {
+  background: color-mix(in srgb, var(--muted) 14%, transparent);
+  border: 2px dashed color-mix(in srgb, var(--muted) 45%, transparent);
+  box-shadow: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: var(--ink);
+  font-family: Michroma, sans-serif;
+  font-size: var(--fs-l);
+  letter-spacing: 3px;
+  text-align: center;
+}
+.card.more::before,
+.card.more::after {
+  display: none;
+}
+.card.more i {
+  font-style: normal;
+  font-size: 54px;
+  line-height: 1;
+  color: var(--accent);
+}
+.card.more small {
+  font-family: Inter, sans-serif;
+  font-size: var(--fs-m);
+  letter-spacing: 0;
+  color: var(--ink2);
+}
+.card.more.on {
+  border-style: solid;
+  border-color: transparent;
+  background: color-mix(in srgb, var(--cyan) 16%, transparent);
+}
+
+/* after fast scrolling: do not bounce the last selected element again */
+:is(.card.on, .sv-g.on .sv-c, .fr-r.on, .row.foc, .cat.foc, .mg-o.foc, .mg-row.foc, .pk-t.foc, .gm-o.foc, .sv-chip.foc, .sv-btn.foc).nopop {
+  animation: none;
+}

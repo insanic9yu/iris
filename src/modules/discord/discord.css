@@ -1,0 +1,299 @@
+/* Discord voice overlay (for discord-ui.js): channel, members, talking, volume */
+#dcv {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--shade) 55%, transparent);
+  backdrop-filter: blur(8px);
+}
+/* Input windows (setup) lie above the overlay */
+#dcv ~ #mgr {
+  z-index: 12;
+}
+.dc-box {
+  width: 1000px;
+  max-height: 980px;
+  padding: 40px 48px 30px;
+  border-radius: var(--r-xl);
+  background: var(--card);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  animation: fadeIn 0.18s ease-out;
+}
+.dc-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  margin-bottom: 22px;
+}
+.dc-head .dc-tt {
+  flex: 1;
+  min-width: 0;
+}
+.dc-t {
+  font-family: Michroma, sans-serif;
+  font-size: var(--fs-m);
+  letter-spacing: 6px;
+  color: var(--ink2);
+}
+.dc-t i {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 14px;
+  border-radius: 50%;
+  background: #5865f2;
+  vertical-align: 1px;
+}
+.dc-sub {
+  margin-top: 10px;
+  font-family: Inter, sans-serif;
+  font-weight: 600;
+  font-size: var(--fs-3xl);
+  letter-spacing: -0.3px;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dc-pills {
+  display: flex;
+  gap: 12px;
+  flex: none;
+  padding-top: 6px;
+}
+.dc-pill {
+  padding: 10px 22px;
+  border-radius: var(--r-pill);
+  font-size: var(--fs-l);
+  font-weight: 600;
+  background: rgba(59, 165, 93, 0.22);
+  color: var(--ink);
+}
+.dc-pill.off {
+  background: rgba(232, 57, 43, 0.22);
+}
+.dc-list {
+  min-height: 120px;
+  max-height: 714px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  /* room for the ring and glow of the selected row (--glow-room, css/glass.css); the margin keeps the rows in place */
+  padding: 12px var(--glow-room) 28px;
+  margin: -6px calc(-1 * var(--glow-room)) -14px;
+}
+/* if the list continues below, it fades out (as in the library) */
+.dc-list.more {
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 70px), transparent);
+  mask-image: linear-gradient(#000 calc(100% - 70px), transparent);
+}
+.dc-list::-webkit-scrollbar {
+  display: none;
+}
+.dc-r {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  height: 84px;
+  margin-top: 10px;
+  padding: 0 24px;
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--muted) 14%, transparent);
+  font-size: var(--fs-xl);
+  font-weight: 600;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s;
+}
+.dc-r.foc {
+  box-shadow: 0 0 0 4px var(--cyan);
+  background: color-mix(in srgb, var(--cyan) 20%, transparent);
+  transform: scale(1.02);
+}
+.dc-r.danger.foc {
+  background: rgba(232, 57, 43, 0.16);
+  box-shadow: 0 0 0 4px #e8392b;
+}
+.dc-av {
+  position: relative;
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--muted) 30%, transparent);
+  box-shadow: 0 0 0 0 #3ba55d;
+  transition: box-shadow 0.15s;
+}
+.dc-av img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.dc-r.sp .dc-av {
+  box-shadow: 0 0 0 4px #3ba55d, 0 0 18px #3ba55d;
+}
+.dc-n {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dc-n small {
+  font-size: var(--fs-s);
+  font-weight: 400;
+  color: var(--ink2);
+}
+.dc-f {
+  flex: none;
+  padding: 4px 12px;
+  border-radius: var(--r-pill);
+  font-style: normal;
+  font-size: var(--fs-xs);
+  letter-spacing: 1px;
+  background: rgba(232, 57, 43, 0.22);
+}
+.dc-vol {
+  position: relative;
+  flex: none;
+  width: 210px;
+  height: 34px;
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--muted) 22%, transparent);
+  overflow: hidden;
+}
+.dc-vol i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: #5865f2;
+  opacity: 0.7;
+}
+.dc-vol b {
+  position: relative;
+  display: block;
+  text-align: center;
+  font-size: var(--fs-s);
+  line-height: 34px;
+}
+.dc-vol.mu i {
+  width: 0 !important;
+}
+.dc-msg {
+  padding: 22px 8px 6px;
+  font-size: var(--fs-xl);
+  line-height: 1.5;
+  color: var(--ink2);
+}
+.dc-msg b {
+  color: var(--ink);
+}
+.dc-msg ol {
+  margin: 10px 0 0 28px;
+  padding: 0;
+}
+.dc-msg li {
+  margin-top: 6px;
+}
+.dc-box .mg-foot {
+  margin-top: 24px;
+  gap: 14px;
+  font-size: var(--fs-l);
+}
+.dc-box .mg-foot .hint {
+  white-space: nowrap;
+  font-size: var(--fs-m);
+}
+.dc-box .mg-foot button {
+  gap: 8px;
+  padding: 4px 2px;
+}
+.dc-cnt {
+  flex: none;
+  padding: 6px 16px;
+  border-radius: var(--r-pill);
+  font-size: var(--fs-m);
+  font-weight: 600;
+  background: rgba(59, 165, 93, 0.25);
+}
+.dc-avs {
+  display: flex;
+  flex: none;
+  padding-left: 10px;
+}
+.dc-avs img {
+  width: 42px;
+  height: 42px;
+  margin-left: -12px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--shade);
+}
+
+/* Friend list: where is the linked friend in Discord? (steam-friends.js) */
+.fr-st.dcv {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.25;
+}
+.fr-dc {
+  max-width: 340px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: var(--fs-s);
+  font-weight: 600;
+  color: #7983f5;
+}
+.fr-dc2 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin: 8px 0 0;
+  font-size: var(--fs-l);
+  font-weight: 600;
+  color: #7983f5;
+}
+.fr-dc2 i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: #5865f2;
+  vertical-align: 1px;
+}
+/* three buttons on the friend card: a bit more compact, so nothing wraps */
+.fr-act.x3 {
+  gap: 12px;
+}
+.fr-act.x3 .sv-btn {
+  padding-left: 22px;
+  padding-right: 26px;
+  font-size: var(--fs-xl);
+  white-space: nowrap;
+}
+.fr-dc3 {
+  margin: 2px 0 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--fs-l);
+  color: #7983f5;
+}
+/* the card sets color and size for p elements in the header itself: override them specifically here */
+.fr-top p.fr-dc2,
+.fr-top p.fr-dc3 {
+  color: #7983f5;
+}
+.fr-top p.fr-dc2 {
+  font-size: var(--fs-l);
+}
+.fr-top p.fr-dc3 {
+  font-size: var(--fs-m);
+}

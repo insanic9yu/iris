@@ -1,0 +1,83 @@
+/* Iris – Library (header, info line, grid; same layout as Recomps, css/steam.css) (formerly in styles.css; mind the order of the files in index.html and overlay.html) */
+#library {
+  display: none;
+  position: relative;
+  margin-top: 30px; /* like #steamv */
+  flex: 1;
+  min-height: 0;
+}
+#stage[data-view='library'] #library {
+  display: flex;
+  flex-direction: column;
+}
+#stage[data-view='library'] :is(.hero, .filters, .shelf, .art) {
+  display: none;
+}
+/* Header: title on the left, tabs on the right (as in the stores, .sv-chips). The info line below is .rc-info. */
+.lbhead,
+#linfo {
+  flex: none;
+}
+/* Button hints: same place as in the grid of Recomps */
+.al-dh.lb-keys {
+  right: -10px;
+}
+/* Grid with portrait covers, title and source below; two rows per page.
+   Size and room for the glow: css/glass.css */
+.gridwrap {
+  flex: none;
+  overflow: hidden;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(8, 176px);
+  column-gap: 30px;
+  justify-content: space-between;
+  row-gap: 22px;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.grid .lg {
+  width: 176px;
+  height: 330px;
+  transition: opacity 0.25s;
+}
+.grid .lg.off {
+  opacity: 0;
+  pointer-events: none;
+}
+.grid .card {
+  display: block;
+  width: 176px;
+  height: 264px;
+  flex: none;
+  border-radius: 18px;
+}
+/* Tile "Get more apps" at the end of the tab Apps (look: .card.more in anim.css) */
+.grid .card.more {
+  display: flex;
+  font-size: var(--fs-m);
+}
+.lg .lg-t,
+.lg .lg-s {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lg .lg-t {
+  /* Space for the enlarged card (13 px) and its focus ring (5 px): the title stays in place */
+  margin-top: 21px;
+  font-size: var(--fs-s);
+  font-weight: 700;
+}
+.lg .lg-s {
+  margin-top: 3px;
+  font-size: var(--fs-xs);
+  color: var(--ink2);
+}
+.lg.on .lg-t {
+  color: var(--cyan);
+}
+.grid .empty {
+  grid-column: 1/-1;
+  padding-top: 60px;
+}

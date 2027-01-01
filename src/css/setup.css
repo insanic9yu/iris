@@ -1,0 +1,367 @@
+/* Guided setup (setup.js): text and choices on the left, the sphere with one node per step on the right */
+#setup {
+  position: absolute;
+  inset: 0;
+  z-index: 6; /* above the pages, below the windows of manager.js (7), the menus and the on-screen keyboard */
+  overflow: hidden;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 76% 45%, color-mix(in srgb, var(--accent) 34%, transparent), transparent 55%),
+    radial-gradient(ellipse at 50% 112%, color-mix(in srgb, var(--accent) 40%, transparent), transparent 55%), var(--bg2);
+}
+#setup[hidden] {
+  display: none;
+}
+.su-floor {
+  position: absolute;
+  left: -50%;
+  right: -50%;
+  bottom: 0;
+  height: 330px;
+  transform: perspective(500px) rotateX(62deg);
+  transform-origin: bottom;
+  opacity: 0.18;
+  background:
+    repeating-linear-gradient(90deg, var(--cyan) 0 2px, transparent 2px 120px),
+    repeating-linear-gradient(var(--cyan) 0 2px, transparent 2px 120px);
+  -webkit-mask-image: linear-gradient(transparent, #000);
+}
+.su-main {
+  position: absolute;
+  left: 110px;
+  top: 120px;
+  width: 840px;
+}
+.su-kick {
+  font:
+    400 19px Michroma,
+    sans-serif;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--ink2);
+}
+.su-main h1 {
+  margin: 18px 0 14px;
+  font:
+    400 58px/1.2 Michroma,
+    sans-serif;
+  letter-spacing: 3px;
+}
+.su-text {
+  max-width: 760px;
+  font-size: 24px;
+  line-height: 1.55;
+  color: var(--ink2);
+}
+.su-html {
+  margin-top: 32px;
+}
+.su-html:empty {
+  margin-top: 8px;
+}
+.su-items {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 30px;
+}
+.su-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.su-btn,
+.su-choice,
+.su-row {
+  /* one ring only: the border itself. The background reaches under it, otherwise a gradient repeats into the border
+     and leaves a bright line at the edge */
+  border: 3px solid color-mix(in srgb, var(--cyan) 18%, transparent);
+  color: var(--ink);
+  background: color-mix(in srgb, var(--accent) 22%, transparent) border-box;
+  cursor: pointer;
+}
+#setup .foc {
+  border-color: var(--cyan);
+  box-shadow: 0 0 30px color-mix(in srgb, var(--cyan) 55%, transparent);
+}
+.su-btn {
+  height: 72px;
+  padding: 0 40px;
+  border-radius: 36px;
+  font:
+    600 24px Inter,
+    sans-serif;
+}
+.su-btn.pri {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.26), transparent 55%) border-box,
+    var(--accent) border-box;
+  color: #fff;
+}
+.su-choice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px 12px 28px;
+  border-radius: 22px;
+}
+.su-choice span {
+  flex: 1;
+  font-size: 24px;
+  font-weight: 600;
+}
+.su-choice b {
+  padding: 11px 22px;
+  border-radius: 28px;
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--ink2);
+}
+.su-choice b.set {
+  background: var(--accent);
+  color: #fff;
+}
+.su-row {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  min-height: 118px;
+  padding: 14px 32px;
+  border-radius: 24px;
+}
+.su-row > i {
+  width: 8px;
+  height: 62px;
+  border-radius: 4px;
+  background: var(--c);
+}
+.su-row > div {
+  flex: 1;
+}
+.su-row h3 {
+  font:
+    400 27px Michroma,
+    sans-serif;
+}
+.su-row p {
+  margin-top: 4px;
+  font-size: 19px;
+  color: var(--ink2);
+}
+.su-row > span {
+  font-size: 20px;
+  font-weight: 600;
+}
+.su-qr {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+.su-code {
+  flex: none;
+  width: 260px;
+  height: 260px;
+  padding: 14px;
+  border-radius: 22px;
+  background: #fff;
+}
+.su-code img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.su-how {
+  font-size: 23px;
+  line-height: 1.55;
+  user-select: text;
+}
+.su-how code {
+  display: inline-block;
+  padding: 2px 12px;
+  border-radius: 10px;
+  font:
+    600 21px Inter,
+    sans-serif;
+  background: color-mix(in srgb, var(--accent) 34%, transparent);
+}
+#setup .su-ok {
+  color: #6fe0a0;
+  font-size: 21px;
+  font-weight: 600;
+}
+.su-html > .su-ok,
+.su-html > .su-note {
+  margin-top: 22px;
+}
+.su-html > .su-ok:first-child {
+  margin-top: 0;
+  font-size: 26px;
+}
+.su-advice {
+  max-width: 800px;
+  padding: 18px 26px;
+  border-radius: 18px;
+  border-left: 5px solid var(--cyan);
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--ink2);
+  background: color-mix(in srgb, var(--accent) 24%, transparent);
+}
+.su-advice b {
+  display: block;
+  font-size: 23px;
+  color: var(--ink);
+}
+.su-note {
+  font-size: 20px;
+  color: var(--ink2);
+}
+.su-big {
+  font:
+    400 40px Michroma,
+    sans-serif;
+}
+.su-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 22px;
+}
+.su-chips span {
+  padding: 12px 24px;
+  border-radius: 28px;
+  font-size: 21px;
+  background: color-mix(in srgb, var(--accent) 26%, transparent);
+}
+.su-chips b {
+  margin-right: 10px;
+  color: var(--cyan);
+}
+.su-keys p {
+  padding: 16px 0;
+  font-size: 22px;
+  color: var(--ink2);
+  border-bottom: 1px solid color-mix(in srgb, var(--cyan) 20%, transparent);
+}
+.su-keys b {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ink);
+}
+
+/* the sphere: it brightens with every step */
+.su-ring {
+  position: absolute;
+  left: 1020px;
+  top: 120px;
+  width: 800px;
+  height: 800px;
+  pointer-events: none;
+}
+.su-sph {
+  position: absolute;
+  left: 20px;
+  top: 20px;
+  width: 760px;
+  height: 760px;
+  fill: none;
+  stroke: var(--cyan);
+  stroke-width: 1.6;
+  opacity: calc(0.14 + var(--su-p, 0) * 0.36);
+  transition: opacity 0.6s;
+  animation: rx-turn 160s linear infinite;
+}
+.su-sph circle {
+  fill: var(--cyan);
+  stroke: none;
+}
+.su-circle {
+  position: absolute;
+  left: 40px;
+  top: 40px;
+  width: 720px;
+  height: 720px;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--cyan) 28%, transparent);
+}
+.su-logo {
+  position: absolute;
+  left: 290px;
+  top: 290px;
+  width: 220px;
+  height: 220px;
+  filter: drop-shadow(0 0 34px color-mix(in srgb, var(--cyan) 65%, transparent));
+}
+.su-node {
+  position: absolute;
+}
+.su-node i {
+  position: absolute;
+  left: -15px;
+  top: -15px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 3px solid color-mix(in srgb, var(--cyan) 35%, var(--bg2));
+  background: var(--bg2);
+  transition: all 0.35s;
+}
+.su-node span {
+  position: absolute;
+  left: -100px;
+  top: 32px;
+  width: 200px;
+  text-align: center;
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--ink2);
+}
+.su-node.above span {
+  top: -58px;
+}
+.su-node.done i {
+  border-color: var(--cyan);
+  background: var(--cyan);
+  box-shadow: 0 0 22px var(--cyan);
+}
+.su-node.now i {
+  left: -24px;
+  top: -24px;
+  width: 48px;
+  height: 48px;
+  border-color: var(--cyan);
+  background: #eef8ff;
+  box-shadow: 0 0 28px var(--cyan);
+}
+.su-node.now span {
+  color: var(--ink);
+}
+.su-foot {
+  position: absolute;
+  right: 80px;
+  bottom: 46px;
+  display: flex;
+  gap: 34px;
+}
+.su-foot button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 0;
+  background: none;
+  color: var(--ink2);
+  font:
+    500 22px Inter,
+    sans-serif;
+  cursor: pointer;
+}
+.su-foot b {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+  color: #fff;
+  background: #4a5878;
+}

@@ -1,0 +1,16 @@
+node_modules/
+backup/
+dist/
+out/
+*.log
+*.zip
+.DS_Store
+Thumbs.db
+
+# Screenshot test: generated images and reference (create locally, see tools/shot.js)
+tools/out/
+tools/baseline/
+pc-catalog.json
+
+# Rust helpers: build output (cargo)
+helper/target/

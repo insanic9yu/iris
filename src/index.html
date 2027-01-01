@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Iris</title>
+  <!-- Only own scripts; images and videos may come from https (Steam, covers), nothing else from the network. Styles may be inline (the UI sets them by script). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: file: https:; media-src 'self' file: https:; font-src 'self'; connect-src 'self'; frame-src http: https:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/dialogs.css">
+  <link rel="stylesheet" href="css/boot.css">
+  <link rel="stylesheet" href="css/settings.css">
+  <link rel="stylesheet" href="css/launch.css">
+  <link rel="stylesheet" href="css/library.css">
+  <link rel="stylesheet" href="css/anim.css">
+  <link rel="stylesheet" href="css/tweaks.css">
+  <link rel="stylesheet" href="css/bridge.css">
+  <link rel="stylesheet" href="css/guide.css">
+  <link rel="stylesheet" href="css/manager.css">
+  <link rel="stylesheet" href="css/steam.css">
+  <link rel="stylesheet" href="modules/steam-online/steam-online.css">
+  <link rel="stylesheet" href="modules/itch/itch.css">
+  <link rel="stylesheet" href="modules/apps/apps.css">
+  <link rel="stylesheet" href="css/osk.css">
+  <link rel="stylesheet" href="modules/discord/discord.css">
+  <link rel="stylesheet" href="modules/spotify/spotify.css">
+  <link rel="stylesheet" href="css/browser.css">
+  <link rel="stylesheet" href="css/setup.css">
+  <link rel="stylesheet" href="css/glass.css">
+  <link rel="stylesheet" href="css/reactor.css">
+</head>
+<body>
+<div id="stage" style="--h:200">
+
+  <!-- Background: honeycombs, color glow, banner of the selected game -->
+  <svg class="bg" width="1920" height="1080" aria-hidden="true">
+    <defs>
+      <polygon id="hx" points="0,-55 48,-27.5 48,27.5 0,55 -48,27.5 -48,-27.5" style="fill:var(--hexfill);fill-opacity:.45;stroke:var(--hexstroke);stroke-opacity:.28;stroke-width:3"/>
+      <pattern id="hp" width="103.92" height="180" patternUnits="userSpaceOnUse">
+        <use href="#hx" x="51.96" y="60"/><use href="#hx" x="0" y="150"/><use href="#hx" x="103.92" y="150"/><use href="#hx" x="0" y="-30"/><use href="#hx" x="103.92" y="-30"/>
+      </pattern>
+      <radialGradient id="hg" cx=".5" cy=".5" r=".75">
+        <stop offset=".35" style="stop-color:var(--fade)" stop-opacity="1"/>
+        <stop offset=".7" style="stop-color:var(--fade)" stop-opacity=".7"/>
+        <stop offset="1" style="stop-color:var(--fade)" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="1920" height="1080" fill="url(#hp)"/>
+    <rect width="1920" height="1080" fill="url(#hg)"/>
+  </svg>
+  <!-- Background of the theme "Reactor" (css/reactor.css): floor grid and a wireframe sphere; hidden in the other themes -->
+  <div class="rx-bg" aria-hidden="true">
+    <div class="rx-floor"><i></i></div>
+    <svg class="rx-orb" viewBox="-480 -480 960 960"><path class="rx-back" d="M-64 337L-130 378M106 378L-130 378M-64 337L106 378M-64 337L-261 252M-130 378L-261 252M-381 91L-316 234M-261 252L-316 234M-381 91L-261 252M-381 91L-368 -126M-245 -306L-368 -126M-261 252L-293 29M-381 91L-293 29M-64 337L-106 174M-261 252L-106 174M-118 -41L-293 29M-106 174L-293 29M-118 -41L-106 174M106 378L121 252M-64 337L121 252M245 306L302 234M106 378L302 234M269 91L121 252M302 234L121 252M269 91L302 234M157 -306L316 -234M316 -234L130 -378M157 -306L130 -378M130 -378L-51 -360M157 -306L-51 -360M-245 -306L-51 -360M-106 -378L-51 -360M-245 -306L-106 -378M-51 -360L23 -204M157 -306L23 -204M-245 -306L-213 -204M-51 -360L-213 -204M-118 -41L23 -204M-213 -204L23 -204M-118 -41L-213 -204M23 -204L251 -126M157 -306L251 -126M-118 -41L89 29M23 -204L89 29M269 91L251 -126M89 29L251 -126M269 91L89 29M316 -234L251 -126M269 91L382 0M251 -126L382 0M316 -234L382 0M381 -91L382 0M-293 29L-213 -204M-368 -126L-213 -204M-368 -126L-293 29M121 252L89 29M-106 174L89 29M-106 174L121 252M368 126L382 0M302 234L382 0M368 126L302 234"/><path d="M-157 306L-251 126M-251 126L-23 204M-157 306L-23 204M-269 -91L-89 -29M-251 126L-89 -29M-269 -91L-251 126M118 41L-23 204M-89 -29L-23 204M118 41L-89 -29M-23 204L51 360M-157 306L51 360M118 41L213 204M-23 204L213 204M245 306L51 360M213 204L51 360M245 306L213 204M51 360L-130 378M-157 306L-130 378M245 306L106 378M51 360L106 378M-130 378L-316 234M-157 306L-316 234M-251 126L-316 234M-381 91L-382 0M-316 234L-382 0M-251 126L-382 0M-269 -91L-382 0M213 204L368 126M245 306L368 126M118 41L293 -29M213 204L293 -29M381 -91L368 126M293 -29L368 126M381 -91L293 -29M-89 -29L106 -174M118 41L106 -174M-269 -91L-121 -252M-89 -29L-121 -252M64 -337L106 -174M-121 -252L106 -174M64 -337L-121 -252M-382 0L-302 -234M-269 -91L-302 -234M-382 0L-368 -126M-245 -306L-302 -234M-368 -126L-302 -234M381 -91L261 -252M316 -234L261 -252M381 -91L316 -234M64 -337L130 -378M261 -252L130 -378M64 -337L261 -252M64 -337L-106 -378M130 -378L-106 -378M106 -174L261 -252M293 -29L261 -252M293 -29L106 -174M-302 -234L-106 -378M-121 -252L-106 -378M-121 -252L-302 -234"/><g><circle cx="-157" cy="306" r="4"/><circle cx="245" cy="306" r="4"/><circle cx="64" cy="-337" r="4"/><circle cx="118" cy="41" r="4"/><circle cx="381" cy="-91" r="4"/><circle cx="-269" cy="-91" r="4"/><circle cx="-251" cy="126" r="4"/><circle cx="-89" cy="-29" r="4"/><circle cx="-23" cy="204" r="4"/><circle cx="213" cy="204" r="4"/><circle cx="51" cy="360" r="4"/><circle cx="-316" cy="234" r="4"/><circle cx="-382" cy="0" r="4"/><circle cx="293" cy="-29" r="4"/><circle cx="368" cy="126" r="4"/><circle cx="-121" cy="-252" r="4"/><circle cx="106" cy="-174" r="4"/><circle cx="-302" cy="-234" r="4"/><circle cx="261" cy="-252" r="4"/><circle cx="130" cy="-378" r="4"/><circle cx="-106" cy="-378" r="4"/></g></svg>
+    <svg class="rx-rings" viewBox="-480 -480 960 960"><ellipse rx="470" ry="130" transform="rotate(-18)"/><ellipse rx="440" ry="95" transform="rotate(24)" stroke-dasharray="3 14"/></svg>
+  </div>
+  <div class="glow"></div>
+  <div class="herobg" id="herobg"></div>
+  <svg class="art" id="art" viewBox="-340 -340 680 680" aria-hidden="true"></svg>
+
+  <!-- Header -->
+  <header>
+    <div class="navwrap">
+      <span class="bump" id="bumpL" aria-hidden="true">LB</span>
+      <nav id="nav">
+        <button aria-current="page">HOME</button><button>STORES</button><button>SPOTIFY</button><button>BROWSER</button><button>SETTINGS</button>
+      </nav>
+      <span class="bump" id="bumpR" aria-hidden="true">RB</span>
+    </div>
+    <div class="right">
+      <span class="padchip"><i class="dot off" id="paddot"></i><span id="pad">Keyboard</span></span>
+      <span id="clock"></span>
+      <div class="avatar" role="button" title="Profile"><svg width="38" height="38" viewBox="0 0 26 26" role="img" aria-label="Profile picture"><circle cx="13" cy="9" r="5" style="fill:var(--accent)"/><path d="M3 24c0-6 4.5-9 10-9s10 3 10 9z" style="fill:var(--accent)"/></svg></div>
+    </div>
+  </header>
+
+  <!-- Settings -->
+  <section id="settings"><h1 class="sh">Settings</h1><div class="sx"><div class="sx-cats" id="sxc"></div><div class="sx-pane" id="sxp"></div></div></section>
+
+  <!-- Library -->
+  <section id="library">
+    <div class="lbhead sv-head">
+      <h1 class="sh">Library</h1>
+      <div class="sv-chips" id="lchips"></div>
+    </div>
+    <div class="rc-info" id="linfo"></div>
+    <div class="gridwrap" id="gw"><div class="grid" id="grid"></div></div>
+    <div class="al-dh lb-keys" id="lkeys"></div>
+  </section>
+
+  <!-- Home -->
+  <section class="hero">
+    <h1 id="title"></h1>
+    <div class="meta"><span id="genre"></span><i class="dot"></i><span id="plat"></span></div>
+    <div class="vmu" aria-label="Play stats"><div class="lcd"><b id="hrs">—</b><small id="last"></small><div class="segs" id="segs"></div></div></div>
+  </section>
+  <div class="filters">
+    <div class="pills" id="pills"><b>RECENTLY PLAYED</b><i></i></div>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="shelf"><div class="track" id="track"></div></div>
+
+  <!-- Button bar -->
+  <div class="legend">
+    <button data-act="a"><b>A</b>Open</button>
+    <button data-act="x"><b>X</b>Favorite</button>
+    <button data-act="y"><b>Y</b>Options</button>
+    <button data-act="b"><b>B</b>Back</button>
+  </div>
+
+  <!-- Boot animation, API key input, messages -->
+  <div id="boot" aria-hidden="true"><svg id="bootart" class="ilogo" viewBox="-52 -52 104 104"></svg></div>
+  <div id="keybox">
+    <div class="kb">
+      <div class="kt">STEAMGRIDDB API KEY</div>
+      <p>Paste your key (Ctrl+V) and press Enter.</p>
+      <input id="kin" type="text" spellcheck="false" autocomplete="off" aria-label="SteamGridDB API key">
+      <div class="kh">Enter = save · Esc = cancel</div>
+    </div>
+  </div>
+  <div id="toast" role="status"></div>
+</div>
+
+<script src="util.js"></script>
+<script src="logo.js"></script>
+<script src="pad-buttons.js"></script>
+<script src="morph.js"></script>
+<script src="app.js"></script>
+<script src="home.js"></script>
+<script src="input.js"></script>
+<script src="glass-pill.js"></script>
+<script src="library-view.js"></script>
+<script src="sgdb-key.js"></script>
+<script src="ui-sounds.js"></script>
+<script src="sound.js"></script>
+<script src="boot.js"></script>
+<script src="games.config.js"></script>
+<script src="guide/guide-menu.js"></script>
+<script src="guide/guide-deck.js"></script>
+<script src="guide/guide-orbit.js"></script>
+<script src="electron-bridge.js"></script>
+<script src="manager.js"></script>
+<script src="view-kit.js"></script>
+<script src="modules/steam-online/steam-account.js"></script>
+<script src="modules/steam-online/steam-library.js"></script>
+<script src="modules/steam-online/steam-store.js"></script>
+<script src="modules/altstore/altstore-view.js"></script>
+<script src="modules/itch/itch-view.js"></script>
+<script src="modules/recomps/recomp-view.js"></script>
+<script src="modules/apps/apps-view.js"></script>
+<script src="modules/spotify/spotify-visual.js"></script>
+<script src="modules/spotify/spotify-view.js"></script>
+<script src="downloads.js"></script>
+<script src="files-view.js"></script>
+<script src="store-hub.js"></script>
+<script src="browser-view.js"></script>
+<script src="modules/steam-online/profile-backdrop.js"></script>
+<script src="modules/steam-online/steam-profile.js"></script>
+<script src="modules/steam-online/steam-friends.js"></script>
+<script src="modules/steam-online/friends-drawer.js"></script>
+<script src="settings.js"></script>
+<script src="modules/altstore/torbox-key.js"></script>
+<script src="osk.js"></script>
+<script src="modules/discord/discord-ui.js"></script>
+<script src="modules/spotify/spotify-card.js"></script>
+<script src="modules/steam-online/friends-guide.js"></script>
+<script src="modules/discord/discord-guide.js"></script>
+<script src="modules/spotify/spotify-guide.js"></script>
+<script src="modules/spotify/spotify-ui.js"></script>
+<script src="modules/itch/itch-ui.js"></script>
+<script src="modules/altstore/altstore-ui.js"></script>
+<script src="modules/recomps/recomps-ui.js"></script>
+<script src="modules/apps/apps-ui.js"></script>
+<script src="modules/steam-online/steam-downloads.js"></script>
+<script src="setup.js"></script>
+</body>
+</html>

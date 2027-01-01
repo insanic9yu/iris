@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: file:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Iris Overlay</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/dialogs.css">
+  <link rel="stylesheet" href="css/boot.css">
+  <link rel="stylesheet" href="css/settings.css">
+  <link rel="stylesheet" href="css/launch.css">
+  <link rel="stylesheet" href="css/library.css">
+  <link rel="stylesheet" href="css/anim.css">
+  <link rel="stylesheet" href="css/tweaks.css">
+  <link rel="stylesheet" href="css/bridge.css">
+  <link rel="stylesheet" href="css/guide.css">
+  <link rel="stylesheet" href="modules/spotify/spotify.css">
+  <link rel="stylesheet" href="css/reactor.css">
+  <style>
+    /* Transparent window over the game: only a dimming and the menu. Both fade in calmly, nothing bounces. */
+    html, body { background: transparent; }
+    body::before { content: ''; position: fixed; inset: 0; background: color-mix(in srgb, var(--shade) 80%, transparent); }
+    html.open body::before { animation: fadeIn .16s ease-out; }
+    #gmenu { background: none; backdrop-filter: none; animation: fadeIn .16s ease-out; }
+    /* the guide menu of a game is a column on the left: the game stays visible on the right */
+    html.blade:not([data-guide="1"]):not([data-guide="2"]) body::before { background: linear-gradient(90deg, color-mix(in srgb, var(--shade) 86%, transparent), color-mix(in srgb, var(--shade) 40%, transparent) 40%, color-mix(in srgb, var(--shade) 12%, transparent)); }
+    @keyframes ovRise { from { opacity: 0; transform: translateY(14px); } }
+    .gm-box { animation: ovRise .2s ease-out backwards; }
+    #stage { background: none; }
+  </style>
+</head>
+<body>
+  <div id="stage"></div>
+  <script src="util.js"></script>
+  <script src="ui-sounds.js"></script>
+  <script src="morph.js"></script>
+  <script src="pad-buttons.js"></script>
+  <script src="guide/guide-menu.js"></script>
+  <script src="guide/guide-deck.js"></script>
+  <script src="guide/guide-orbit.js"></script>
+  <script src="modules/spotify/spotify-card.js"></script>
+  <script src="modules/steam-online/friends-guide.js"></script>
+  <script src="modules/discord/discord-guide.js"></script>
+  <script src="modules/spotify/spotify-guide.js"></script>
+  <script src="overlay.js"></script>
+</body>
+</html>

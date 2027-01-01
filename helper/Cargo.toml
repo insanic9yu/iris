@@ -1,0 +1,15 @@
+[package]
+name = "iris-helper"
+version = "0.1.0"
+edition = "2021"
+description = "Iris: native helper for the Guide button, focus and freezing (replaces the long-running PowerShell process from guide.js)"
+publish = false
+
+# Deliberately no dependencies: only direct Windows calls (user32, kernel32, ntdll, xinput1_4).
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

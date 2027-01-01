@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b1626">
+<title>Iris PhoneLink</title>
+<link rel="icon" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<style>
+  :root { --bg:#0b1626; --card:#16263f; --card2:#1d3150; --ink:#eaf2ff; --ink2:#8fa3c4; --accent:#0074e0; --cyan:#6fd3f5; --ok:#2e9e3f; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; height:100%; background:var(--bg); color:var(--ink); font:16px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; overscroll-behavior:none; }
+  body { display:flex; flex-direction:column; user-select:none; -webkit-user-select:none; touch-action:manipulation; }
+  header { display:flex; align-items:center; justify-content:space-between; padding:calc(14px + env(safe-area-inset-top)) 18px 10px; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:5px; font-size:18px; }
+  .brand svg { width:40px; height:30px; flex:none; filter:drop-shadow(0 0 8px color-mix(in srgb,var(--cyan) 45%,transparent)); }
+  /* logo: a copy of src/logo.js and its colors in css/base.css */
+  .brand polygon { stroke:color-mix(in srgb,var(--accent) 16%,#01050a); stroke-width:1.6; stroke-linejoin:round; }
+  .brand .gf0 { fill:color-mix(in srgb,var(--cyan) 45%,#fff); } .brand .gf1 { fill:var(--cyan); } .brand .gf2 { fill:color-mix(in srgb,var(--cyan) 62%,var(--accent)); }
+  .brand .gf3 { fill:var(--accent); } .brand .gf4 { fill:color-mix(in srgb,var(--accent) 68%,#000); }
+  .brand .gring { fill:none; stroke:var(--cyan); stroke-width:3.6; stroke-linecap:round; }
+  .st { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--ink2); }
+  .dot { width:10px; height:10px; border-radius:50%; background:#c0392b; }
+  .dot.on { background:var(--ok); }
+  main { flex:1; min-height:0; overflow:auto; padding:6px 16px 16px; }
+  nav.tabs { display:flex; gap:6px; padding:8px 12px calc(10px + env(safe-area-inset-bottom)); background:#0a1322; border-top:1px solid #1d3150; }
+  nav.tabs button { flex:1; padding:12px 0; border:0; border-radius:14px; background:transparent; color:var(--ink2); font:600 13px inherit; }
+  nav.tabs button.on { background:var(--card2); color:var(--ink); }
+  button { font-family:inherit; color:var(--ink); }
+  .pane { display:none; } .pane.on { display:block; }
+
+  /* Remote */
+  .chips { display:flex; gap:8px; overflow-x:auto; padding:4px 0 14px; scrollbar-width:none; }
+  .chips::-webkit-scrollbar { display:none; }
+  .chip { flex:none; padding:10px 16px; border:0; border-radius:999px; background:var(--card); font:600 14px inherit; }
+  .chip:active { background:var(--accent); }
+  .pad { display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:center; margin-top:8px; }
+  .dpad { display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(3,1fr); gap:6px; aspect-ratio:1; }
+  .dpad button { border:0; border-radius:18px; background:var(--card); display:grid; place-items:center; }
+  .dpad button:active, .face button:active, .btn:active { background:var(--accent); transform:scale(.96); }
+  .dpad svg { width:34px; height:34px; stroke:var(--ink); fill:none; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
+  .dpad .c { background:transparent; pointer-events:none; }
+  .face { position:relative; aspect-ratio:1; }
+  .face button { position:absolute; width:34%; aspect-ratio:1; border:0; border-radius:50%; background:var(--card); font:700 22px inherit; }
+  .face .a { left:33%; bottom:0; } .face .b { right:0; top:33%; } .face .x { left:0; top:33%; } .face .y { left:33%; top:0; }
+  .face .a { background:#1f7a3a; } .face .b { background:#a8322a; } .face .x { background:#1d5fb4; } .face .y { background:#a8801a; }
+  .row { display:flex; gap:10px; margin-top:20px; }
+  .btn { flex:1; padding:16px 0; border:0; border-radius:16px; background:var(--card); font:600 16px inherit; }
+  .btn.guide { background:var(--accent); }
+  .btn.danger { background:#a8322a; } .btn.danger.sure { background:#e8392b; } .btn.dis { opacity:.4; }
+  .opts { display:flex; gap:6px; flex-wrap:wrap; margin-top:10px; }
+  .opts button { flex:1; min-width:64px; padding:10px 6px; border:0; border-radius:12px; background:var(--card2); font:600 14px inherit; }
+  .opts button.on { background:var(--accent); color:#fff; }
+  .sec { margin:10px 0; padding:14px; border-radius:16px; background:var(--card); }
+  .sec b { display:block; font-size:16px; } .sec small { color:var(--ink2); font-size:13px; }
+  .mem { padding:10px 0; border-top:1px solid #1d3150; } .mem:first-child { border-top:0; }
+  .mem .top { display:flex; align-items:center; gap:10px; } .mem .top b { flex:1; font-size:15px; }
+  .mem input[type=range] { width:100%; margin-top:6px; }
+  .spk b { color:var(--cyan); }
+  select { width:100%; padding:12px; border:0; border-radius:12px; background:var(--card2); color:var(--ink); font-size:16px; }
+  .hint { margin:18px 4px 0; font-size:13px; color:var(--ink2); text-align:center; }
+
+  /* Library */
+  .seg { display:flex; gap:6px; margin:4px 0 10px; }
+  .seg button { flex:1; padding:11px 0; border:0; border-radius:12px; background:var(--card); font:600 14px inherit; color:var(--ink2); }
+  .seg button.on { background:var(--accent); color:#fff; }
+  #q { width:100%; padding:14px 16px; border:0; border-radius:14px; background:var(--card); color:var(--ink); font-size:16px; outline:none; user-select:text; -webkit-user-select:text; }
+  .list { margin-top:10px; display:flex; flex-direction:column; gap:8px; }
+  .item { display:flex; align-items:center; gap:12px; padding:12px 14px; border-radius:16px; background:var(--card); }
+  .tile { position:relative; flex:none; width:46px; height:62px; border-radius:10px; overflow:hidden; display:grid; place-items:center; font-weight:700; font-size:20px; color:rgba(255,255,255,.9); box-shadow:0 4px 12px rgba(0,0,0,.35); }
+  .tile img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .meta { flex:1; min-width:0; }
+  .meta b { display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:16px; }
+  .meta small { color:var(--ink2); font-size:13px; }
+  .go { flex:none; padding:10px 16px; border:0; border-radius:12px; background:var(--accent); color:#fff; font:600 14px inherit; }
+  .go.dl { background:#1d5fb4; }
+  .empty { padding:30px 10px; text-align:center; color:var(--ink2); }
+
+  /* Text input */
+  /* System */
+  .cards { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:6px; }
+  .stat { padding:14px; border-radius:16px; background:var(--card); }
+  .stat.wide { grid-column:1 / -1; }
+  .stat small { display:block; color:var(--ink2); font-size:12px; letter-spacing:2px; text-transform:uppercase; }
+  .stat b { display:block; margin:4px 0 8px; font-size:26px; }
+  .stat em { font-style:normal; font-size:13px; color:var(--ink2); }
+  .bar { height:8px; border-radius:4px; background:#0b1626; overflow:hidden; }
+  .bar i { display:block; height:100%; width:0; background:var(--cyan); border-radius:4px; transition:width .6s; }
+  .bar i.hot { background:#e8a02b; } .bar i.crit { background:#e8392b; }
+  h3 { margin:20px 4px 8px; font-size:13px; letter-spacing:3px; color:var(--ink2); font-weight:600; }
+  .go.kill { background:#a8322a; } .go.kill.sure { background:#e8392b; }
+  .item.lock { opacity:.55; }
+  /* at the top: the phone keyboard comes from the bottom and would cover it there */
+  #txt { position:fixed; left:0; right:0; top:0; z-index:5; padding:calc(16px + env(safe-area-inset-top)) 16px 16px; background:#101f36; border-bottom:2px solid var(--cyan); display:none; box-shadow:0 12px 40px rgba(0,0,0,.5); }
+  #txt.on { display:block; }
+  #txt label { display:block; font-size:12px; letter-spacing:3px; color:var(--ink2); margin-bottom:8px; }
+  #tin { width:100%; padding:14px 16px; border:0; border-radius:14px; background:var(--card2); color:var(--ink); font-size:18px; outline:none; user-select:text; -webkit-user-select:text; }
+  #txt .row { margin-top:12px; }
+  #toast { position:fixed; left:50%; bottom:90px; transform:translateX(-50%); padding:10px 18px; border-radius:999px; background:#000c; color:#fff; font-size:14px; opacity:0; transition:opacity .25s; pointer-events:none; z-index:9; }
+  #toast.on { opacity:1; }
+
+  /* Liquid Glass as on the PC: translucent surfaces with blur, a bright edge, tinted buttons */
+  :root { --glass:rgba(60,95,150,.34); --edge:rgba(255,255,255,.28); --sheen:rgba(255,255,255,.14); }
+  html,body { background:radial-gradient(120% 70% at 15% 0%,#1b3f73 0%,transparent 60%),radial-gradient(90% 60% at 100% 100%,#0e4a68 0%,transparent 55%),#0b1626; background-attachment:fixed; }
+  .stat,.sec,.item,.chip,.seg button,#q,.opts button,select,.btn:not(.guide):not(.danger),nav.tabs {
+    background:linear-gradient(180deg,var(--sheen),transparent 55%),var(--glass);
+    -webkit-backdrop-filter:blur(16px) saturate(1.6); backdrop-filter:blur(16px) saturate(1.6);
+    box-shadow:inset 0 1px 1px var(--edge),inset 0 -1px 2px rgba(255,255,255,.05);
+  }
+  nav.tabs { border-top:0; box-shadow:inset 0 1px 1px var(--edge),0 -10px 30px rgba(0,0,0,.25); }
+  nav.tabs button { background:transparent; }
+  nav.tabs button.on,.go,.btn.guide,.opts button.on,.seg button.on {
+    background:linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,0) 55%),color-mix(in srgb,var(--accent) 82%,transparent);
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.55),inset 0 -2px 6px rgba(255,255,255,.12),0 6px 18px color-mix(in srgb,var(--accent) 38%,transparent);
+    -webkit-backdrop-filter:blur(6px) saturate(1.6); backdrop-filter:blur(6px) saturate(1.6); color:#fff;
+  }
+  .go.dl { --accent:#1d5fb4; }
+  .go.kill,.btn.danger { background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 55%),color-mix(in srgb,#e8392b 80%,transparent); box-shadow:inset 0 1px 1px rgba(255,255,255,.5); }
+  .bar { background:rgba(255,255,255,.1); }
+  #txt { background:linear-gradient(180deg,var(--sheen),transparent 45%),rgba(16,31,54,.78); -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px); }
+  /* Theme "Reactor" as on the PC (src/css/reactor.css): dark with a glow, a sphere and a floor grid. --rx-turn turns the
+     green into the accent color chosen on the PC */
+  .rx-bg { display:none; position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none; }
+  html[data-theme=reactor] {
+    --bg:hsl(calc(105 + var(--rx-turn, 0)) 71% 2.5%); --card:hsl(calc(109 + var(--rx-turn, 0)) 58% 9% / 0.9); --card2:hsl(calc(106 + var(--rx-turn, 0)) 55% 15%); --ink:hsl(calc(94 + var(--rx-turn, 0)) 72% 94%); --ink2:hsl(calc(100 + var(--rx-turn, 0)) 30% 68%); --accent:hsl(calc(97 + var(--rx-turn, 0)) 84% 29%); --cyan:hsl(calc(83 + var(--rx-turn, 0)) 100% 61%);
+    --glass:hsl(calc(100 + var(--rx-turn, 0)) 59% 21% / 0.34); --edge:hsl(calc(88 + var(--rx-turn, 0)) 100% 74% / 0.28); --sheen:hsl(calc(93 + var(--rx-turn, 0)) 100% 70% / 0.1);
+  }
+  html[data-theme=reactor], html[data-theme=reactor] body { background:var(--bg); }
+  html[data-theme=reactor] body { background:transparent; }
+  html[data-theme=reactor] { background:radial-gradient(110% 60% at 90% 20%,hsl(calc(95 + var(--rx-turn, 0)) 100% 50% / 0.24),transparent 60%),radial-gradient(100% 45% at 50% 108%,hsl(calc(96 + var(--rx-turn, 0)) 80% 48% / 0.22),transparent 60%),var(--bg); background-attachment:fixed; }
+  html[data-theme=reactor] .rx-bg { display:block; }
+  .rx-bg svg { position:absolute; right:-45vw; top:6vh; width:120vw; height:120vw; fill:none; stroke:hsl(calc(92 + var(--rx-turn, 0)) 74% 52%); stroke-width:1.5; opacity:.26; animation:rx-turn 160s linear infinite; }
+  .rx-bg svg .rx-back { opacity:.35; }
+  .rx-bg svg circle { fill:hsl(calc(89 + var(--rx-turn, 0)) 100% 77%); stroke:none; }
+  .rx-bg i { position:absolute; left:-100%; right:-100%; bottom:0; height:46vh; transform-origin:50% 100%; transform:perspective(420px) rotateX(68deg); opacity:.3;
+    background:repeating-linear-gradient(90deg,hsl(calc(92 + var(--rx-turn, 0)) 74% 52%) 0 2px,transparent 2px 70px),repeating-linear-gradient(hsl(calc(92 + var(--rx-turn, 0)) 74% 52%) 0 2px,transparent 2px 70px);
+    -webkit-mask-image:linear-gradient(transparent 20%,#000 85%); mask-image:linear-gradient(transparent 20%,#000 85%); }
+  @keyframes rx-turn { to { transform:rotate(360deg); } }
+  @media (prefers-reduced-motion:reduce) { .rx-bg svg { animation:none; } }
+  html[data-theme=reactor] nav.tabs { background:hsl(calc(105 + var(--rx-turn, 0)) 65% 5% / 0.9); }
+  html[data-theme=reactor] .mem { border-top-color:hsl(calc(92 + var(--rx-turn, 0)) 74% 52% / 0.3); }
+  html[data-theme=reactor] .bar { background:hsl(calc(92 + var(--rx-turn, 0)) 74% 52% / 0.14); }
+  html[data-theme=reactor] #txt { background:linear-gradient(180deg,var(--sheen),transparent 45%),hsl(calc(109 + var(--rx-turn, 0)) 60% 7% / 0.9); }
+  html[data-theme=reactor] :is(.stat,.sec,.item,.chip,.seg button,#q,.opts button,select,.btn:not(.guide):not(.danger)):not(.on) { border:1px solid hsl(calc(92 + var(--rx-turn, 0)) 74% 52% / 0.3); }
+  html[data-theme=reactor] :is(nav.tabs button.on,.go:not(.dl):not(.kill),.btn.guide,.opts button.on,.seg button.on) {
+    background:linear-gradient(180deg,rgba(255,255,255,.22),transparent 55%),hsl(calc(97 + var(--rx-turn, 0)) 80% 28%); box-shadow:inset 0 1px 1px rgba(255,255,255,.35),0 6px 18px hsl(calc(92 + var(--rx-turn, 0)) 74% 52% / 0.35); color:#fff;
+  }
+</style>
+</head>
+<body>
+<div class="rx-bg" aria-hidden="true"><svg viewBox="-480 -480 960 960"><path class="rx-back" d="M-64 337L-130 378M106 378L-130 378M-64 337L106 378M-64 337L-261 252M-130 378L-261 252M-381 91L-316 234M-261 252L-316 234M-381 91L-261 252M-381 91L-368 -126M-245 -306L-368 -126M-261 252L-293 29M-381 91L-293 29M-64 337L-106 174M-261 252L-106 174M-118 -41L-293 29M-106 174L-293 29M-118 -41L-106 174M106 378L121 252M-64 337L121 252M245 306L302 234M106 378L302 234M269 91L121 252M302 234L121 252M269 91L302 234M157 -306L316 -234M316 -234L130 -378M157 -306L130 -378M130 -378L-51 -360M157 -306L-51 -360M-245 -306L-51 -360M-106 -378L-51 -360M-245 -306L-106 -378M-51 -360L23 -204M157 -306L23 -204M-245 -306L-213 -204M-51 -360L-213 -204M-118 -41L23 -204M-213 -204L23 -204M-118 -41L-213 -204M23 -204L251 -126M157 -306L251 -126M-118 -41L89 29M23 -204L89 29M269 91L251 -126M89 29L251 -126M269 91L89 29M316 -234L251 -126M269 91L382 0M251 -126L382 0M316 -234L382 0M381 -91L382 0M-293 29L-213 -204M-368 -126L-213 -204M-368 -126L-293 29M121 252L89 29M-106 174L89 29M-106 174L121 252M368 126L382 0M302 234L382 0M368 126L302 234"/><path d="M-157 306L-251 126M-251 126L-23 204M-157 306L-23 204M-269 -91L-89 -29M-251 126L-89 -29M-269 -91L-251 126M118 41L-23 204M-89 -29L-23 204M118 41L-89 -29M-23 204L51 360M-157 306L51 360M118 41L213 204M-23 204L213 204M245 306L51 360M213 204L51 360M245 306L213 204M51 360L-130 378M-157 306L-130 378M245 306L106 378M51 360L106 378M-130 378L-316 234M-157 306L-316 234M-251 126L-316 234M-381 91L-382 0M-316 234L-382 0M-251 126L-382 0M-269 -91L-382 0M213 204L368 126M245 306L368 126M118 41L293 -29M213 204L293 -29M381 -91L368 126M293 -29L368 126M381 -91L293 -29M-89 -29L106 -174M118 41L106 -174M-269 -91L-121 -252M-89 -29L-121 -252M64 -337L106 -174M-121 -252L106 -174M64 -337L-121 -252M-382 0L-302 -234M-269 -91L-302 -234M-382 0L-368 -126M-245 -306L-302 -234M-368 -126L-302 -234M381 -91L261 -252M316 -234L261 -252M381 -91L316 -234M64 -337L130 -378M261 -252L130 -378M64 -337L261 -252M64 -337L-106 -378M130 -378L-106 -378M106 -174L261 -252M293 -29L261 -252M293 -29L106 -174M-302 -234L-106 -378M-121 -252L-106 -378M-121 -252L-302 -234"/><g><circle cx="-157" cy="306" r="4"/><circle cx="245" cy="306" r="4"/><circle cx="64" cy="-337" r="4"/><circle cx="118" cy="41" r="4"/><circle cx="381" cy="-91" r="4"/><circle cx="-269" cy="-91" r="4"/><circle cx="-251" cy="126" r="4"/><circle cx="-89" cy="-29" r="4"/><circle cx="-23" cy="204" r="4"/><circle cx="213" cy="204" r="4"/><circle cx="51" cy="360" r="4"/><circle cx="-316" cy="234" r="4"/><circle cx="-382" cy="0" r="4"/><circle cx="293" cy="-29" r="4"/><circle cx="368" cy="126" r="4"/><circle cx="-121" cy="-252" r="4"/><circle cx="106" cy="-174" r="4"/><circle cx="-302" cy="-234" r="4"/><circle cx="261" cy="-252" r="4"/><circle cx="130" cy="-378" r="4"/><circle cx="-106" cy="-378" r="4"/></g></svg><i></i></div>
+<header>
+  <div class="brand"><svg id="logo" viewBox="-52 -39 104 78" aria-hidden="true"><g class="gorbit"><path class="gring" pathLength="1" d="M-50,0 A50,14 0 0 1 50,0" transform="rotate(-20)"/></g><g class="ggem"><polygon class="gf1" points="0.0,-21.0 18.2,10.5 -18.2,10.5"/><polygon class="gf0" points="0.0,-21.0 -30.3,-17.5 0.0,-35.0"/><polygon class="gf0" points="0.0,-21.0 0.0,-35.0 30.3,-17.5"/><polygon class="gf2" points="0.0,-21.0 30.3,-17.5 18.2,10.5"/><polygon class="gf3" points="18.2,10.5 30.3,-17.5 30.3,17.5"/><polygon class="gf2" points="18.2,10.5 30.3,17.5 0.0,35.0"/><polygon class="gf4" points="18.2,10.5 0.0,35.0 -18.2,10.5"/><polygon class="gf3" points="-18.2,10.5 0.0,35.0 -30.3,17.5"/><polygon class="gf4" points="-18.2,10.5 -30.3,17.5 -30.3,-17.5"/><polygon class="gf3" points="-18.2,10.5 -30.3,-17.5 0.0,-21.0"/></g><g class="gorbit"><path class="gring" pathLength="1" d="M50,0 A50,14 0 0 1 -50,0" transform="rotate(-20)"/></g></svg>IRIS</div>
+  <div class="st"><span class="dot" id="dot"></span><span id="stt">Connecting…</span></div>
+</header>
+
+<main>
+  <section class="pane on" id="p-game">
+    <div class="stat wide"><small>Game</small><b id="g-name" style="font-size:22px">–</b><em id="g-sub"></em></div>
+    <div class="row"><button class="btn danger" id="g-close">Close game</button></div>
+    <p class="hint">Closes the running game on the PC. Unsaved progress is lost.</p>
+  </section>
+
+  <section class="pane" id="p-set"></section>
+
+  <section class="pane" id="p-dc"></section>
+
+  <section class="pane" id="p-lib">
+    <div class="seg"><button class="on" id="s-in">Installed</button><button id="s-out">Not installed</button></div>
+    <input id="q" type="search" placeholder="Search games" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <div class="list" id="list"></div>
+  </section>
+
+  <section class="pane" id="p-sys">
+    <div class="cards">
+      <div class="stat"><small>CPU</small><b id="v-cpu">–</b><div class="bar"><i id="b-cpu"></i></div><em id="e-cpu"></em></div>
+      <div class="stat"><small>Memory</small><b id="v-ram">–</b><div class="bar"><i id="b-ram"></i></div><em id="e-ram"></em></div>
+      <div class="stat" id="c-gpu"><small>GPU</small><b id="v-gpu">–</b><div class="bar"><i id="b-gpu"></i></div><em id="e-gpu"></em></div>
+      <div class="stat" id="c-vram"><small>Video memory</small><b id="v-vram">–</b><div class="bar"><i id="b-vram"></i></div><em id="e-vram"></em></div>
+      <div class="stat wide"><small>Uptime</small><b id="v-up" style="font-size:20px">–</b></div>
+    </div>
+    <h3>PROGRAMS (BY MEMORY)</h3>
+    <div class="list" id="plist"></div>
+  </section>
+</main>
+
+<div id="txt">
+  <label id="tlab">TEXT</label>
+  <input id="tin" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
+  <div class="row"><button class="btn" id="tcancel">Cancel</button><button class="btn guide" id="tok">OK</button></div>
+</div>
+<div id="toast"></div>
+
+<nav class="tabs">
+  <button class="on" data-tab="game">Game</button>
+  <button data-tab="lib">Library</button>
+  <button data-tab="set">Settings</button>
+  <button data-tab="dc">Discord</button>
+  <button data-tab="sys">System</button>
+</nav>
+
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var dot = $('#dot'), stt = $('#stt');
+
+  function toast(m) { var t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(function () { t.classList.remove('on'); }, 1800); }
+  function buzz(n) { try { if (navigator.vibrate) navigator.vibrate(n || 8); } catch (e) {} }
+  function send(c) {
+    return fetch('/api/cmd', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(c) })
+      .then(function (r) { if (r.status === 401) { location.reload(); } return r.ok; })
+      .catch(function () { setConn(false); return false; });
+  }
+
+  // ---------- Connection (events from the PC) ----------
+  var es, state = { osk: { open: false } };
+  function setConn(on, extra) { dot.classList.toggle('on', on); stt.textContent = on ? (extra || 'Connected') : 'Reconnecting…'; }
+  function connect() {
+    es = new EventSource('/events');
+    es.onopen = function () { setConn(true); };
+    es.onerror = function () { setConn(false); };
+    es.addEventListener('state', function (e) { try { state = JSON.parse(e.data); } catch (x) { return; } applyState(); });
+  }
+
+  // ---------- Text input: appears when Iris opens a text field ----------
+  var tin = $('#tin'), tShown = false, lastSent = null;
+  // ---------- Look: follows theme and accent color of the PC ----------
+  var RX_TURN = [118, 0, -55, 245];   // like RX in app.js
+  function applyLook(l) {
+    if (!l || typeof l.theme !== 'number') return;
+    var root = document.documentElement, reactor = l.theme === 0, turn = reactor ? RX_TURN[l.rxAccent] || 0 : 0;
+    if (reactor) root.setAttribute('data-theme', 'reactor'); else root.removeAttribute('data-theme');
+    root.style.setProperty('--rx-turn', turn);
+    var bar = document.querySelector('meta[name=theme-color]');
+    if (bar) bar.setAttribute('content', reactor ? 'hsl(' + (105 + turn) + ', 71%, 3%)' : '#0b1626');
+    if (setVals.theme !== l.theme || setVals.rxAccent !== l.rxAccent) {
+      setVals.theme = l.theme; setVals.rxAccent = l.rxAccent;
+      if ($('#p-set').innerHTML) drawSet();
+    }
+  }
+
+  function applyState() {
+    applyLook(state.look);
+    var o = state.osk || { open: false };
+    var box = $('#txt');
+    if (o.open) {
+      $('#tlab').textContent = (o.placeholder || 'TEXT').toUpperCase().slice(0, 40);
+      tin.type = o.type === 'password' ? 'password' : 'text';
+      if (!tShown) {
+        tShown = true; box.classList.add('on');
+        tin.value = o.value || '';
+        lastSent = tin.value;
+        setTimeout(function () { tin.focus(); }, 60);
+      } else if (document.activeElement !== tin && tin.value !== (o.value || '')) {
+        tin.value = o.value || '';
+      }
+    } else if (tShown) {
+      tShown = false; box.classList.remove('on'); tin.blur();
+    }
+  }
+  tin.addEventListener('input', function () { lastSent = tin.value; send({ t: 'text', value: tin.value }); });
+  tin.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); send({ t: 'textdone', ok: true }); } });
+  $('#tok').addEventListener('click', function () { buzz(); send({ t: 'textdone', ok: true }); });
+  $('#tcancel').addEventListener('click', function () { buzz(); send({ t: 'textdone', ok: false }); });
+
+  // ---------- Tabs ----------
+  Array.prototype.forEach.call(document.querySelectorAll('nav.tabs button'), function (b) {
+    b.addEventListener('click', function () {
+      Array.prototype.forEach.call(document.querySelectorAll('nav.tabs button'), function (x) { x.classList.toggle('on', x === b); });
+      var t = b.getAttribute('data-tab');
+      ['game', 'lib', 'set', 'dc', 'sys'].forEach(function (n) { $('#p-' + n).classList.toggle('on', t === n); });
+      sysOn(t === 'sys'); gameOn(t === 'game'); dcOn(t === 'dc');
+      if (t === 'lib') loadLib();
+      if (t === 'set') loadSet();
+    });
+  });
+
+  // ---------- End game ----------
+  var gameT = 0;
+  function pollGame() {
+    fetch('/api/game').then(function (r) { return r.json(); }).then(function (d) {
+      $('#g-name').textContent = d.running ? (d.name || 'A game') : 'No game running';
+      $('#g-sub').textContent = d.running ? 'Running on the PC' : 'Start one from the Library tab or on the PC';
+      $('#g-close').classList.toggle('dis', !d.running);
+    }).catch(function () {});
+  }
+  function gameOn(on) { clearInterval(gameT); if (on) { pollGame(); gameT = setInterval(pollGame, 2000); } }
+  $('#g-close').addEventListener('click', function () {
+    var b = this; if (b.classList.contains('dis')) { toast('No game is running'); return; }
+    buzz(12);
+    if (!b.classList.contains('sure')) {
+      b.classList.add('sure'); b.textContent = 'Sure? Tap again';
+      setTimeout(function () { b.classList.remove('sure'); b.textContent = 'Close game'; }, 3000);
+      return;
+    }
+    b.classList.remove('sure'); b.textContent = 'Close game';
+    send({ t: 'closegame' }).then(function (ok) { toast(ok ? 'Closing the game…' : 'Could not close'); setTimeout(pollGame, 1500); });
+  });
+
+  // ---------- Settings ----------
+  var SETS = [
+    ['theme', 'Theme', ['Reactor', 'Legacy']],
+    ['rxAccent', 'Accent color', ['Blue', 'Green', 'Orange', 'Pink']],   // theme Reactor
+    ['accent', 'Accent color', ['Blue', 'Orange', 'Green', 'Pink']],   // theme Legacy
+    ['clock', 'Clock', ['12-hour', '24-hour']],
+    ['boot', 'Startup animation', ['Reactor', 'Legacy', 'Off']],
+    ['sound', 'UI sounds', ['On', 'Off']],
+    ['vol', 'UI sound volume', ['Low', 'Medium', 'High']],
+    ['music', 'Menu music', ['Off', 'Quiet', 'Low', 'Medium', 'High']],
+    ['overlay', 'Menu over the game (experimental)', ['Off', 'On']],
+    ['overlayPause', 'Pause game behind the menu', ['On', 'Off']],
+    ['pauseAway', 'Pause game while in Iris', ['Off', 'On']],
+    ['guideStyle', 'Guide menu', ['Side blade', 'Command deck', 'Orbit dock']]
+  ], setVals = {};
+  function drawSet() {
+    var other = setVals.theme === 1 ? 'rxAccent' : 'accent';   // each theme has its own accent color
+    $('#p-set').innerHTML = SETS.filter(function (r) { return r[0] !== other; }).map(function (r) {
+      return '<div class="sec"><b>' + esc(r[1]) + '</b><div class="opts">' + r[2].map(function (o, j) {
+        return '<button data-k="' + r[0] + '" data-v="' + j + '"' + (setVals[r[0]] === j ? ' class="on"' : '') + '>' + esc(o) + '</button>';
+      }).join('') + '</div></div>';
+    }).join('');
+  }
+  function loadSet() {
+    fetch('/api/settings').then(function (r) { return r.json(); }).then(function (d) { setVals = d.settings || {}; drawSet(); }).catch(function () { drawSet(); });
+  }
+  $('#p-set').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var k = b.getAttribute('data-k'), v = +b.getAttribute('data-v');
+    buzz();
+    send({ t: 'setting', k: k, v: v }).then(function (ok) { if (ok) { setVals[k] = v; drawSet(); } else toast('Could not change'); });
+  });
+
+  // ---------- Discord ----------
+  var dcT = 0, dcData = null, dcGuild = '', dcChans = null, dcBusy = false;
+  function dcPost(c) {
+    return fetch('/api/discord', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(c) })
+      .then(function (r) { return r.json(); })
+      .then(function (r) { if (r.error) { toast(r.error); return null; } if (dcData) dcData.state = r.state; drawDc(); return r.state; })
+      .catch(function () { toast('Discord is not reachable'); return null; });
+  }
+  function pollDc() {
+    if (dcBusy || (document.activeElement && document.activeElement.type === 'range')) return;
+    dcBusy = true;
+    fetch('/api/discord').then(function (r) { return r.json(); }).then(function (d) { dcBusy = false; if (d.state) { dcData = d; drawDc(); } }).catch(function () { dcBusy = false; });
+  }
+  function dcOn(on) { clearInterval(dcT); if (on) { pollDc(); dcT = setInterval(pollDc, 2500); } }
+  function drawDc() {
+    var box = $('#p-dc'); if (!dcData) return;
+    var st = dcData.state;
+    if (document.activeElement && (document.activeElement.id === 'dc-g' || document.activeElement.type === 'range')) return;
+    if (!st.configured) { box.innerHTML = '<div class="empty">Discord is not set up yet.<br>Set it up once on the PC (Settings → Discord).</div>'; return; }
+    if (st.status !== 'ready') {
+      box.innerHTML = '<div class="sec"><b>' + (st.status === 'authorizing' ? 'Waiting for your OK in Discord on the PC' : st.status === 'connecting' ? 'Connecting…' : 'Not connected') + '</b>' +
+        '<small>Discord has to be running on the PC.</small></div>' +
+        (st.status === 'authorizing' || st.status === 'connecting' ? '' : '<div class="row"><button class="btn guide" data-dc="connect">Connect</button></div>');
+      return;
+    }
+    var h = '<div class="sec"><b>' + esc(st.user ? st.user.name : 'Connected') + '</b><div class="opts">' +
+      '<button data-dc="mute"' + (st.mute ? ' class="on"' : '') + '>' + (st.mute ? 'Mic muted' : 'Mic on') + '</button>' +
+      '<button data-dc="deafen"' + (st.deaf ? ' class="on"' : '') + '>' + (st.deaf ? 'Sound off' : 'Sound on') + '</button></div></div>';
+    if (st.channel) {
+      h += '<h3>IN ' + esc(st.channel.name.toUpperCase()) + '</h3><div class="sec">' + (st.members || []).map(function (m) {
+        return '<div class="mem' + (m.speaking ? ' spk' : '') + '"><div class="top"><b>' + esc(m.name) + (m.self ? ' (you)' : '') + '</b>' +
+          (m.mute ? '<small>mic off</small>' : '') + (m.self ? '' : '<button class="go' + (m.muted ? ' kill' : '') + '" data-um="' + esc(m.id) + '" data-on="' + (m.muted ? 0 : 1) + '">' + (m.muted ? 'Unmute' : 'Mute') + '</button>') + '</div>' +
+          (m.self ? '' : '<input type="range" min="0" max="200" step="5" value="' + m.volume + '" data-uv="' + esc(m.id) + '">') + '</div>';
+      }).join('') + '</div><div class="row"><button class="btn danger" data-dc="leave">Leave channel</button></div>';
+    } else {
+      h += '<h3>JOIN A VOICE CHANNEL</h3><div class="sec"><select id="dc-g"><option value="">Choose a server…</option>' +
+        (dcData.guilds || []).map(function (g) { return '<option value="' + esc(g.id) + '"' + (g.id === dcGuild ? ' selected' : '') + '>' + esc(g.name) + '</option>'; }).join('') + '</select>' +
+        '<div class="list" id="dc-c">' + (dcChans ? (dcChans.map(function (c) {
+          return '<div class="item"><div class="meta"><b>' + esc(c.name) + '</b><small>' + c.members.length + ' in channel</small></div><button class="go" data-join="' + esc(c.id) + '">Join</button></div>';
+        }).join('') || '<div class="empty">No voice channels.</div>') : '') + '</div></div>';
+    }
+    box.innerHTML = h;
+  }
+  $('#p-dc').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    buzz();
+    if (b.hasAttribute('data-dc')) dcPost({ cmd: b.getAttribute('data-dc') });
+    else if (b.hasAttribute('data-join')) dcPost({ cmd: 'join', channelId: b.getAttribute('data-join') }).then(function (s) { if (s) toast('Joining…'); });
+    else if (b.hasAttribute('data-um')) dcPost({ cmd: 'usermute', userId: b.getAttribute('data-um'), on: b.getAttribute('data-on') === '1' });
+  });
+  $('#p-dc').addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.id === 'dc-g') {
+      dcGuild = t.value; dcChans = null;
+      if (!dcGuild) { t.blur(); drawDc(); return; }
+      fetch('/api/discord/channels?guild=' + encodeURIComponent(dcGuild)).then(function (r) { return r.json(); })
+        .then(function (c) { dcChans = Array.isArray(c) ? c : []; t.blur(); drawDc(); }).catch(function () { toast('Could not load channels'); });
+    } else if (t.hasAttribute('data-uv')) { dcPost({ cmd: 'volume', userId: t.getAttribute('data-uv'), volume: +t.value }); t.blur(); }
+  });
+
+  // ---------- Library ----------
+  var lib = null, mode = 'in', loading = false;
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function hue(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h % 360; }
+  function hrs(m) { return m >= 6 ? (Math.round(m / 6) / 10) + ' h played' : 'Not played yet'; }
+  function loadLib() {
+    if (loading) return; loading = true;
+    $('#list').innerHTML = '<div class="empty">Loading…</div>';
+    fetch('/api/library').then(function (r) { return r.json(); }).then(function (d) { lib = d; loading = false; drawLib(); })
+      .catch(function () { loading = false; $('#list').innerHTML = '<div class="empty">Could not load the library.</div>'; });
+  }
+  function drawLib() {
+    if (!lib) return;
+    var q = $('#q').value.trim().toLowerCase();
+    var src = mode === 'in' ? (lib.installed || []) : (lib.owned || []);
+    var rows = src.filter(function (g) { return g.name.toLowerCase().indexOf(q) > -1; })
+      .sort(function (a, b) { return mode === 'in' ? (b.last || 0) - (a.last || 0) || a.name.localeCompare(b.name) : a.name.localeCompare(b.name); });
+    if (!rows.length) {
+      $('#list').innerHTML = '<div class="empty">' + (mode === 'out' && !lib.loggedIn ? 'Sign in to Steam in Iris (Profile) to see your other games.' : q ? 'No games match.' : mode === 'out' ? 'Everything you own on Steam is installed.' : 'No games found.') + '</div>';
+      return;
+    }
+    $('#list').innerHTML = rows.slice(0, 300).map(function (g, i) {
+      var key = mode === 'in' ? g.id : g.appid;
+      return '<div class="item"><div class="tile" style="background:hsl(' + hue(g.name) + ' 55% 38%)">' + esc(g.name.charAt(0).toUpperCase()) +
+        '<img loading="lazy" alt="" src="' + (mode === 'in' ? '/api/art?id=' + encodeURIComponent(g.id) : esc(g.cdn || '')) + '"' + (mode === 'in' && g.cdn ? ' data-cdn="' + esc(g.cdn) + '"' : '') + '></div>' +
+        '<div class="meta"><b>' + esc(g.name) + '</b><small>' + esc(mode === 'in' ? (g.store || 'PC') + ' · ' + hrs(g.mins || 0) : 'Steam · ' + hrs(g.mins || 0)) + '</small></div>' +
+        '<button class="go' + (mode === 'in' ? '' : ' dl') + '" data-k="' + esc(key) + '">' + (mode === 'in' ? 'Start' : 'Install') + '</button></div>';
+    }).join('');
+  }
+  // Cover: first from the PC, then from Steam, otherwise the letter stays
+  $('#list').addEventListener('error', function (e) {
+    var im = e.target; if (!im || im.tagName !== 'IMG') return;
+    var c = im.getAttribute('data-cdn');
+    if (c) { im.removeAttribute('data-cdn'); im.src = c; } else im.remove();
+  }, true);
+  $('#q').addEventListener('input', drawLib);
+  $('#s-in').addEventListener('click', function () { mode = 'in'; $('#s-in').classList.add('on'); $('#s-out').classList.remove('on'); drawLib(); });
+  $('#s-out').addEventListener('click', function () { mode = 'out'; $('#s-out').classList.add('on'); $('#s-in').classList.remove('on'); drawLib(); });
+  $('#list').addEventListener('click', function (e) {
+    var b = e.target.closest('.go'); if (!b) return;
+    buzz(12);
+    var k = b.getAttribute('data-k');
+    if (mode === 'in') { send({ t: 'launch', id: k }).then(function (ok) { toast(ok ? 'Starting…' : 'Could not start'); }); }
+    else { send({ t: 'install', appid: +k }).then(function (ok) { toast(ok ? 'Opening Steam to install…' : 'Could not install'); }); }
+  });
+
+  // ---------- System: load and programs ----------
+  var sysT = 0, procT = 0, sysActive = false;
+  function setBar(id, pct) {
+    var el = $('#b-' + id); if (!el) return;
+    pct = Math.max(0, Math.min(100, pct || 0));
+    el.style.width = pct + '%'; el.className = pct >= 90 ? 'crit' : pct >= 75 ? 'hot' : '';
+  }
+  function gb(mb) { return (mb / 1024).toFixed(1) + ' GB'; }
+  function pollStats() {
+    fetch('/api/stats').then(function (r) { return r.json(); }).then(function (d) {
+      $('#v-cpu').textContent = d.cpu + ' %'; setBar('cpu', d.cpu);
+      $('#e-cpu').textContent = d.cores + ' threads';
+      var rp = Math.round(100 * d.ramUsed / d.ramTotal);
+      $('#v-ram').textContent = rp + ' %'; setBar('ram', rp);
+      $('#e-ram').textContent = gb(d.ramUsed) + ' of ' + gb(d.ramTotal);
+      var g = d.gpu;
+      $('#c-gpu').style.display = $('#c-vram').style.display = g ? '' : 'none';
+      if (g) {
+        $('#v-gpu').textContent = (g.util == null ? '–' : g.util + ' %'); setBar('gpu', g.util);
+        $('#e-gpu').textContent = (g.name || '') + (g.temp != null ? ' · ' + g.temp + ' °C' : '');
+        var vp = g.memTotal ? Math.round(100 * g.memUsed / g.memTotal) : 0;
+        $('#v-vram').textContent = vp + ' %'; setBar('vram', vp);
+        $('#e-vram').textContent = gb(g.memUsed) + ' of ' + gb(g.memTotal);
+      }
+      var u = d.uptime, dd = Math.floor(u / 86400), hh = Math.floor(u % 86400 / 3600), mm = Math.floor(u % 3600 / 60);
+      $('#v-up').textContent = (dd ? dd + ' d ' : '') + hh + ' h ' + mm + ' min';
+    }).catch(function () {});
+  }
+  function pollProcs() {
+    fetch('/api/procs').then(function (r) { return r.json(); }).then(function (d) {
+      if (!sysActive || document.querySelector('#plist .sure')) return;   // do not rebuild during the confirmation
+      $('#plist').innerHTML = (d.procs || []).map(function (p) {
+        return '<div class="item' + (p.locked ? ' lock' : '') + '"><div class="meta"><b>' + esc(p.name) + '</b><small>' +
+          (p.count > 1 ? p.count + ' processes · ' : '') + p.mb + ' MB' + (p.locked ? ' · protected' : '') + '</small></div>' +
+          (p.locked ? '' : '<button class="go kill" data-n="' + esc(p.name) + '">Close</button>') + '</div>';
+      }).join('') || '<div class="empty">No programs found.</div>';
+    }).catch(function () {});
+  }
+  function sysOn(on) {
+    sysActive = on; clearInterval(sysT); clearInterval(procT);
+    if (on) { pollStats(); pollProcs(); sysT = setInterval(pollStats, 2000); procT = setInterval(pollProcs, 6000); }
+  }
+  $('#plist').addEventListener('click', function (e) {
+    var b = e.target.closest('.kill'); if (!b) return;
+    buzz(12);
+    if (!b.classList.contains('sure')) {
+      b.classList.add('sure'); b.textContent = 'Sure?';
+      setTimeout(function () { b.classList.remove('sure'); b.textContent = 'Close'; }, 3000);
+      return;
+    }
+    var n = b.getAttribute('data-n'); b.textContent = '…'; b.classList.remove('sure');
+    fetch('/api/kill', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: n }) })
+      .then(function (r) { return r.json(); })
+      .then(function (r) { toast(r.ok ? n + ' closed' : (r.error === 'Protected' ? 'Protected program' : 'Could not close ' + n)); pollProcs(); })
+      .catch(function () { toast('Could not close ' + n); pollProcs(); });
+  });
+
+  connect();
+  gameOn(true);
+})();
+</script>
+</body>
+</html>

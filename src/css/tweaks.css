@@ -1,0 +1,109 @@
+/* Iris – polish: hidden parts, gaps in the carousel and in the store, glass pill of the navigation (formerly in styles.css; mind the order of the files in index.html and overlay.html) */
+/* Color glow only without a banner: if a hero banner lies on Home, the color glow fades out */
+.glow {
+  transition: opacity 0.5s;
+}
+#stage.has-hero:is(:not([data-view]), [data-view='home']) .glow {
+  opacity: 0;
+}
+/* no color glow at all outside of Home */
+#stage:is([data-view='library'], [data-view='settings'], [data-view='store'], [data-view='altstore'], [data-view='browser'], [data-view='friends'], [data-view='profile'], [data-view='media']) .glow {
+  opacity: 0;
+}
+
+/* Button bar at the bottom (A/X/Y/B) hidden; the element stays in the DOM so the rest of the code keeps working */
+.legend {
+  display: none !important;
+}
+
+/* LB/RB buttons next to the navigation hidden (the element stays in the DOM, switching tabs with LB/RB still works) */
+.bump {
+  display: none !important;
+}
+
+.filters #count {
+  margin-left: auto;
+}
+
+/* Game count on Home hidden as well */
+.filters #count {
+  display: none;
+}
+
+/* Carousel: neighbors of the selected (enlarged) card move aside, so the card gap stays the same */
+#track .card {
+  transition:
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.25s,
+    translate 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+#track .card.on ~ .card {
+  translate: 18px 0;
+}
+#track .card:has(~ .card.on) {
+  translate: -18px 0;
+}
+
+
+/* Store: neighbors of the selected card move aside */
+.sv-row .sv-track > .sv-g {
+  transition: translate 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.sv-row .sv-track > .sv-g.on ~ .sv-g {
+  translate: 14px 0;
+}
+.sv-row .sv-track > .sv-g:has(~ .sv-g.on) {
+  translate: -14px 0;
+}
+
+/* Navigation: the selected tab is a glass pill that floats over to the next tab on a switch (instead of popping up) */
+nav {
+  position: relative;
+}
+nav button {
+  position: relative;
+  z-index: 1;
+}
+nav button[aria-current] {
+  background: transparent;
+  animation: none;
+}
+.navpill {
+  position: absolute;
+  left: 0;
+  top: 7px;
+  bottom: 7px;
+  width: 0;
+  z-index: 0;
+  border-radius: var(--r-pill);
+  pointer-events: none;
+  opacity: 0;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0) 55%),
+    color-mix(in srgb, var(--accent) 82%, transparent);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.55),
+    inset 0 -2px 6px rgba(255, 255, 255, 0.12),
+    0 6px 18px color-mix(in srgb, var(--accent) 40%, transparent);
+  -webkit-backdrop-filter: blur(6px) saturate(1.6);
+  backdrop-filter: blur(6px) saturate(1.6);
+  transition:
+    transform 0.55s cubic-bezier(0.32, 0.72, 0, 1),
+    width 0.55s cubic-bezier(0.32, 0.72, 0, 1),
+    filter 0.3s,
+    opacity 0.2s;
+}
+.navpill.ready {
+  opacity: 1;
+}
+.navpill.swim {
+  filter: brightness(1.12) saturate(1.2);
+}
+.navpill.still {
+  transition: none;
+}
+
+/* Display "Controller 1 / Keyboard" at the top right hidden (the element stays in the DOM, the code keeps updating it) */
+header .padchip {
+  display: none !important;
+}

@@ -1,0 +1,5133 @@
+{
+ "catalogVersion": 1,
+ "platform": "pc",
+ "updated": "2026-12-02T20:28:18+00:00",
+ "apps": [
+  {
+   "id": "zelda64recomp",
+   "name": "Zelda 64: Recompiled",
+   "game": "The Legend of Zelda: Majora's Mask",
+   "origin": "n64",
+   "order": 0,
+   "repo": "Zelda64Recomp/Zelda64Recomp",
+   "version": "1.2.2",
+   "released": "2025-08-27",
+   "size": "28 MB",
+   "released_at": "2025-08-27T00:58:35Z",
+   "downloads": 416966,
+   "stars": 7787,
+   "blurb": "Majora's Mask as a native PC game: widescreen, high frame rates, mods and modern controls.",
+   "adds": "",
+   "description": "",
+   "needs": "Your own copy of The Legend of Zelda: Majora's Mask",
+   "credits": "",
+   "author": "Zelda64Recomp",
+   "icon": "https://recompstore.com/media/pc-zelda64recomp-icon-9515132a.png",
+   "cover": "https://recompstore.com/media/pc-zelda64recomp-cover-3c1c37be.jpg",
+   "hero": "https://recompstore.com/media/pc-zelda64recomp-hero_web-3ffc0b23.jpg",
+   "logo": "https://recompstore.com/media/pc-zelda64recomp-logo-3fbf28fa.png",
+   "systems": [
+    "windows",
+    "linux",
+    "macos"
+   ],
+   "assets": {
+    "windows": "Zelda64Recompiled-*-Windows.zip",
+    "linux": "Zelda64Recompiled-*-Linux-X64.zip",
+    "macos": "Zelda64Recompiled-*-macOS.zip"
+   },
+   "tags": [
+    "High FPS",
+    "Widescreen",
+    "Gyro",
+    "Mods",
+    "HD Textures"
+   ],
+   "added": "2026-10-26",
+   "features": [
+    "High frame rate support",
+    "Widescreen and ultrawide",
+    "Gyro aiming",
+    "Mods and texture packs",
+    "Original N64 effects intact"
+   ],
+   "license": "GPL-3.0",
+   "genre": "adventure",
+   "media": [],
+   "issues": 146,
+   "releases": 7,
+   "first": "2024-05-10",
+   "developer_avatar": "https://recompstore.com/media/pc-zelda64recomp-icon-8be094b6.png",
+   "players": 585,
+   "handheld": {
+    "ok": true,
+    "devices": [
+     "Steam Deck"
+    ],
+    "n": 5
+   },
+   "tag": "v1.2.2",
+   "files": {
+    "macos": {
+     "name": "Zelda64Recompiled-v1.2.2-macOS.zip",
+     "sha256": "f369815d7ba2a1139a6fab8a0aa51c52e5f064dcfcce649eb888fdef9f648689",
+     "scan": "green"
+    }
+   },
+   "about": {
+    "igdb": 1030,
+    "url": "https://www.igdb.com/games/the-legend-of-zelda-majora-s-mask",
+    "name": "The Legend of Zelda: Majora's Mask",
+    "released": "2000-04-27",
+    "developer": "Nintendo EAD Software Development Group No.3",
+    "publisher": "Nintendo, Gradiente",
+    "genres": [
+     "Puzzle",
+     "Adventure"
+    ],
+    "modes": [
+     "Single player"
+    ],
+    "platforms": [
+     "Wii",
+     "Nintendo 64",
+     "64DD",
+     "Wii U"
+    ],
+    "series": "The Legend of Zelda",
+    "rating": 88,
+    "summary": "The Legend of Zelda: Majora's Mask is a direct sequel to Ocarina of Time, it utilizes the same engine and visual style as its predecessor. The game retains the traditional elements of Zelda games as w"
+   },
+   "boot": {
+    "kind": "portable",
+    "start": "Zelda64Recompiled.exe",
+    "start_is": "game",
+    "files": {
+     "how": "self",
+     "accepts": "file",
+     "what": "Your Majora's Mask ROM: the North American N64 version. Pick it in the game's main menu the first time."
+    },
+    "settings": {
+     "config": [
+      {
+       "id": "graphics",
+       "format": "json",
+       "file": [
+        {
+         "path": "{install}/graphics.json",
+         "if": "{install}/portable.txt"
+        },
+        {
+         "path": "{local}/Zelda64Recompiled/graphics.json"
+        }
+       ]
+      }
+     ],
+     "settings": [
+      {
+       "id": "resolution",
+       "label": "Resolution",
+       "help": "How sharp the 3D picture is drawn.",
+       "choices": [
+        {
+         "label": "Match the window",
+         "set": {
+          "res_option": "\"Auto\""
+         }
+        },
+        {
+         "label": "240p (original)",
+         "set": {
+          "res_option": "\"Original\""
+         }
+        },
+        {
+         "label": "480p",
+         "set": {
+          "res_option": "\"Original2x\""
+         }
+        }
+       ],
+       "defaults": {
+        "res_option": "\"Auto\""
+       },
+       "in": "graphics"
+      },
+      {
+       "id": "window",
+       "label": "Window mode",
+       "help": "",
+       "choices": [
+        {
+         "label": "Windowed",
+         "set": {
+          "wm_option": "\"Windowed\""
+         }
+        },
+        {
+         "label": "Full screen",
+         "set": {
+          "wm_option": "\"Fullscreen\""
+         }
+        }
+       ],
+       "defaults": {
+        "wm_option": "\"Windowed\""
+       },
+       "in": "graphics"
+      },
+      {
+       "id": "aspect",
+       "label": "Screen shape",
+       "help": "Widescreen fills the window instead of the original 4:3 picture.",
+       "choices": [
+        {
+         "label": "Widescreen",
+         "set": {
+          "ar_option": "\"Expand\""
+         }
+        },
+        {
+         "label": "Original (4:3)",
+         "set": {
+          "ar_option": "\"Original\""
+         }
+        }
+       ],
+       "defaults": {
+        "ar_option": "\"Expand\""
+       },
+       "in": "graphics"
+      },
+      {
+       "id": "msaa",
+       "label": "Anti-aliasing",
+       "help": "Smoother edges, at some cost to speed.",
+       "choices": [
+        {
+         "label": "Off",
+         "set": {
+          "msaa_option": "\"None\""
+         }
+        },
+        {
+         "label": "2x",
+         "set": {
+          "msaa_option": "\"MSAA2X\""
+         }
+        },
+        {
+         "label": "4x",
+         "set": {
+          "msaa_option": "\"MSAA4X\""
+         }
+        }
+       ],
+       "defaults": {
+        "msaa_option": "\"MSAA2X\""
+       },
+       "in": "graphics"
+      },
+      {
+       "id": "fps",
+       "label": "Frame rate",
+       "help": "Match your monitor for smoother motion, or keep the console's own rate.",
+       "choices": [
+        {
+         "label": "Monitor's refresh rate",
+         "set": {
+          "rr_option": "\"Display\""
+         }
+        },
+        {
+         "label": "Original",
+         "set": {
+          "rr_option": "\"Original\""
+         }
+        }
+       ],
+       "defaults": {
+        "rr_option": "\"Display\""
+       },
+       "in": "graphics"
+      },
+      {
+       "id": "hud",
+       "label": "HUD placement",
+       "help": "Where the on-screen info sits on wide screens.",
+       "choices": [
+        {
+         "label": "16:9",
+         "set": {
+          "hr_option": "\"Clamp16x9\""
+         }
+        },
+        {
+         "label": "Original (4:3)",
+         "set": {
+          "hr_option": "\"Original\""
+         }
+        },
+        {
+         "label": "Edges of the window",
+         "set": {
+          "hr_option": "\"Full\""
+         }
+        }
+       ],
+       "defaults": {
+        "hr_option": "\"Clamp16x9\""
+       },
+       "in": "graphics"
+      }
+     ]
+    }
+   },
+   "support": {
+    "sdk": "none",
+    "settings": "launcher"
+   },
+   "title": "the-legend-of-zelda-majora-s-mask"
+  },
+  {
+   "id": "shipwright",
+   "name": "Ship of Harkinian",
+   "game": "The Legend of Zelda: Ocarina of Time",
+   "origin": "n64",
+   "order": 2,
+   "repo": "HarbourMasters/Shipwright",
+   "version": "9.3.1",
+   "released": "2026-10-18",
+   "size": "70 MB",
+   "released_at": "2026-10-18T21:06:27Z",
+   "downloads": 2637518,
+   "stars": 6201,
+   "blurb": "Ocarina of Time as a native PC game, with high resolutions, widescreen and a huge settings menu.",
+   "adds": "",
+   "description": "",
+   "needs": "Your own copy of The Legend of Zelda: Ocarina of Time",
+   "credits": "",
+   "author": "HarbourMasters",
+   "icon": "https://recompstore.com/media/pc-shipwright-icon-842eaae7.png",
+   "cover": "https://recompstore.com/media/pc-shipwright-cover-e4775e61.jpg",
+   "hero": "https://recompstore.com/media/pc-shipwright-hero_web-a676439f.jpg",
+   "logo": "https://recompstore.com/media/pc-shipwright-logo-d1aaa3a0.png",
+   "systems": [
+    "windows",
+    "linux",
+    "macos"
+   ],
+   "assets": {
+    "windows": "SoH-Dewey-Bravo-Win64.zip",
+    "linux": "SoH-Dewey-Bravo.appimage",
+    "macos": "SoH-Dewey-Bravo-Mac.zip"
+   },
+   "tags": [
+    "Save States",
+    "Mods"
+   ],
+   "added": "2026-10-26",
+   "features": [
+    "Save states",
+    "Custom asset mods",
+    "Alternate assets toggle",
+    "Text-to-speech option"
+   ],
+   "license": "",
+   "genre": "adventure",
+   "media": [],
+   "issues": 445,
+   "releases": 30,
+   "first": "2024-03-31",
+   "developer_avatar": "https://recompstore.com/media/pc-shipwright-dev-icon-a3b9ea87.png",
+   "players": 2665,
+   "handheld": {
+    "ok": true,
+    "devices": [
+     "Steam Deck"
+    ],
+    "n": 22
+   },
+   "tag": "9.3.1",
+   "files": {
+    "windows": {
+     "name": "SoH-Dewey-Bravo-Win64.zip",
+     "sha256": "429292a0bfbdfcda283b33c1538ecdc49163b9ed53e8702cac80b2489d9fe26c",
+     "scan": "green"
+    }
+   },
+   "about": {
+    "igdb": 1029,
+    "url": "https://www.igdb.com/games/the-legend-of-zelda-ocarina-of-time",
+    "name": "The Legend of Zelda: Ocarina of Time",
+    "released": "1998-11-21",
+    "developer": "Nintendo Entertainment Analysis & Development",
+    "publisher": "Nintendo, Gradiente, iQue",
+    "genres": [
+     "Puzzle",
+     "Adventure"
+    ],
+    "modes": [
+     "Single player"
+    ],
+    "platforms": [
+     "Wii",
+     "Nintendo 64",
+     "64DD",
+     "Wii U"
+    ],
+    "series": "The Legend of Zelda",
+    "rating": 92,
+    "summary": "The Legend of Zelda: Ocarina of Time is the fifth main installment of The Legend of Zelda series and the first to be released for the Nintendo 64. It was one of the most highly anticipated games of it"
+   },
+   "ai": {
+    "uses": [
+     "code"
+    ],
+    "by": "store"
+   },
+   "boot": {
+    "kind": "portable",
+    "start": "soh.exe",
+    "start_is": "game",
+    "files": {
+     "how": "folder",
+     "folder": ".",
+     "accepts": "file",
+     "what": "Your Ocarina of Time ROM (.z64, .n64 or .v64): N64 1.0, 1.1 or 1.2 (US or Japan), PAL 1.0 or 1.1, a GameCube version or Master Quest"
+    },
+    "settings": {
+     "note": "shortened"
+    },
+    "player_note": "The first time it starts, it turns your ROM into the files it plays from (about a minute). Answer Yes to its questions: Generate one now, ROMs found, and Run SoH. After that it starts straight into the game."
+   },
+   "support": {
+    "sdk": "none",
+    "easy_setup": "launcher",
+    "settings": "launcher"
+   },
+   "title": "the-legend-of-zelda-ocarina-of-time-n64"
+  },
+  {
+   "id": "spaghettikart",
+   "name": "SpaghettiKart",
+   "game": "Mario Kart 64",
+   "origin": "n64",
+   "order": 4,
+   "repo": "HarbourMasters/SpaghettiKart",
+   "version": "1.0.0",
+   "released": "2026-02-25",
+   "size": "7 MB",
+   "released_at": "2026-02-25T02:26:04Z",
+   "downloads": 259905,
+   "stars": 2519,
+   "blurb": "Mario Kart 64 as a native PC game, with widescreen, high frame rates and mods.",
+   "adds": "",
+   "description": "",
+   "needs": "Your own copy of Mario Kart 64",
+   "credits": "",
+   "author": "HarbourMasters",
+   "icon": "https://recompstore.com/media/pc-spaghettikart-icon-2c6d09b7.png",
+   "cover": "https://recompstore.com/media/pc-spaghettikart-cover-d7e5b12e.jpg",
+   "hero": "https://recompstore.com/media/pc-spaghettikart-hero_web-4dfc29b2.jpg",
+   "logo": "https://recompstore.com/media/pc-spaghettikart-logo-60f208c0.png",
+   "systems": [
+    "windows",
+    "linux",
+    "macos"
+   ],
+   "assets": {
+    "windows": "spaghetti-windows.zip",
+    "linux": "spaghetti-linux.zip",
+    "macos": "spaghetti-mac-arm64.zip"
+   },
+   "tags": [
+    "Mods"
+   ],
+   "added": "2026-10-26",
+   "features": [
+    "Custom asset mods",
+    "Alternate assets toggle",
+    "Keyboard and controller"
+   ],
+   "license": "",
+   "genre": "racing",
+   "media": [],
+   "issues": 136,
+   "releases": 3,
+   "first": "2025-11-15",
+   "developer_avatar": "https://recompstore.com/media/pc-spaghettikart-dev-icon-973f545c.png",
+   "players": 930,
+   "tag": "1.0.0",
+   "files": {
+    "windows": {
+     "name": "spaghetti-windows.zip",
+     "sha256": "bf7bd7cdb5f412c7b370af92949b9431ce7503968631f8cacd607933fb32aff3",
+     "scan": "green"
+    }
+   },
+   "about": {
+    "igdb": 2342,
+    "url": "https://www.igdb.com/games/mario-kart-64",
+    "name": "Mario Kart 64",
+    "released": "1996-12-14",
+    "developer": "Nintendo Entertainment Analysis & Development",
+    "publisher": "Nintendo, iQue",
+    "genres": [
+     "Racing",
+     "Arcade"
+    ],
+    "modes": [
+     "Single player",
+     "Multiplayer",
+     "Split screen"
+    ],
+    "platforms": [
+     "Wii",
+     "Nintendo 64",
+     "Wii U"
+    ],
+    "series": "Mario Bros.",
+    "rating": 82,
+    "summary": "Mario Kart 64 is the second main installment of the Mario Kart series. It is the first game in the series to use three-dimensional graphics, however, the characters and items in this game are still tw"
+   },
+   "ai": {
+    "uses": [
+     "code"
+    ],
+    "by": "store"
+   },
+   "boot": {
+    "kind": "portable",
+    "start": "Spaghettify.exe",
+    "start_is": "game",
+    "files": {
+     "how": "folder",
+     "folder": ".",
+     "accepts": "file",
+     "contains": [
+      "mk64.us.z64"
+     ],
+     "region": "E",
+     "n64_id": "KT",
+     "what": "Your Mario Kart 64 N64 ROM, USA"
+    },
+    "settings": {
+     "note": "shortened"
+    },
+    "player_note": "Pick your USA ROM once; the first start turns it into the game's files."
+   },
+   "support": {
+    "sdk": "none",
+    "easy_setup": "launcher",
+    "settings": "launcher",
+    "verified": "launcher"
+   },
+   "title": "mario-kart-64"
+  },
+  {
+   "id": "conkerbfdreloaded",
+   "name": "Conker BFD Reloaded",
+   "game": "Conker's Bad Fur Day",
+   "origin": "n64",
+   "order": 10,
+   "repo": "DahSidiAbdallah/ConkerBFDReloaded",
+   "version": "1.4.7",
+   "released": "2026-10-28",
+   "size": "39 MB",
+   "released_at": "2026-10-28T11:28:09Z",
+   "downloads": 26045,
+   "stars": 207,
+   "blurb": "Conker's Bad Fur Day running natively on PC.",
+   "adds": "",
+   "description": "",
+   "needs": "Your own copy of Conker's Bad Fur Day",
+   "credits": "",
+   "author": "DahSidiAbdallah",
+   "icon": "https://recompstore.com/media/pc-conkerbfdreloaded-icon-0c71932c.png",
+   "cover": "https://recompstore.com/media/pc-conkerbfdreloaded-cover-daf30b0c.jpg",
+   "hero": "https://recompstore.com/media/pc-conkerbfdreloaded-hero_web-f251276b.jpg",
+   "logo": "https://recompstore.com/media/pc-conkerbfdreloaded-logo-7e475fe2.png",
+   "systems": [
+    "windows",
+    "linux"
+   ],
+   "assets": {
+    "windows": "ConkerBFDReloaded-*-Windows.zip",
+    "linux": "ConkerBFDReloaded-*-Linux.tar.gz"
+   },
+   "tags": [
+    "Widescreen",
+    "High FPS",
+    "Keyboard & Mouse",
+    "Gyro",
+    "Mods",
+    "HD Textures"
+   ],
+   "added": "2026-10-26",
+   "features": [
+    "Widescreen with no black bars",
+    "High frame rate",
+    "Mouse, keyboard and gyro aiming",
+    "Free camera and twin-stick aiming",
+    "Mods and texture packs",
+    "Classic or Modern presets"
+   ],
+   "license": "MIT",
+   "genre": "platformer",
+   "media": [],
+   "issues": 13,
+   "releases": 20,
+   "first": "2026-10-01",
+   "developer_avatar": "https://recompstore.com/media/pc-conkerbfdreloaded-dev-icon-c820c10f.png",
+   "players": 542,
+   "handheld": {
+    "ok": true,
+    "devices": [
+     "Steam Deck"
+    ],
+    "n": 5
+   },
+   "tag": "v1.4.7",
+   "files": {
+    "windows": {
+     "name": "ConkerBFDReloaded-v1.4.7-Windows.zip",
+     "sha256": "7f9a22a3994e34889c76c07ff927824046573856c4f945d0c4dd8e5bfe14b2e2",
+     "scan": "green"
+    }
+   },
+   "about": {
+    "igdb": 1286,
+    "url": "https://www.igdb.com/games/conker-s-bad-fur-day",
+    "name": "Conker's Bad Fur Day",
+    "released": "2001-03-05",
+    "developer": "Rare",
+    "publisher": "THQ, Rare, Gradiente",
+    "genres": [
+     "Shooter",
+     "Platform",
+     "Puzzle",
+     "Adventure"
+    ],
+    "modes": [
+     "Single player",
+     "Multiplayer",
+     "Split screen"
+    ],
+    "platforms": [
+     "Nintendo 64"
+    ],
+    "rating": 82,
+    "summary": "Humorous action-platformer that does away with the tedious item collection found in most games in the genre. Instead, BFD employs a combination of standard jump, run and explore mechanics and context-"
+   },
+   "boot": {
+    "kind": "portable",
+    "start": "ConkerBFDReloaded.exe",
+    "start_is": "game",
+    "files": {
+     "how": "flag",
+     "flag": "--rom",
+     "accepts": "file",
+     "what": "Your Conker's Bad Fur Day N64 ROM (USA)"
+    },
+    "settings": {
+     "note": "shortened"
+    },
+    "multiplayer": "local"
+   },
+   "support": {
+    "sdk": "none",
+    "easy_setup": "launcher",
+    "settings": "launcher"
+   },
+   "title": "conker-s-bad-fur-day"
+  },
+  {
+   "id": "wwe13-recomp",
+   "name": "WWE '13 Recomp",
+   "game": "WWE '13",
+   "origin": "x360",
+   "order": 26,
+   "repo": "PromethenDev/wwe13-recomp",
+   "version": "1.7.0",
+   "released": "2026-11-23",
+   "size": "235 MB",
+   "released_at": "2026-11-23T08:11:00Z",
+   "downloads": 24617,
+   "stars": 136,
+   "blurb": "WWE '13 recompiled to run natively on PC.",
+   "adds": "",
+   "description": "",
+   "needs": "Your own copy of WWE '13 (Xbox 360)",
+   "credits": "",
+   "author": "PromethenDev",
+   "icon": "https://recompstore.com/media/pc-wwe13-recomp-icon-9fdf3ff9.png",
+   "cover": "https://recompstore.com/media/pc-wwe13-recomp-cover-02d0cd47.jpg",
+   "hero": "https://recompstore.com/media/pc-wwe13-recomp-hero_web-27d5c10e.jpg",
+   "logo": "https://recompstore.com/media/pc-wwe13-recomp-logo-4b42a05a.png",
+   "systems": [
+    "windows"
+   ],
+   "assets": {
+    "windows": "WWE13-Recomp-*.zip"
+   },
+   "tags": [
+    "60 FPS",
+    "Controller Support"
+   ],
+   "added": "2026-10-26",
+   "features": [
+    "60 fps everywhere option",
+    "Up to 1440p rendering",
+    "DLC and creations",
+    "Keyboard controls"
+   ],
+   "license": "",
+   "genre": "fighting",
+   "media": [],
+   "issues": 52,
+   "releases": 8,
+   "first": "2026-10-02",
+   "developer_avatar": "https://recompstore.com/media/pc-wwe13-recomp-icon-b8cc1f84.png",
+   "players": 158,
+   "tag": "v1.7.0",
+   "files": {
+    "windows": {
+     "name": "WWE13-Recomp-v1.7.0-x64.zip",
+     "sha256": "d05731db5c00213669b15314f8321812ee3d13c131faea0cd80b55222e4dc6d3",
+     "scan": "green"
+    }
+   },
+   "about": {
+    "igdb": 5295,
+    "url": "https://www.igdb.com/games/wwe-13",
+    "name": "WWE '13",
+    "released": "2012-10-30",
+    "developer": "Yuke's",
+    "publisher": "2K Sports, THQ, 2K",
+    "genres": [
+     "Fighting",
+     "Platform",
+     "Sport",
+     "Strategy"
+    ],
+    "modes": [
+     "Single player",
+     "Multiplayer",
+     "Split screen"
+    ],
+    "platforms": [
+     "PlayStation 3",
+     "Wii",
+     "Xbox 360"
+    ],
+    "series": "WWE",
+    "rating": 74,
+    "summary": "WWE ’13 transforms WWE gameplay through the introduction of WWE Live, completely changing the way players experience the videogame’s audio and presentation elements. Predator Technology returns to fur"
+   },
+   "ai": {
+    "uses": [
+     "code"
+    ],
+    "by": "store"
+   },
+   "boot": {
+    "kind": "portable",
+    "start": "WWE13 Launcher.exe",
+    "start_is": "launcher",
+    "files": {
+     "how": "folder",
+     "folder": "WWE 13",
+     "accepts": "folder or iso",
+     "extract": "xdvdfs",
+     "contains": [
+      "default.xex"
+     ],
+     "what": "Your WWE '13 Xbox 360 disc image (.iso) or its extracted files"
+    },
+    "player_note": "Add the title update in the game's own launcher.",
+    "settings": {
+     "note": "shortened"
+    }
+   },
+   "support": {
+    "sdk": "none",
+    "easy_setup": "launcher",
+    "settings": "launcher"
+   },
+   "title_id": "545108B4",
+   "achievements_folder": "{game}\\userdata",
+   "title": "wwe-13"
+  },
+  {
+   "id": "skate3recomp",
+   "name": "Skate 3 Recomp",
+   "game": "Skate 3",
+   "origin": "x360",
+   "order": 49,
+   "repo": "mchughalex/skate3recomp",
+   "version": "2.1.0",
+   "released": "2026-12-02",
+   "size": "29 MB",
+   "released_at": "2026-12-02T02:39:40Z",
+   "downloads": 159555,
+   "stars": 1855,
+   "blurb": "A native recompilation of Skate 3 for Windows, Linux, and macOS.",
+   "adds": "",
+   "description": "",
+   "needs": "Your own copy of Skate 3",
+   "credits": "",
+   "author": "mchughalex",
+   "icon": "https://recompstore.com/media/pc-skate3recomp-icon-6c94bd99.png",
+   "cover": "https://recompstore.com/media/pc-skate3recomp-cover-d2d6710a.jpg",
+   "hero": "https://recompstore.com/media/pc-skate3recomp-hero_web-8c167cc3.jpg",
+   "logo": "https://recompstore.com/media/pc-skate3recomp-logo-bef0458e.png",
+   "systems": [
+    "windows",
+    "linux",
+    "macos"
+   ],
+   "assets": {
+    "windows": "Skate3Recomp-Windows.zip",
+    "linux": "Skate3Recomp-Linux.zip",
+    "macos": "Skate3Recomp-macOS.zip"
+   },
+   "tags": [
+    "Widescreen",
+    "Keyboard & Mouse",
+    "Controller Support"
+   ],
+   "added": "2026-12-02T03:17:54Z",
+   "features": [
+    "Native D3D12 and Vulkan renderer",
+    "True ultrawide",
+    "MSAA up to 8x",
+    "Improved shadows and lighting",
+    "DLC support",
+    "Mouse and keyboard mode"
+   ],
+   "license": "BSD-3-Clause",
+   "genre": "sports",
+   "media": [],
+   "issues": 75,
+   "releases": 10,
+   "first": "2026-06-04",
+   "developer_avatar": "https://recompstore.com/media/pc-skate3recomp-icon-672a2e72.png",
+   "players": 484,
+   "tag": "v2.1.0",
+   "files": {
+    "linux": {
+     "name": "Skate3Recomp-Linux.zip",
+     "sha256": "d711e3aaf616d33a9e83ac00c41d75f092929670982b1cf631ec779c6c8262dd",
+     "scan": "green"
+    },
+    "macos": {
+     "name": "Skate3Recomp-macOS.zip",
+     "sha256": "acc37267baccf67fc798a39eb665b8715f9cd312750416bd88be31d2d7bdbefc",
+     "scan": "pending"
+    },
+    "windows": {
+     "name": "Skate3Recomp-Windows.zip",
+     "sha256": "18df3359fb14bec9f7ecef74f45516bf7ca46ef2ad8098479e6a5ca812d08790",
+     "scan": "green"
+    }
+   },
+   "about": {
+    "igdb": 2587,
+    "url": "https://www.igdb.com/games/skate-3",
+    "name": "Skate 3",
+    "released": "2010-05-11",
+    "developer": "EA Black Box",
+    "publisher": "Electronic Arts",
+    "genres": [
+     "Sport"
+    ],
+    "modes": [
+     "Single player",
+     "Multiplayer"
+    ],
+    "platforms": [
+     "PlayStation 3",
+     "Xbox 360",
+     "Xbox One"
+    ],
+    "rating": 82,
+    "summary": "Skate 3 features an all-new co-op mode where teammates can complete challenges together while advancing each other’s careers. From rewarding epic bails and fails with a beefed up Hall of Meat mode to "
+   },
+   "boot": {
+    "kind": "portable",
+    "start": "skate3.exe",
+    "start_linux": "skate3",
+    "start_is": "game",
+    "files": {
+     "how": "folder",
+     "folder": "game",
+     "accepts": "folder or iso",
+     "extract": "xdvdfs",
+     "contains": [
+      "default.xex"
+     ],
+     "what": "Your Skate 3 Xbox 360 disc image (.iso) or its extracted files, with default.xex"
+    },
+    "settings": {
+     "note": "shortened"
+    }
+   },
+   "launcher": {
+    "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+    "format": 1,
+    "repo": "mchughalex/skate3recomp",
+    "name": "Skate 3 Recomp",
+    "requires": [
+     "start",
+     "settings.args"
+    ],
+    "game": {
+     "kind": "iso",
+     "label": "Your Xbox 360 disc image (.iso) of Skate 3.",
+     "check": {
+      "xdvdfs": "default.xex"
+     }
+    },
+    "start": {
+     "program": [
+      "skate3.exe",
+      "skate3"
+     ],
+     "env": {
+      "SKATE3_INSTALL_ISO": "{game}"
+     }
+    },
+    "prepare": {
+     "program": [
+      "skate3.exe",
+      "skate3"
+     ],
+     "args": [
+      "--skate3_prepare_iso={game}"
+     ],
+     "label": "Game files from your disc",
+     "timeout": 1800
+    },
+    "saves": [
+     "{config}/skate3",
+     "{install}/saves"
+    ],
+    "folders": {
+     "saves": [
+      {
+       "path": "{install}/saves",
+       "if": "{install}/saves"
+      },
+      {
+       "path": "{install}",
+       "if": "{install}/portable.txt"
+      },
+      {
+       "path": "{config}/skate3"
+      }
+     ]
+    },
+    "settings": [
+     {
+      "id": "window",
+      "label": "Window mode",
+      "in": "args",
+      "help": "The game starts full screen unless told otherwise.",
+      "choices": [
+       {
+        "label": "Game's choice",
+        "args": []
+       },
+       {
+        "label": "Windowed",
+        "args": [
+         "--fullscreen=false"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "launcher_from": "release",
+   "support": {
+    "sdk": "release",
+    "easy_setup": "dev",
+    "settings": "dev",
+    "prepare": "dev",
+    "verified": "dev",
+    "saves": "dev"
+   },
+   "title_id": "454108E6",
+   "achievements_folder": "%APPDATA%\\skate3",
+   "title": "skate-3"
+  },
+  {
+   "id": "reblue",
+   "name": "re:Blue",
+   "game": "Blue Dragon",
+   "origin": "x360",
+   "order": 53,
+   "repo": "zolaware/reblue",
+   "version": "1.4.0",
+   "released": "2026-11-29",
+   "size": "38 MB",
+   "released_at": "2026-11-29T18:16:28Z",
+   "downloads": 69843,
+   "stars": 952,
+   "blurb": "Recompilation of Blue Dragon",
+   "adds": "",
+   "description": "",
+   "needs": "Your own copy of Blue Dragon",
+   "credits": "",
+   "author": "zolaware",
+   "icon": "https://recompstore.com/media/pc-reblue-icon-da02add1.png",
+   "cover": "https://recompstore.com/media/pc-reblue-cover-f101b676.jpg",
+   "hero": "https://recompstore.com/media/pc-reblue-hero_web-ccd81b7f.jpg",
+   "logo": "https://recompstore.com/media/pc-reblue-logo-9e9d6746.png",
+   "systems": [
+    "windows",
+    "linux",
+    "macos"
+   ],
+   "assets": {
+    "windows": "reblue-*-win-amd64.zip",
+    "linux": "reblue-*-x86_64.AppImage",
+    "macos": "reblue-*-mac-arm64.zip"
+   },
+   "tags": [
+    "4K",
+    "Widescreen",
+    "High FPS",
+    "Keyboard & Mouse",
+    "Achievements",
+    "Mods"
+   ],
+   "added": "2026-10-26",
+   "features": [
+    "Up to 4K resolution",
+    "Aspect ratios up to 32:9",
+    "Unlocked frame rate",
+    "Native keyboard and mouse",
+    "Eight new achievements",
+    "Built-in mod manager"
+   ],
+   "license": "BSD-3-Clause",
+   "genre": "rpg",
+   "media": [],
+   "issues": 31,
+   "releases": 22,
+   "first": "2026-08-23",
+   "project_cover": "https://recompstore.com/media/pc-reblue-cover-81b01382.jpg",
+   "project_hero": "https://recompstore.com/media/pc-reblue-hero_web-1ae796e3.jpg",
+   "project_logo": "https://recompstore.com/media/pc-reblue-logo-3f438bfb.png",
+   "project_icon": "https://recompstore.com/media/pc-reblue-icon-070a7639.png",
+   "developer_avatar": "https://recompstore.com/media/pc-reblue-dev-icon-740e8776.png",
+   "players": 278,
+   "report_url": "https://github.com/zolaware/reblue/issues",
+   "handheld": {
+    "ok": true,
+    "devices": [],
+    "n": 4
+   },
+   "tag": "v1.4.0",
+   "files": {
+    "windows": {
+     "name": "reblue-1.4.0-win-amd64.zip",
+     "sha256": "83a79f1c083a14fea03953affc003ec36917d40a84e84628539b4f545a99b4fe",
+     "scan": "green"
+    }
+   },
+   "about": {
+    "igdb": 6923,
+    "url": "https://www.igdb.com/games/blue-dragon",
+    "name": "Blue Dragon",
+    "released": "2006-12-07",
+    "developer": "Artoon, Mistwalker, Bird Studio",
+    "publisher": "Microsoft Game Studios",
+    "genres": [
+     "Role-playing (RPG)",
+     "Adventure"
+    ],
+    "modes": [
+     "Single player"
+    ],
+    "platforms": [
+     "Xbox 360"
+    ],
+    "rating": 80,
+    "summary": "\"Hironobu Sakaguchi, the Father of the Final Fantasy series, and Artoon present the world of Blue Dragon on Xbox 360. Featuring the character design of Akira Toriyama, the Father of \"Dragon Ball Z\", a"
+   },
+   "boot": {
+    "kind": "portable",
+    "start": "reblue.exe",
+    "start_is": "game",
+    "files": {
+     "how": "self",
+     "accepts": "iso",
+     "what": "Your three Blue Dragon Xbox 360 disc images (.iso), US/EU"
+    }
+   },
+   "launcher": {
+    "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+    "format": 1,
+    "name": "re:Blue",
+    "inputs": [
+     {
+      "id": "disc1",
+      "label": "Disc 1",
+      "role": "disc",
+      "formats": [
+       {
+        "type": "file"
+       }
+      ],
+      "check": {
+       "ids": [
+        "4D5307DF"
+       ]
+      }
+     },
+     {
+      "id": "disc2",
+      "label": "Disc 2",
+      "role": "disc",
+      "formats": [
+       {
+        "type": "file"
+       }
+      ],
+      "check": {
+       "ids": [
+        "4D5307DF"
+       ]
+      }
+     },
+     {
+      "id": "disc3",
+      "label": "Disc 3",
+      "role": "disc",
+      "formats": [
+       {
+        "type": "file"
+       }
+      ],
+      "check": {
+       "ids": [
+        "4D5307DF"
+       ]
+      }
+     },
+     {
+      "id": "dlc1",
+      "label": "Ultra Hard Mod",
+      "role": "dlc",
+      "optional": true,
+      "formats": [
+       {
+        "type": "file"
+       }
+      ],
+      "check": {
+       "ids": [
+        "4D5307DF"
+       ]
+      }
+     },
+     {
+      "id": "dlc2",
+      "label": "Six Treasures",
+      "role": "dlc",
+      "optional": true,
+      "formats": [
+       {
+        "type": "file"
+       }
+      ],
+      "check": {
+       "ids": [
+        "4D5307DF"
+       ]
+      }
+     },
+     {
+      "id": "dlc3",
+      "label": "Shuffle Dungeon",
+      "role": "dlc",
+      "optional": true,
+      "formats": [
+       {
+        "type": "file"
+       }
+      ],
+      "check": {
+       "ids": [
+        "4D5307DF"
+       ]
+      }
+     }
+    ],
+    "prepare": {
+     "program": [
+      "reblue.exe",
+      "reblue.AppImage",
+      "reblue.app"
+     ],
+     "args": [
+      "--prepare-content",
+      "--install-dir={install}",
+      "--disc1={input:disc1}",
+      "--disc2={input:disc2}",
+      "--disc3={input:disc3}",
+      "--dlc={input:dlc1}",
+      "--dlc={input:dlc2}",
+      "--dlc={input:dlc3}"
+     ],
+     "label": "Game files from your discs, and your DLC",
+     "done": [
+      "{install}/game/reblue_install.marker",
+      "{install}/game/.reblue-content"
+     ],
+     "keeps_copy": true
+    },
+    "start": {
+     "program": [
+      "reblue.exe",
+      "reblue.AppImage",
+      "reblue.app"
+     ],
+     "args": [
+      "--game_data_root={install}/game"
+     ]
+    },
+    "config": [
+     {
+      "id": "main",
+      "format": "toml",
+      "file": [
+       {
+        "path": "{install}/profiles/default/reblue.toml"
+       }
+      ]
+     }
+    ],
+    "settings": [
+     {
+      "id": "text_speed",
+      "label": "Text Display Speed",
+      "group": "Gameplay",
+      "choices": [
+       {
+        "label": "Slow",
+        "set": {
+         "bd/opt_msg_speed": "0"
+        }
+       },
+       {
+        "label": "Normal",
+        "set": {
+         "bd/opt_msg_speed": "1"
+        }
+       },
+       {
+        "label": "Fast",
+        "set": {
+         "bd/opt_msg_speed": "2"
+        }
+       },
+       {
+        "label": "Very Fast",
+        "set": {
+         "bd/opt_msg_speed": "3"
+        }
+       }
+      ],
+      "defaults": {
+       "bd/opt_msg_speed": "2"
+      }
+     },
+     {
+      "id": "text_size",
+      "label": "Text Size",
+      "help": "Used with Japanese, Korean and Chinese text.",
+      "group": "Gameplay",
+      "choices": [
+       {
+        "label": "Small",
+        "set": {
+         "bd/opt_msg_size": "0"
+        }
+       },
+       {
+        "label": "Normal",
+        "set": {
+         "bd/opt_msg_size": "1"
+        }
+       },
+       {
+        "label": "Large",
+        "set": {
+         "bd/opt_msg_size": "2"
+        }
+       }
+      ],
+      "defaults": {
+       "bd/opt_msg_size": "0"
+      }
+     },
+     {
+      "id": "ruby",
+      "label": "Furigana",
+      "help": "Used with Japanese text.",
+      "group": "Gameplay",
+      "choices": [
+       {
+        "label": "Off",
+        "set": {
+         "bd/opt_ruby": "0"
+        }
+       },
+       {
+        "label": "On",
+        "set": {
+         "bd/opt_ruby": "1"
+        }
+       }
+      ],
+      "defaults": {
+       "bd/opt_ruby": "1"
+      }
+     },
+     {
+      "id": "subtitles",
+      "label": "Subtitles",
+      "group": "Gameplay",
+      "choices": [
+       {
+        "label": "Off",
+        "set": {
+         "bd/opt_subtitles": "0"
+        }
+       },
+       {
+        "label": "On",
+        "set": {
+         "bd/opt_subtitles": "1"
+        }
+       }
+      ],
+      "defaults": {
+       "bd/opt_subtitles": "1"
+      }
+     },
+     {
+      "id": "ui_language",
+      "label": "UI Language",
+      "help": "A language your discs do not have shows in English.",
+      "group": "Gameplay",
+      "choices": [
+       {
+        "label": "Auto",
+        "set": {
+         "bd/language": "\"auto\""
+        }
+       },
+       {
+        "label": "English",
+        "set": {
+         "bd/language": "\"us\""
+        }
+       },
+       {
+        "label": "Japanese",
+        "set": {
+         "bd/language": "\"jp\""
+        }
+       },
+       {
+        "label": "German",
+        "set": {
+         "bd/language": "\"de\""
+        }
+       },
+       {
+        "label": "French",
+        "set": {
+         "bd/language": "\"fr\""
+        }
+       },
+       {
+        "label": "Spanish",
+        "set": {
+         "bd/language": "\"es\""
+        }
+       },
+       {
+        "label": "Italian",
+        "set": {
+         "bd/language": "\"it\""
+        }
+       },
+       {
+        "label": "Korean",
+        "set": {
+         "bd/language": "\"kr\""
+        }
+       },
+       {
+        "label": "Chinese (Trad.)",
+        "set": {
+         "bd/language": "\"tw\""
+        }
+       },
+       {
+        "label": "Chinese (Simp.)",
+        "set": {
+         "bd/language": "\"cn\""
+        }
+       },
+       {
+        "label": "Portuguese",
+        "set": {
+         "bd/language": "\"po\""
+        }
+       }
+      ],
+      "defaults": {
+       "bd/language": "\"auto\""
+      }
+     },
+     {
+      "id": "disable_tutorials",
+      "label": "Disable Tutorials",
+      "group": "Gameplay",
+      "choices": [
+       {
+        "label": "Off",
+        "set": {
+         "bd/disable_tutorials": "false"
+        }
+       },
+       {
+        "label": "On",
+        "set": {
+         "bd/disable_tutorials": "true"
+        }
+       }
+      ],
+      "defaults": {
+       "bd/disable_tutorials": "false"
+      }
+     },
+     {
+      "id": "target_first",
+      "label": "Target First in Battle",
+      "group": "Gameplay",
+      "choices": [
+       {
+        "label": "Lowest HP",
+        "set": {
+         "bd/opt_target_first": "0"
+        }
+       },
+       {
+        "label": "Left",
+        "set": {
+         "bd/opt_target_first": "1"
+        }
+       },
+       {
+        "label": "Center",
+        "set": {
+         "bd/opt_target_first": "2"
+        }
+       },
+       {
+        "label": "Right",
+        "set": {
+         "bd/opt_target_first": "3"
+        }
+       }
+      ],
+      "defaults": {
+       "bd/opt_target_first": "0"
+      }
+     },
+     {
+      "id": "save_anywhere",
+      "label": "Save Anywhere",
+      "help": "Saving in the wrong place can leave the game soft locked.",
+      "group": "Gameplay",
+      "choices": [
+       {
+        "label": "Off",
+        "set": {
+         "bd/save_anywhere": "false"
+        }
+       },
+       {
+        "label": "On",
+        "set": {
+         "bd/save_anywhere": "true"
+        }
+       }
+      ],
+      "defaults": {
+       "bd/save_anywhere": "false"
+      }
+     },
+     {
+      "id": "map_gimmick_markers",
+      "label": "Show Collectible Markers",
+      "group": "Gameplay",
+      "choices": [
+       {
+        "label": "Off",
+        "set": {
+         "bd/map_gimmick_markers": "false"
+        }
+       },
+       {
+        "label": "On",
+        "set": {
+         "bd/map_gimmick_markers": "true"
+        }
+       }
+      ],
+      "defaults": {
+       "bd/map_gimmick_markers": "false"
+      }
+     },
+     {
+      "id": "hud",
+      "label": "Field HUD",
+      "group": "Gameplay",
+      "choices": [
+       {
+        "label": "Off",
+        "set": {
+         "bd/hud_mode": "2"
+        }
+       },
+       {
+        "label": "Auto-Hide",
+        "set": {
+         "bd/hud_mode": "1"
+        }
+       },
+       {
+        "label": "On",
+        "set": {
+         "bd/hud_mode": "0"
+        }
+       }
+      ],
+      "defaults": {
+       "bd/hud_mode": "0"
+      }
+     },
+     {
+      "id": "hud_fade_delay",
+      "label": "HUD Fade Delay",
+      "help": "Seconds without a button press before the HUD fades.",
+      "group": "Gameplay",
+      "slider": {
+       "key": "bd/hud_fade_delay",
+       "min": 1,
+       "max": 30,
+       "step": 1,
+       "format": "%.1f"
+      },
+      "defaults": {
+       "bd/hud_fade_delay": "5.0"
+      },
+      "when": {
+       "bd/hud_mode": "1"
+      }
+     },
+     {
+      "id": "glyph_set",
+      "label": "Prompt Icon Type",
+      "group": "Gameplay",
+      "choices": [
+       {
+        "label": "Auto",
+        "set": {
+         "bd/glyph_set": "0"
+        }
+       },
+       {
+        "label": "Controller",
+        "set": {
+         "bd/glyph_set": "1"
+        }
+       },
+       {
+        "label": "Keyboard",
+        "set": {
+         "bd/glyph_set": "2"
+        }
+       }
+      ],
+      "defaults": {
+       "bd/glyph_set": "0"
+      }
+     },
+     {
+      "id": "pad_glyphs",
+      "label": "Controller Icons",
+      "group": "Gameplay",
+      "choices": [
+       {
+        "label": "Auto",
+        "set": {
+         "bd/glyph_pad": "-1"
+        }
+       },
+       {
+        "label": "Xbox 360",
+        "set": {
+         "bd/glyph_pad": "0"
+        }
+       },
+       {
+        "label": "Xbox",
+        "set": {
+         "bd/glyph_pad": "1"
+        }
+       },
+       {
+        "label": "PlayStation",
+        "set": {
+         "bd/glyph_pad": "2"
+        }
+       },
+       {
+        "label": "Switch",
+        "set": {
+         "bd/glyph_pad": "3"
+        }
+       },
+       {
+        "label": "Steam Deck",
+        "set": {
+         "bd/glyph_pad": "4"
+        }
+       }
+      ],
+      "defaults": {
+       "bd/glyph_pad": "-1"
+      }
+     },
+     {
+      "id": "display_mode",
+      "label": "Display Mode",
+      "group": "Display",
+      "choices": [
+       {
+        "label": "Windowed",
+        "set": {
+         "ui/fullscreen": "false",
+         "ui/fullscreen_exclusive": "false"
+        }
+       },
+       {
+        "label": "Borderless",
+        "set": {
+         "ui/fullscreen": "true",
+         "ui/fullscreen_exclusive": "false"
+        }
+       },
+       {
+        "label": "Fullscreen",
+        "set": {
+         "ui/fullscreen": "true",
+         "ui/fullscreen_exclusive": "true"
+        }
+       }
+      ],
+      "defaults": {
+       "ui/fullscreen": "true",
+       "ui/fullscreen_exclusive": "false"
+      }
+     },
+     {
+      "id": "resolution",
+      "label": "Resolution",
+      "help": "The resolution the game draws at.",
+      "group": "Display",
+      "choices": [
+       {
+        "label": "Auto",
+        "set": {
+         "ui/resolution": "\"\""
+        }
+       },
+       {
+        "label": "1280x720",
+        "set": {
+         "ui/resolution": "\"1280x720\""
+        }
+       },
+       {
+        "label": "1600x900",
+        "set": {
+         "ui/resolution": "\"1600x900\""
+        }
+       },
+       {
+        "label": "1920x1080",
+        "set": {
+         "ui/resolution": "\"1920x1080\""
+        }
+       },
+       {
+        "label": "2560x1440",
+        "set": {
+         "ui/resolution": "\"2560x1440\""
+        }
+       },
+       {
+        "label": "3840x2160",
+        "set": {
+         "ui/resolution": "\"3840x2160\""
+        }
+       }
+      ],
+      "defaults": {
+       "ui/resolution": "\"\""
+      }
+     },
+     {
+      "id": "window_size",
+      "label": "Window Size",
+      "group": "Display",
+      "choices": [
+       {
+        "label": "Auto",
+        "set": {
+         "ui/window_width": "0",
+         "ui/window_height": "0"
+        }
+       },
+       {
+        "label": "1280x720",
+        "set": {
+         "ui/window_width": "1280",
+         "ui/window_height": "720"
+        }
+       },
+       {
+        "label": "1600x900",
+        "set": {
+         "ui/window_width": "1600",
+         "ui/window_height": "900"
+        }
+       },
+       {
+        "label": "1920x1080",
+        "set": {
+         "ui/window_width": "1920",
+         "ui/window_height": "1080"
+        }
+       },
+       {
+        "label": "2560x1440",
+        "set": {
+         "ui/window_width": "2560",
+         "ui/window_height": "1440"
+        }
+       },
+       {
+        "label": "3840x2160",
+        "set": {
+         "ui/window_width": "3840",
+         "ui/window_height": "2160"
+        }
+       }
+      ],
+      "defaults": {
+       "ui/window_width": "0",
+       "ui/window_height": "0"
+      },
+      "when": {
+       "ui/fullscreen": "false"
+      }
+     },
+     {
+      "id": "aspect_ratio",
+      "label": "Aspect Ratio",
+      "group": "Display",
+      "choices": [
+       {
+        "label": "Auto",
+        "set": {
+         "bd/aspect_ratio": "5"
+        }
+       },
+       {
+        "label": "4:3",
+        "set": {
+         "bd/aspect_ratio": "1"
+        }
+       },
+       {
+        "label": "16:10",
+        "set": {
+         "bd/aspect_ratio": "2"
+        }
+       },
+       {
+        "label": "16:9",
+        "set": {
+         "bd/aspect_ratio": "0"
+        }
+       },
+       {
+        "label": "21:9",
+        "set": {
+         "bd/aspect_ratio": "3"
+        }
+       },
+       {
+        "label": "32:9",
+        "set": {
+         "bd/aspect_ratio": "4"
+        }
+       },
+       {
+        "label": "Stretch",
+        "set": {
+         "bd/aspect_ratio": "6"
+        }
+       }
+      ],
+      "defaults": {
+       "bd/aspect_ratio": "5"
+      }
+     },
+     {
+      "id": "cursor_auto_hide",
+      "label": "Cursor Auto-Hide",
+      "help": "Seconds before an idle pointer hides. 0 never hides it.",
+      "group": "Display",
+      "slider": {
+       "key": "ui/cursor_timeout",
+       "min": 0,
+       "max": 30,
+       "step": 1,
+       "format": "%.1f"
+      },
+      "defaults": {
+       "ui/cursor_timeout": "5.0"
+      }
+     },
+     {
+      "id": "brightness",
+      "label": "Screen Brightness",
+      "group": "Display",
+      "choices": [
+       {
+        "label": "0%",
+        "set": {
+         "bd/opt_brightness": "-1.0"
+        }
+       },
+       {
+        "label": "10%",
+        "set": {
+         "bd/opt_brightness": "-0.8"
+        }
+       },
+       {
+        "label": "20%",
+        "set": {
+         "bd/opt_brightness": "-0.6"
+        }
+       },
+       {
+        "label": "30%",
+        "set": {
+         "bd/opt_brightness": "-0.4"
+        }
+       },
+       {
+        "label": "40%",
+        "set": {
+         "bd/opt_brightness": "-0.2"
+        }
+       },
+       {
+        "label": "50%",
+        "set": {
+         "bd/opt_brightness": "0.0"
+        }
+       },
+       {
+        "label": "60%",
+        "set": {
+         "bd/opt_brightness": "0.2"
+        }
+       },
+       {
+        "label": "70%",
+        "set": {
+         "bd/opt_brightness": "0.4"
+        }
+       },
+       {
+        "label": "80%",
+        "set": {
+         "bd/opt_brightness": "0.6"
+        }
+       },
+       {
+        "label": "90%",
+        "set": {
+         "bd/opt_brightness": "0.8"
+        }
+       },
+       {
+        "label": "100%",
+        "set": {
+         "bd/opt_brightness": "1.0"
+        }
+       }
+      ],
+      "defaults": {
+       "bd/opt_brightness": "0.0"
+      }
+     },
+     {
+      "id": "fov",
+      "label": "Field of View",
+      "help": "Battles and events keep the game's own view.",
+      "group": "Display",
+      "choices": [
+       {
+        "label": "45",
+        "set": {
+         "bd/fov_offset": "0"
+        }
+       },
+       {
+        "label": "50",
+        "set": {
+         "bd/fov_offset": "5"
+        }
+       },
+       {
+        "label": "55",
+        "set": {
+         "bd/fov_offset": "10"
+        }
+       },
+       {
+        "label": "60",
+        "set": {
+         "bd/fov_offset": "15"
+        }
+       },
+       {
+        "label": "65",
+        "set": {
+         "bd/fov_offset": "20"
+        }
+       },
+       {
+        "label": "70",
+        "set": {
+         "bd/fov_offset": "25"
+        }
+       },
+       {
+        "label": "75",
+        "set": {
+         "bd/fov_offset": "30"
+        }
+       },
+       {
+        "label": "80",
+        "set": {
+         "bd/fov_offset": "35"
+        }
+       },
+       {
+        "label": "85",
+        "set": {
+         "bd/fov_offset": "40"
+        }
+       },
+       {
+        "label": "90",
+        "set": {
+         "bd/fov_offset": "45"
+        }
+       },
+       {
+        "label": "95",
+        "set": {
+         "bd/fov_offset": "50"
+        }
+       },
+       {
+        "label": "100",
+        "set": {
+         "bd/fov_offset": "55"
+        }
+       },
+       {
+        "label": "105",
+        "set": {
+         "bd/fov_offset": "60"
+        }
+       },
+       {
+        "label": "110",
+        "set": {
+         "bd/fov_offset": "65"
+        }
+       },
+       {
+        "label": "115",
+        "set": {
+         "bd/fov_offset": "70"
+        }
+       },
+       {
+        "label": "120",
+        "set": {
+         "bd/fov_offset": "75"
+        }
+       }
+      ],
+      "defaults": {
+       "bd/fov_offset": "0"
+      }
+     },
+     {
+      "id": "fps_limit",
+      "label": "FPS Limit",
+      "help": "Above 30 the game's 30 Hz motion is smoothed between frames.",
+      "group": "Display",
+      "choices": [
+       {
+        "label": "30",
+        "set": {
+         "gpu/frame_limit": "30.0"
+        }
+       },
+       {
+        "label": "60",
+        "set": {
+         "gpu/frame_limit": "60.0"
+        }
+       },
+       {
+        "label": "90",
+        "set": {
+         "gpu/frame_limit": "90.0"
+        }
+       },
+       {
+        "label": "120",
+        "set": {
+         "gpu/frame_limit": "120.0"
+        }
+       },
+       {
+        "label": "Unlimited",
+        "set": {
+         "gpu/frame_limit": "0.0"
+        }
+       }
+      ],
+      "defaults": {
+       "gpu/frame_limit": "0.0"
+      }
+     },
+     {
+      "id": "vsync",
+      "label": "VSync",
+      "group": "Display",
+      "choices": [
+       {
+        "label": "Off",
+        "set": {
+         "gpu/vsync": "false"
+        }
+       },
+       {
+        "label": "On",
+        "set": {
+         "gpu/vsync": "true"
+        }
+       }
+      ],
+      "defaults": {
+       "gpu/vsync": "true"
+      }
+     },
+     {
+      "id": "msaa",
+      "label": "MSAA",
+      "help": "Smooths jagged edges on 3D models.",
+      "group": "Graphics",
+      "choices": [
+       {
+        "label": "Off",
+        "set": {
+         "bd/msaa": "0"
+        }
+       },
+       {
+        "label": "2x",
+        "set": {
+         "bd/msaa": "2"
+        }
+       },
+       {
+        "label": "4x",
+        "set": {
+         "bd/msaa": "4"
+        }
+       },
+       {
+        "label": "8x",
+        "set": {
+         "bd/msaa": "8"
+        }
+       }
+      ],
+      "defaults": {
+       "bd/msaa": "4"
+      }
+     },
+     {
+      "id": "supersampling",
+      "label": "Supersampling",
+      "help": "Renders at twice the resolution for a sharper image. Very demanding.",
+      "group": "Graphics",
+      "choices": [
+       {
+        "label": "Off",
+        "set": {
+         "bd/supersampling": "1"
+        }
+       },
+       {
+        "label": "On",
+        "set": {
+         "bd/supersampling": "2"
+        }
+       }
+      ],
+      "defaults": {
+       "bd/supersampling": "1"
+      }
+     },
+     {
+      "id": "anisotropic",
+      "label": "Anisotropic Filtering",
+      "help": "Keeps textures sharp at steep viewing angles.",
+      "group": "Graphics",
+      "choices": [
+       {
+        "label": "Off",
+        "set": {
+         "bd/anisotropy": "0"
+        }
+       },
+       {
+        "label": "On",
+        "set": {
+         "bd/anisotropy": "16"
+        }
+       }
+      ],
+      "defaults": {
+       "bd/anisotropy": "16"
+      }
+     },
+     {
+      "id": "shadow_quality",
+      "label": "Shadow Quality",
+      "help": "Shadow draw distance and sharpness. 1x matches the original game.",
+      "group": "Graphics",
+      "choices": [
+       {
+        "label": "1x",
+        "set": {
+         "bd/shadow_distance": "1.0",
+         "bd/shadow_dimension": "1024"
+        }
+       },
+       {
+        "label": "2x",
+        "set": {
+         "bd/shadow_distance": "2.0",
+         "bd/shadow_dimension": "2048"
+        }
+       },
+       {
+        "label": "3x",
+        "set": {
+         "bd/shadow_distance": "3.0",
+         "bd/shadow_dimension": "4096"
+        }
+       },
+       {
+        "label": "4x",
+        "set": {
+         "bd/shadow_distance": "4.0",
+         "bd/shadow_dimension": "8192"
+        }
+       }
+      ],
+      "defaults": {
+       "bd/shadow_distance": "3.0",
+       "bd/shadow_dimension": "4096"
+      }
+     },
+     {
+      "id": "reflections",
+      "label": "Reflections",
+      "help": "Reflection resolution. Low matches the original game.",
+      "group": "Graphics",
+      "choices": [
+       {
+        "label": "Low",
+        "set": {
+         "bd/reflection_quality": "0"
+        }
+       },
+       {
+        "label": "Medium",
+        "set": {
+         "bd/reflection_quality": "1"
+        }
+       },
+       {
+        "label": "High",
+        "set": {
+         "bd/reflection_quality": "2"
+        }
+       }
+      ],
+      "defaults": {
+       "bd/reflection_quality": "1"
+      }
+     },
+     {
+      "id": "bloom",
+      "label": "Bloom",
+      "help": "Bloom resolution. Medium matches the original game.",
+      "group": "Graphics",
+      "choices": [
+       {
+        "label": "Low",
+        "set": {
+         "bd/bloom_quality": "0"
+        }
+       },
+       {
+        "label": "Medium",
+        "set": {
+         "bd/bloom_quality": "1"
+        }
+       },
+       {
+        "label": "High",
+        "set": {
+         "bd/bloom_quality": "2"
+        }
+       }
+      ],
+      "defaults": {
+       "bd/bloom_quality": "1"
+      }
+     },
+     {
+      "id": "depth_of_field",
+      "label": "Depth of Field",
+      "help": "Strength of the background blur. 0 turns it off.",
+      "group": "Graphics",
+      "slider": {
+       "key": "bd/dof_strength",
+       "min": 0,
+       "max": 1,
+       "step": 0.05,
+       "format": "%.2f"
+      },
+      "defaults": {
+       "bd/dof_strength": "1.0"
+      }
+     },
+     {
+      "id": "master_volume",
+      "label": "Master Volume",
+      "group": "Audio",
+      "slider": {
+       "key": "apu/gain",
+       "min": 0,
+       "max": 2,
+       "step": 0.05,
+       "format": "%.2f"
+      },
+      "defaults": {
+       "apu/gain": "1.0"
+      }
+     },
+     {
+      "id": "music",
+      "label": "Music",
+      "group": "Audio",
+      "slider": {
+       "key": "bd/opt_music_volume",
+       "min": -1,
+       "max": 1,
+       "step": 0.1,
+       "format": "%.1f"
+      },
+      "defaults": {
+       "bd/opt_music_volume": "1.0"
+      }
+     },
+     {
+      "id": "sound_effects",
+      "label": "Sound Effects",
+      "group": "Audio",
+      "slider": {
+       "key": "bd/opt_se_volume",
+       "min": -1,
+       "max": 1,
+       "step": 0.1,
+       "format": "%.1f"
+      },
+      "defaults": {
+       "bd/opt_se_volume": "1.0"
+      }
+     },
+     {
+      "id": "center_level",
+      "label": "Center Speaker",
+      "help": "5.1/7.1/Dolby Atmos Only",
+      "group": "Audio",
+      "slider": {
+       "key": "apu/center",
+       "min": 0,
+       "max": 2,
+       "step": 0.05,
+       "format": "%.2f"
+      },
+      "defaults": {
+       "apu/center": "1.0"
+      }
+     },
+     {
+      "id": "surround_level",
+      "label": "Rear Speakers",
+      "help": "5.1/7.1/Dolby Atmos Only",
+      "group": "Audio",
+      "slider": {
+       "key": "apu/surround",
+       "min": 0,
+       "max": 2,
+       "step": 0.05,
+       "format": "%.2f"
+      },
+      "defaults": {
+       "apu/surround": "1.0"
+      }
+     },
+     {
+      "id": "lfe_level",
+      "label": "Subwoofer",
+      "help": "5.1/7.1/Dolby Atmos Only",
+      "group": "Audio",
+      "slider": {
+       "key": "apu/lfe",
+       "min": 0,
+       "max": 2,
+       "step": 0.05,
+       "format": "%.2f"
+      },
+      "defaults": {
+       "apu/lfe": "0.0"
+      }
+     },
+     {
+      "id": "mute_unfocused",
+      "label": "Mute in Background",
+      "help": "Silences the game while its window is not in front.",
+      "group": "Audio",
+      "choices": [
+       {
+        "label": "Off",
+        "set": {
+         "apu/mute_unfocused": "false"
+        }
+       },
+       {
+        "label": "On",
+        "set": {
+         "apu/mute_unfocused": "true"
+        }
+       }
+      ],
+      "defaults": {
+       "apu/mute_unfocused": "true"
+      }
+     },
+     {
+      "id": "camera",
+      "label": "Camera",
+      "group": "Controls",
+      "choices": [
+       {
+        "label": "Standard",
+        "set": {
+         "bd/opt_camera": "0"
+        }
+       },
+       {
+        "label": "Invert",
+        "set": {
+         "bd/opt_camera": "1"
+        }
+       }
+      ],
+      "defaults": {
+       "bd/opt_camera": "0"
+      }
+     },
+     {
+      "id": "camera_speed",
+      "label": "Camera Speed",
+      "group": "Controls",
+      "slider": {
+       "key": "bd/camera_speed",
+       "min": 0.5,
+       "max": 5,
+       "step": 0.1,
+       "format": "%.1f"
+      },
+      "defaults": {
+       "bd/camera_speed": "1.2"
+      }
+     },
+     {
+      "id": "mouse_input",
+      "label": "Mouse Input",
+      "help": "Mouse look in the field and the pointer in menus.",
+      "group": "Controls",
+      "choices": [
+       {
+        "label": "Off",
+        "set": {
+         "bd/mouse_input": "false"
+        }
+       },
+       {
+        "label": "On",
+        "set": {
+         "bd/mouse_input": "true"
+        }
+       }
+      ],
+      "defaults": {
+       "bd/mouse_input": "true"
+      }
+     },
+     {
+      "id": "keyboard_input",
+      "label": "Keyboard Input",
+      "group": "Controls",
+      "choices": [
+       {
+        "label": "Off",
+        "set": {
+         "bd/keyboard_input": "false"
+        }
+       },
+       {
+        "label": "On",
+        "set": {
+         "bd/keyboard_input": "true"
+        }
+       }
+      ],
+      "defaults": {
+       "bd/keyboard_input": "true"
+      }
+     },
+     {
+      "id": "vibration",
+      "label": "Controller Vibration",
+      "group": "Controls",
+      "choices": [
+       {
+        "label": "Off",
+        "set": {
+         "hid/vibration": "false"
+        }
+       },
+       {
+        "label": "On",
+        "set": {
+         "hid/vibration": "true"
+        }
+       }
+      ],
+      "defaults": {
+       "hid/vibration": "true"
+      }
+     },
+     {
+      "id": "mouse_sensitivity",
+      "label": "Mouse Sensitivity",
+      "group": "Controls",
+      "slider": {
+       "key": "hid/mnk_sensitivity",
+       "min": 0.25,
+       "max": 10,
+       "step": 0.25,
+       "format": "%.2f"
+      },
+      "defaults": {
+       "hid/mnk_sensitivity": "1.0"
+      }
+     },
+     {
+      "id": "mouse_cursor_opacity",
+      "label": "Mouse Cursor Opacity",
+      "group": "Controls",
+      "slider": {
+       "key": "bd/mouse_cursor_opacity",
+       "min": 20,
+       "max": 100,
+       "step": 5,
+       "format": "%d"
+      },
+      "defaults": {
+       "bd/mouse_cursor_opacity": "80"
+      },
+      "when": {
+       "bd/mouse_input": "true"
+      }
+     },
+     {
+      "id": "mouse_cursor_sfx",
+      "label": "Mouse Cursor Sound",
+      "help": "Plays the cursor sound when the mouse moves to another row.",
+      "group": "Controls",
+      "choices": [
+       {
+        "label": "Off",
+        "set": {
+         "bd/mouse_cursor_sfx": "false"
+        }
+       },
+       {
+        "label": "On",
+        "set": {
+         "bd/mouse_cursor_sfx": "true"
+        }
+       }
+      ],
+      "defaults": {
+       "bd/mouse_cursor_sfx": "true"
+      }
+     },
+     {
+      "id": "binds_exploration",
+      "label": "Exploration",
+      "group": "Keybinds",
+      "bindings": {
+       "separator": ",",
+       "max": 3,
+       "actions": [
+        {
+         "label": "Interact/OK",
+         "key": "bind/interact",
+         "pad": true
+        },
+        {
+         "label": "Dash Attack",
+         "key": "bind/attack",
+         "pad": true
+        },
+        {
+         "label": "Camp Menu",
+         "key": "bind/main_menu",
+         "pad": true
+        },
+        {
+         "label": "Field Menu",
+         "key": "bind/field_menu",
+         "pad": true
+        },
+        {
+         "label": "World Map",
+         "key": "bind/world_map",
+         "pad": true
+        },
+        {
+         "label": "Field Skill 1",
+         "key": "bind/field_skill_1",
+         "pad": true
+        },
+        {
+         "label": "Field Skill 2",
+         "key": "bind/field_skill_2",
+         "pad": true
+        },
+        {
+         "label": "Reset Camera",
+         "key": "bind/reset_camera",
+         "pad": true
+        },
+        {
+         "label": "Switch Target Side",
+         "key": "bind/switch_side",
+         "pad": true
+        },
+        {
+         "label": "Show Status",
+         "key": "bind/show_status",
+         "pad": true
+        },
+        {
+         "label": "Machine Gun",
+         "key": "bind/machine_gun",
+         "pad": true
+        },
+        {
+         "label": "Missile",
+         "key": "bind/missile",
+         "pad": true
+        },
+        {
+         "label": "Turn Left",
+         "key": "bind/turn_left",
+         "pad": true
+        },
+        {
+         "label": "Turn Right",
+         "key": "bind/turn_right",
+         "pad": true
+        }
+       ],
+       "names": {
+        "Mouse Left": "LMB",
+        "Mouse Right": "RMB",
+        "Mouse Middle": "MMB",
+        "Mouse 4": "Mouse4",
+        "Mouse 5": "Mouse5",
+        "Wheel Up": "WheelUp",
+        "Wheel Down": "WheelDown",
+        "LB": "PadLB",
+        "RB": "PadRB",
+        "LT": "PadLT",
+        "RT": "PadRT",
+        "Start": "PadStart",
+        "Back": "PadBack",
+        "Cross": "PadA",
+        "Circle": "PadB",
+        "Square": "PadX",
+        "Triangle": "PadY"
+       }
+      },
+      "defaults": {
+       "bind/interact": "Return,LMB,PadA",
+       "bind/attack": "Space,RMB,PadX",
+       "bind/main_menu": "C,PadY",
+       "bind/field_menu": "F,PadRT",
+       "bind/world_map": "M,PadStart",
+       "bind/field_skill_1": "Q,PadRB",
+       "bind/field_skill_2": "E,PadLB",
+       "bind/reset_camera": "Z,PadLT",
+       "bind/switch_side": "C,PadY",
+       "bind/show_status": "E,PadLB",
+       "bind/machine_gun": "Space,LMB,PadA",
+       "bind/missile": "F,RMB,PadB",
+       "bind/turn_left": "E,PadLB,PadLT",
+       "bind/turn_right": "Q,PadRB,PadRT"
+      }
+     },
+     {
+      "id": "binds_menus",
+      "label": "Menus and System",
+      "group": "Keybinds",
+      "bindings": {
+       "separator": ",",
+       "max": 3,
+       "actions": [
+        {
+         "label": "Confirm",
+         "key": "bind/confirm",
+         "pad": true
+        },
+        {
+         "label": "Cancel",
+         "key": "bind/cancel",
+         "pad": true
+        },
+        {
+         "label": "Navigate Up",
+         "key": "bind/nav_up",
+         "pad": true
+        },
+        {
+         "label": "Navigate Down",
+         "key": "bind/nav_down",
+         "pad": true
+        },
+        {
+         "label": "Navigate Left",
+         "key": "bind/nav_left",
+         "pad": true
+        },
+        {
+         "label": "Navigate Right",
+         "key": "bind/nav_right",
+         "pad": true
+        },
+        {
+         "label": "Next Page",
+         "key": "bind/next_page",
+         "pad": true
+        },
+        {
+         "label": "Previous Page",
+         "key": "bind/prev_page",
+         "pad": true
+        },
+        {
+         "label": "First Item",
+         "key": "bind/first_item",
+         "pad": true
+        },
+        {
+         "label": "Last Item",
+         "key": "bind/last_item",
+         "pad": true
+        },
+        {
+         "label": "Start",
+         "key": "bind/start",
+         "pad": true
+        },
+        {
+         "label": "Next Leader",
+         "key": "bind/next_leader",
+         "pad": true
+        },
+        {
+         "label": "Previous Leader",
+         "key": "bind/prev_leader",
+         "pad": true
+        },
+        {
+         "label": "Quit",
+         "key": "bind/quit_menu",
+         "pad": true
+        },
+        {
+         "label": "World Map Zoom",
+         "key": "bind/zoom",
+         "pad": true
+        },
+        {
+         "label": "Switch Map",
+         "key": "bind/area_map",
+         "pad": true
+        },
+        {
+         "label": "Area Map Zoom Out",
+         "key": "bind/zoom_out",
+         "pad": true
+        },
+        {
+         "label": "Area Map Zoom In",
+         "key": "bind/zoom_in",
+         "pad": true
+        },
+        {
+         "label": "Skip Scene",
+         "key": "bind/skip_scene",
+         "pad": true
+        },
+        {
+         "label": "Pause Minigame",
+         "key": "bind/minigame_pause",
+         "pad": true
+        },
+        {
+         "label": "Start Battle",
+         "key": "bind/start_battle",
+         "pad": true
+        },
+        {
+         "label": "QTE Action 1",
+         "key": "bind/qte_action_1"
+        },
+        {
+         "label": "QTE Action 2",
+         "key": "bind/qte_action_2"
+        },
+        {
+         "label": "Pause",
+         "key": "bind/pause",
+         "pad": true
+        },
+        {
+         "label": "Performance Overlay",
+         "key": "bind/overlay"
+        }
+       ],
+       "names": {
+        "Mouse Left": "LMB",
+        "Mouse Right": "RMB",
+        "Mouse Middle": "MMB",
+        "Mouse 4": "Mouse4",
+        "Mouse 5": "Mouse5",
+        "Wheel Up": "WheelUp",
+        "Wheel Down": "WheelDown",
+        "LB": "PadLB",
+        "RB": "PadRB",
+        "LT": "PadLT",
+        "RT": "PadRT",
+        "Start": "PadStart",
+        "Back": "PadBack",
+        "Cross": "PadA",
+        "Circle": "PadB",
+        "Square": "PadX",
+        "Triangle": "PadY"
+       }
+      },
+      "defaults": {
+       "bind/confirm": "Space,LMB,PadA",
+       "bind/cancel": "Escape,RMB,PadB",
+       "bind/nav_up": "Up,PadDUp,LStickUp",
+       "bind/nav_down": "Down,PadDDown,LStickDown",
+       "bind/nav_left": "Left,PadDLeft,LStickLeft",
+       "bind/nav_right": "Right,PadDRight,LStickRight",
+       "bind/next_page": "Q,PadRB",
+       "bind/prev_page": "E,PadLB",
+       "bind/first_item": "Z,Home,PadLT",
+       "bind/last_item": "F,End,PadRT",
+       "bind/start": "Return,PadStart",
+       "bind/next_leader": "Q,PadRB",
+       "bind/prev_leader": "E,PadLB",
+       "bind/quit_menu": "Tab,PadBack",
+       "bind/zoom": "E,WheelDown,PadLB",
+       "bind/area_map": "F,PadRT",
+       "bind/zoom_out": "E,WheelDown,PadLB",
+       "bind/zoom_in": "Q,WheelUp,PadRB",
+       "bind/skip_scene": "M,PadStart",
+       "bind/minigame_pause": "M,PadStart",
+       "bind/start_battle": "M,PadStart",
+       "bind/qte_action_1": "Q,PadX",
+       "bind/qte_action_2": "C,PadY",
+       "bind/pause": "P,PadX",
+       "bind/overlay": "F3"
+      }
+     },
+     {
+      "id": "binds_config",
+      "label": "re:Blue Menus",
+      "group": "Keybinds",
+      "advanced": true,
+      "bindings": {
+       "separator": ",",
+       "max": 3,
+       "actions": [
+        {
+         "label": "Clear Binding",
+         "key": "bind/clear_binding",
+         "pad": true
+        },
+        {
+         "label": "Reset Defaults",
+         "key": "bind/reset_defaults",
+         "pad": true
+        },
+        {
+         "label": "Delete",
+         "key": "bind/delete_content",
+         "pad": true
+        },
+        {
+         "label": "Toggle",
+         "key": "bind/toggle_content",
+         "pad": true
+        },
+        {
+         "label": "Install",
+         "key": "bind/install_content",
+         "pad": true
+        }
+       ],
+       "names": {
+        "Mouse Left": "LMB",
+        "Mouse Right": "RMB",
+        "Mouse Middle": "MMB",
+        "Mouse 4": "Mouse4",
+        "Mouse 5": "Mouse5",
+        "Wheel Up": "WheelUp",
+        "Wheel Down": "WheelDown",
+        "LB": "PadLB",
+        "RB": "PadRB",
+        "LT": "PadLT",
+        "RT": "PadRT",
+        "Start": "PadStart",
+        "Back": "PadBack",
+        "Cross": "PadA",
+        "Circle": "PadB",
+        "Square": "PadX",
+        "Triangle": "PadY"
+       }
+      },
+      "defaults": {
+       "bind/clear_binding": "Delete,PadX",
+       "bind/reset_defaults": "Tab,PadBack",
+       "bind/delete_content": "Delete,PadX",
+       "bind/toggle_content": "C,PadY",
+       "bind/install_content": "Tab,PadBack"
+      }
+     }
+    ],
+    "folders": {
+     "game": [
+      {
+       "path": "{install}/game"
+      }
+     ],
+     "saves": [
+      {
+       "path": "{install}/profiles/default/saves"
+      }
+     ],
+     "logs": [
+      {
+       "path": "{install}/logs"
+      }
+     ]
+    },
+    "saves": [
+     "{install}/profiles/default/saves",
+     "{install}/profiles/default/achievements/4D5307DF.toml",
+     "{install}/profiles/default/reblue.toml",
+     "{install}/profiles/default/dlc_state.toml"
+    ],
+    "actions": [
+     {
+      "id": "open_saves",
+      "label": "Open Saves",
+      "open": "saves"
+     },
+     {
+      "id": "open_logs",
+      "label": "Open Logs",
+      "open": "logs"
+     }
+    ],
+    "exit_codes": {
+     "1": "re:Blue could not set the game up or start it. The last lines it printed say why.",
+     "2": "re:Blue was started with options it does not understand. Reinstall this release."
+    },
+    "system": {
+     "windows": {
+      "version": "10",
+      "graphics": {
+       "d3d12": "12_0"
+      }
+     },
+     "linux": {
+      "glibc": "2.39",
+      "graphics": {
+       "vulkan": "1.2"
+      }
+     },
+     "macos": {
+      "version": "13.3",
+      "graphics": {
+       "vulkan": "1.2"
+      }
+     }
+    }
+   },
+   "launcher_from": "release",
+   "support": {
+    "sdk": "release",
+    "easy_setup": "dev",
+    "settings": "dev",
+    "prepare": "dev",
+    "saves": "dev",
+    "actions": "dev"
+   },
+   "title_id": "4D5307DF",
+   "achievements_folder": "{game}\\profiles\\default",
+   "title": "blue-dragon"
+  },
+  {
+   "id": "tip-recomp",
+   "name": "ReTiP",
+   "game": "Viva Piñata: Trouble in Paradise",
+   "origin": "x360",
+   "order": 72,
+   "repo": "SolarCookies/TiP-Recomp",
+   "version": "1.15.0",
+   "released": "2026-11-10",
+   "size": "67 MB",
+   "released_at": "2026-11-10T04:15:12Z",
+   "downloads": 12407,
+   "stars": 273,
+   "blurb": "A Recompilation of Viva Pinata: Trouble In Paradise",
+   "adds": "",
+   "description": "",
+   "needs": "Your own copy of Viva Pinata: Trouble In Paradise",
+   "credits": "",
+   "author": "SolarCookies",
+   "icon": "https://recompstore.com/media/pc-tip-recomp-icon-155163ec.png",
+   "cover": "https://recompstore.com/media/pc-tip-recomp-cover-679f7546.jpg",
+   "hero": "https://recompstore.com/media/pc-tip-recomp-hero_web-bddcc2b0.jpg",
+   "logo": "https://recompstore.com/media/pc-tip-recomp-logo-da840af5.png",
+   "systems": [
+    "windows",
+    "linux",
+    "macos"
+   ],
+   "assets": {
+    "windows": "retip-*-win-amd64.zip",
+    "linux": "retip_*_linux_amd64.tar.gz",
+    "macos": "retip_*_macos_arm64.dmg"
+   },
+   "tags": [
+    "High FPS",
+    "Widescreen",
+    "Mods",
+    "HD Textures",
+    "Keyboard & Mouse",
+    "Achievements"
+   ],
+   "added": "2026-10-26",
+   "features": [
+    "Unlocked frame rate",
+    "Custom aspect ratios",
+    "Built-in mod manager",
+    "Texture packs",
+    "Lua script mods",
+    "GameJolt achievements"
+   ],
+   "license": "",
+   "genre": "other",
+   "media": [],
+   "issues": 8,
+   "releases": 7,
+   "first": "2026-05-02",
+   "developer_avatar": "https://recompstore.com/media/pc-tip-recomp-dev-icon-789b2c9a.png",
+   "players": 85,
+   "tag": "1.15.0",
+   "files": {
+    "windows": {
+     "name": "retip-1.15-win-amd64.zip",
+     "sha256": "ea59bf5d7d82f74eaa18a4b2008e7e7cd3dba70377648740583dddab8db4c318",
+     "scan": "green"
+    }
+   },
+   "about": {
+    "igdb": 7238,
+    "url": "https://www.igdb.com/games/viva-pinata-trouble-in-paradise",
+    "name": "Viva Piñata: Trouble in Paradise",
+    "released": "2008-09-02",
+    "developer": "Rare",
+    "publisher": "Microsoft Game Studios",
+    "genres": [
+     "Simulator"
+    ],
+    "modes": [
+     "Single player",
+     "Co-operative"
+    ],
+    "platforms": [
+     "Xbox 360"
+    ],
+    "series": "Viva Piñata",
+    "rating": 79,
+    "summary": "The original Rare Ltd. team behind Viva Piñata has reunited to bring gamers Viva Piñata: Trouble in Paradise, the newest and most fun piñata adventure to date. Available exclusively on Xbox 360, Viva "
+   },
+   "boot": {
+    "kind": "portable",
+    "start": "retip.exe",
+    "start_is": "game",
+    "files": {
+     "how": "self",
+     "accepts": "iso",
+     "what": "Your Viva Pinata: Trouble in Paradise Xbox 360 disc image (.iso)"
+    },
+    "settings": {
+     "note": "shortened"
+    }
+   },
+   "support": {
+    "sdk": "none",
+    "settings": "launcher"
+   },
+   "title_id": "4D53085F"
+  },
+  {
+   "id": "tokyojungle",
+   "name": "Tokyo Jungle",
+   "game": "Tokyo Jungle",
+   "origin": "ps3",
+   "order": 617,
+   "repo": "SilvioDiaz/tokyojungle",
+   "version": "0.2.0",
+   "released": "2026-11-10",
+   "size": "2 KB",
+   "released_at": "2026-11-10T17:23:38Z",
+   "downloads": 472,
+   "stars": 28,
+   "blurb": "Survival mode is playable, but several things are still untested or missing; see the list at the end.",
+   "adds": "",
+   "description": "First preview of the automatic build. Download BUILD.bat below.\nSurvival mode is playable, but several things are still untested or missing; see the list at the end.\n\nHow to use\nIn a new folder, put BUILD.bat, your extracted Tokyo Jungle folder (NA, NPUA80523) and your license UP9000-NPUA80523_00-TOKYOJUNGLE00001.rap.\nDouble-click BUILD.bat and wait (30–60 min the first time). Everything is logged to build.log.\nOpen TokyoJungle.exe, pick 1280×720 or 2560×1440 and window or full screen, and play.\nNo game data is included or downloaded: the game is built from your own copy.\n\nWhat's new compared to the original build instructions\nOne-click build: installs the tools, decrypts with your license, recompiles and compiles everything.\nLauncher with resolution and full-screen choice (full screen works on any monitor).\nPlayer and animal models render correctly (SPU lifter fixes).\nIntro movies play (missing video function name + FFmpeg).\nControllers work in any Windows slot (e.g. with Steam open).\nNot done yet\nStory mode not tested\nSaving and loading across sessions not confirmed (the log shows file-sync warnings)\nLocal 2-player not tested\nSteam Deck / Proton not tested\nOnly the NA release (NPUA80523) is supported\nBug reports are welcome: please attach build.log (build problems) or the logs folder (game problems).",
+   "needs": "You need Windows 10/11 (64-bit), about 10 GB free, and your own copy of Tokyo Jungle (NA, NPUA80523) with its license file.",
+   "credits": "Original port and ps3recomp: sp00nznet.Renderer, 60 FPS and 2K, pacing, stability and controls (August–October 2026), play-tested by LasVola.",
+   "author": "SilvioDiaz",
+   "icon": "https://recompstore.com/media/pc-tokyojungle-icon-6f911c48.png",
+   "cover": "https://recompstore.com/media/pc-tokyojungle-cover-f3f89aec.jpg",
+   "hero": "https://recompstore.com/media/pc-tokyojungle-hero_web-be2570d0.jpg",
+   "logo": "https://recompstore.com/media/pc-tokyojungle-logo-afdcd5df.png",
+   "systems": [
+    "windows"
+   ],
+   "assets": {
+    "windows": "BUILD.bat"
+   },
+   "tags": [
+    "High FPS",
+    "Controller"
+   ],
+   "added": "2026-11-01T16:17:07Z",
+   "features": [],
+   "license": "MIT",
+   "genre": "rpg",
+   "media": [],
+   "issues": 4,
+   "releases": 5,
+   "first": "2026-10-30",
+   "dev": "silviodiaz",
+   "developer_avatar": "https://recompstore.com/media/pc-tokyojungle-dev-icon-88f10eac.png",
+   "players": 20,
+   "tag": "v0.2.0",
+   "files": {
+    "windows": {
+     "name": "BUILD.bat",
+     "sha256": "b9e026c33d00f1d59572dfc20a97404670530e613b48a3bfb140c390ded68db5",
+     "scan": "green"
+    }
+   },
+   "about": {
+    "igdb": 7467,
+    "url": "https://www.igdb.com/games/tokyo-jungle",
+    "name": "Tokyo Jungle",
+    "released": "2012-06-07",
+    "developer": "SCE Japan Studio, Crispy's!",
+    "publisher": "Sony Computer Entertainment",
+    "genres": [
+     "Role-playing (RPG)",
+     "Simulator",
+     "Strategy",
+     "Adventure"
+    ],
+    "modes": [
+     "Single player",
+     "Multiplayer"
+    ],
+    "platforms": [
+     "PlayStation 3"
+    ],
+    "rating": 73,
+    "summary": "In Tokyo Jungle, everything is the enemy, and only the strongest will survive! With over 50 playable animals to choose from, unleash your inner beast to hunt your way to the top of Tokyo's post-apocal"
+   },
+   "ai": {
+    "uses": [
+     "code"
+    ],
+    "by": "developer"
+   },
+   "launcher": {
+    "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+    "format": 1,
+    "name": "Tokyo Jungle Recompiled",
+    "game": {
+     "kind": "folder",
+     "label": "Your extracted Tokyo Jungle folder, North American PSN release (NPUA80523), with PARAM.SFO and USRDIR inside. Put your license UP9000-NPUA80523_00-TOKYOJUNGLE00001.rap in that folder too.",
+     "check": {
+      "file": "USRDIR/data/tj.edat"
+     }
+    },
+    "prepare": {
+     "program": [
+      "TokyoJungle.exe"
+     ],
+     "args": [
+      "--prepare",
+      "--game",
+      "{game}"
+     ],
+     "label": "Building the game from your copy (30 to 60 minutes the first time)",
+     "timeout": 10800
+    },
+    "start": {
+     "program": [
+      "TokyoJungle.exe"
+     ],
+     "args": [
+      "-play",
+      "--game",
+      "{game}"
+     ]
+    },
+    "config": [
+     {
+      "id": "main",
+      "format": "ini",
+      "file": [
+       {
+        "path": "{install}/launcher.ini"
+       }
+      ]
+     }
+    ],
+    "settings": [
+     {
+      "id": "resolution",
+      "label": "Resolution",
+      "help": "1280 x 720 is the PS3's own and lighter. 2560 x 1440 is sharper, and on a 1080p screen it acts as supersampling.",
+      "choices": [
+       {
+        "label": "1280 x 720",
+        "set": {
+         "video/resolution_2k": "0"
+        }
+       },
+       {
+        "label": "2560 x 1440",
+        "set": {
+         "video/resolution_2k": "1"
+        }
+       }
+      ],
+      "defaults": {
+       "video/resolution_2k": "0"
+      }
+     },
+     {
+      "id": "display",
+      "label": "Display",
+      "help": "Full screen fills any monitor without changing its resolution.",
+      "choices": [
+       {
+        "label": "Window",
+        "set": {
+         "video/fullscreen": "0"
+        }
+       },
+       {
+        "label": "Full screen",
+        "set": {
+         "video/fullscreen": "1"
+        }
+       }
+      ],
+      "defaults": {
+       "video/fullscreen": "0"
+      }
+     }
+    ],
+    "saves": [
+     "{install}/engine/savedata",
+     "{install}/engine/controls.ini"
+    ],
+    "folders": {
+     "saves": [
+      {
+       "path": "{install}/engine/savedata"
+      }
+     ],
+     "logs": [
+      {
+       "path": "{install}/logs"
+      }
+     ],
+     "engine": [
+      {
+       "path": "{install}/engine"
+      }
+     ]
+    },
+    "actions": [
+     {
+      "id": "saves",
+      "label": "Saves",
+      "help": "Your Survival and Story saves.",
+      "open": "saves"
+     },
+     {
+      "id": "logs",
+      "label": "Logs",
+      "help": "stdout.log and stderr.log from the last session, for bug reports.",
+      "open": "logs"
+     },
+     {
+      "id": "shaders",
+      "label": "Shader cache",
+      "help": "Shaders the game has built, so later runs don't stutter. Clearing only helps if graphics look wrong after an update.",
+      "clear": "engine/shader-cache"
+     }
+    ]
+   },
+   "launcher_from": "store",
+   "support": {
+    "sdk": "repo",
+    "easy_setup": "launcher",
+    "settings": "launcher",
+    "prepare": "launcher",
+    "verified": "launcher"
+   }
+  },
+  {
+   "id": "dusklight",
+   "name": "Dusklight",
+   "game": "The Legend of Zelda: Twilight Princess",
+   "origin": "gc",
+   "order": 1,
+   "repo": "TwilitRealm/dusklight",
+   "version": "2.0.3",
+   "released": "2026-09-30",
+   "size": "53 MB",
+   "released_at": "2026-09-30T07:06:44Z",
+   "downloads": 1569595,
+   "stars": 6603,
+   "blurb": "Twilight Princess running natively on PC, with fixes and improvements.",
+   "adds": "",
+   "description": "",
+   "needs": "Your own copy of The Legend of Zelda: Twilight Princess",
+   "credits": "",
+   "author": "TwilitRealm",
+   "icon": "https://recompstore.com/media/pc-dusklight-icon-2abff11b.png",
+   "cover": "https://recompstore.com/media/pc-dusklight-cover-c58ce17f.jpg",
+   "hero": "https://recompstore.com/media/pc-dusklight-hero_web-279eabec.jpg",
+   "logo": "https://recompstore.com/media/pc-dusklight-logo-fb061ad1.png",
+   "systems": [
+    "windows",
+    "linux",
+    "macos",
+    "android"
+   ],
+   "assets": {
+    "windows": "Dusklight-*-win32-x86_64.zip",
+    "linux": "Dusklight-*-linux-x86_64.AppImage",
+    "macos": "Dusklight-*-macos-arm64.zip",
+    "android": "Dusklight-*-android-arm64.apk"
+   },
+   "tags": [],
+   "added": "2026-10-26",
+   "features": [],
+   "license": "CC0-1.0",
+   "genre": "adventure",
+   "media": [],
+   "issues": 450,
+   "releases": 24,
+   "first": "2026-04-24",
+   "dev": "twilitrealm",
+   "android_package": "dev.twilitrealm.dusk",
+   "android_version_code": 20003000,
+   "android_version": "2.0.3",
+   "android_min_sdk": 28,
+   "android_abis": [
+    "arm64-v8a"
+   ],
+   "android_sig": "aa162c0df5ae18b0e72e2b16e29768bd28eaf60ef8bb09d0d486df7dd2b99702",
+   "android_tag": "v2.0.3",
+   "android_size": "56 MB",
+   "developer_avatar": "https://recompstore.com/media/pc-dusklight-dev-icon-90d41585.png",
+   "players": 2769,
+   "handheld": {
+    "ok": true,
+    "devices": [
+     "Steam Deck"
+    ],
+    "n": 48
+   },
+   "tag": "v2.0.3",
+   "files": {
+    "windows": {
+     "name": "Dusklight-v2.0.3-win32-x86_64.zip",
+     "sha256": "ac63514eeb13cd4e9bd22be02dabee4952d1331a78f0496326bba2b577b12caf",
+     "scan": "green"
+    }
+   },
+   "about": {
+    "igdb": 1036,
+    "url": "https://www.igdb.com/games/the-legend-of-zelda-twilight-princess",
+    "name": "The Legend of Zelda: Twilight Princess",
+    "released": "2006-12-02",
+    "developer": "Nintendo EAD Software Development Group No.3",
+    "publisher": "Nintendo",
+    "genres": [
+     "Puzzle",
+     "Adventure"
+    ],
+    "modes": [
+     "Single player"
+    ],
+    "platforms": [
+     "Nintendo GameCube"
+    ],
+    "series": "The Legend of Zelda",
+    "rating": 91,
+    "summary": "The Legend of Zelda: Twilight Princess is the last Zelda game for GameCube, it was highly anticipated by many members of the gaming community and was regarded as finally fulfilling the dreams of those"
+   },
+   "launcher": {
+    "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+    "format": 1,
+    "name": "Dusklight",
+    "repo": "TwilitRealm/dusklight",
+    "game": {
+     "kind": "iso",
+     "label": "Your Twilight Princess GameCube or Wii disc image (.iso or .rvz), any region except Wii Korea",
+     "check": {
+      "ids": [
+       "GZ2E",
+       "GZ2P",
+       "GZ2J",
+       "RZDE",
+       "RZDP",
+       "RZDJ"
+      ]
+     }
+    },
+    "start": {
+     "program": [
+      "dusklight.exe",
+      "Dusklight.app/Contents/MacOS/Dusklight"
+     ],
+     "args": [
+      "--dvd",
+      "{game}"
+     ]
+    },
+    "config": [
+     {
+      "id": "main",
+      "format": "json",
+      "file": [
+       {
+        "path": "{install}/data/config.json",
+        "if": "{install}/data/config.json"
+       },
+       {
+        "path": "{appdata}/TwilitRealm/Dusklight/config.json",
+        "if": "{appdata}/TwilitRealm/Dusklight/config.json"
+       },
+       {
+        "path": "{appdata}/TwilitRealm/Dusk/config.json",
+        "if": "{appdata}/TwilitRealm/Dusk/config.json"
+       },
+       {
+        "path": "{appdata}/TwilitRealm/Dusklight/config.json"
+       }
+      ]
+     }
+    ],
+    "saves": [
+     "{install}/data/USA",
+     "{install}/data/EUR",
+     "{install}/data/JAP",
+     "{install}/data/MemoryCard*.raw",
+     "{install}/data/*.gci",
+     "{install}/data/states.json",
+     "{appdata}/TwilitRealm/Dusklight/USA",
+     "{appdata}/TwilitRealm/Dusklight/EUR",
+     "{appdata}/TwilitRealm/Dusklight/JAP",
+     "{appdata}/TwilitRealm/Dusklight/MemoryCard*.raw",
+     "{appdata}/TwilitRealm/Dusklight/*.gci",
+     "{appdata}/TwilitRealm/Dusklight/states.json",
+     "{appdata}/TwilitRealm/Dusk/USA",
+     "{appdata}/TwilitRealm/Dusk/EUR",
+     "{appdata}/TwilitRealm/Dusk/JAP",
+     "{appdata}/TwilitRealm/Dusk/MemoryCard*.raw",
+     "{appdata}/TwilitRealm/Dusk/*.gci",
+     "{appdata}/TwilitRealm/Dusk/states.json"
+    ],
+    "settings": [
+     {
+      "id": "fullscreen",
+      "label": "Full screen",
+      "help": "",
+      "choices": [
+       {
+        "label": "Off",
+        "set": {
+         "video.enableFullscreen": "false"
+        }
+       },
+       {
+        "label": "On",
+        "set": {
+         "video.enableFullscreen": "true"
+        }
+       }
+      ],
+      "defaults": {
+       "video.enableFullscreen": "false"
+      },
+      "group": "Display"
+     },
+     {
+      "id": "vsync",
+      "label": "V-Sync",
+      "help": "Matches the picture to your monitor to stop tearing.",
+      "choices": [
+       {
+        "label": "On",
+        "set": {
+         "video.enableVsync": "true"
+        }
+       },
+       {
+        "label": "Off",
+        "set": {
+         "video.enableVsync": "false"
+        }
+       }
+      ],
+      "defaults": {
+       "video.enableVsync": "true"
+      },
+      "group": "Display"
+     },
+     {
+      "id": "aspect",
+      "label": "Screen shape",
+      "help": "Keep the original 4:3 picture, or fill the whole window.",
+      "choices": [
+       {
+        "label": "Fill the window",
+        "set": {
+         "video.lockAspectRatio": "false"
+        }
+       },
+       {
+        "label": "Original (4:3)",
+        "set": {
+         "video.lockAspectRatio": "true"
+        }
+       }
+      ],
+      "defaults": {
+       "video.lockAspectRatio": "false"
+      },
+      "group": "Display"
+     },
+     {
+      "id": "fps_counter",
+      "label": "FPS counter",
+      "help": "Shows the frame rate in a corner while you play.",
+      "group": "Display",
+      "choices": [
+       {
+        "label": "Off",
+        "set": {
+         "game.enableFpsOverlay": "false"
+        }
+       },
+       {
+        "label": "On",
+        "set": {
+         "game.enableFpsOverlay": "true"
+        }
+       }
+      ],
+      "defaults": {
+       "game.enableFpsOverlay": "false"
+      }
+     },
+     {
+      "id": "resolution",
+      "label": "Resolution",
+      "help": "How sharp the game draws. Higher needs a stronger graphics card. Match the window draws at your window or screen size.",
+      "choices": [
+       {
+        "label": "Match the window",
+        "set": {
+         "game.internalResolutionScale": "0"
+        }
+       },
+       {
+        "label": "1x (original)",
+        "set": {
+         "game.internalResolutionScale": "1"
+        }
+       },
+       {
+        "label": "2x",
+        "set": {
+         "game.internalResolutionScale": "2"
+        }
+       },
+       {
+        "label": "3x",
+        "set": {
+         "game.internalResolutionScale": "3"
+        }
+       },
+       {
+        "label": "4x",
+        "set": {
+         "game.internalResolutionScale": "4"
+        }
+       },
+       {
+        "label": "6x",
+        "set": {
+         "game.internalResolutionScale": "6"
+        }
+       },
+       {
+        "label": "8x",
+        "set": {
+         "game.internalResolutionScale": "8"
+        }
+       }
+      ],
+      "defaults": {
+       "game.internalResolutionScale": "0"
+      },
+      "group": "Graphics"
+     },
+     {
+      "id": "shadows",
+      "label": "Shadow resolution",
+      "help": "Sharper shadows. Higher uses more of your graphics card.",
+      "group": "Graphics",
+      "choices": [
+       {
+        "label": "1x (original)",
+        "set": {
+         "game.shadowResolutionMultiplier": "1"
+        }
+       },
+       {
+        "label": "2x",
+        "set": {
+         "game.shadowResolutionMultiplier": "2"
+        }
+       },
+       {
+        "label": "4x",
+        "set": {
+         "game.shadowResolutionMultiplier": "4"
+        }
+       },
+       {
+        "label": "8x",
+        "set": {
+         "game.shadowResolutionMultiplier": "8"
+        }
+       }
+      ],
+      "defaults": {
+       "game.shadowResolutionMultiplier": "1"
+      }
+     },
+     {
+      "id": "bloom",
+      "label": "Bloom",
+      "help": "The glow around bright light. Classic is the original; Dusklight is a higher-quality version.",
+      "group": "Graphics",
+      "choices": [
+       {
+        "label": "Off",
+        "set": {
+         "game.bloomMode": "0"
+        }
+       },
+       {
+        "label": "Classic",
+        "set": {
+         "game.bloomMode": "1"
+        }
+       },
+       {
+        "label": "Dusklight",
+        "set": {
+         "game.bloomMode": "2"
+        }
+       }
+      ],
+      "defaults": {
+       "game.bloomMode": "2"
+      }
+     },
+     {
+      "id": "dof",
+      "label": "Depth of field",
+      "help": "The blur on faraway things. Classic is the original; Dusklight is a higher-quality version.",
+      "group": "Graphics",
+      "choices": [
+       {
+        "label": "Off",
+        "set": {
+         "game.depthOfFieldMode": "0"
+        }
+       },
+       {
+        "label": "Classic",
+        "set": {
+         "game.depthOfFieldMode": "1"
+        }
+       },
+       {
+        "label": "Dusklight",
+        "set": {
+         "game.depthOfFieldMode": "2"
+        }
+       }
+      ],
+      "defaults": {
+       "game.depthOfFieldMode": "2"
+      }
+     },
+     {
+      "id": "letterbox",
+      "label": "Black bars",
+      "help": "The bars at the top and bottom when targeting, aiming, talking and in cutscenes.",
+      "group": "Graphics",
+      "choices": [
+       {
+        "label": "Keep them",
+        "set": {
+         "game.disableLetterboxing": "0"
+        }
+       },
+       {
+        "label": "Remove them",
+        "set": {
+         "game.disableLetterboxing": "1"
+        }
+       },
+       {
+        "label": "Remove in gameplay only",
+        "set": {
+         "game.disableLetterboxing": "2"
+        }
+       },
+       {
+        "label": "Remove in cutscenes only",
+        "set": {
+         "game.disableLetterboxing": "3"
+        }
+       }
+      ],
+      "defaults": {
+       "game.disableLetterboxing": "0"
+      }
+     },
+     {
+      "id": "pillarbox",
+      "label": "Remove side bars in cutscenes",
+      "help": "For ultrawide screens. Things past the original framing can look off.",
+      "group": "Graphics",
+      "choices": [
+       {
+        "label": "Off",
+        "set": {
+         "game.disableCutscenePillarboxing": "false"
+        }
+       },
+       {
+        "label": "On",
+        "set": {
+         "game.disableCutscenePillarboxing": "true"
+        }
+       }
+      ],
+      "defaults": {
+       "game.disableCutscenePillarboxing": "false"
+      }
+     },
+     {
+      "id": "textures",
+      "label": "Texture packs",
+      "help": "Uses the texture packs you have installed.",
+      "group": "Graphics",
+      "choices": [
+       {
+        "label": "On",
+        "set": {
+         "game.enableTextureReplacements": "true"
+        }
+       },
+       {
+        "label": "Off",
+        "set": {
+         "game.enableTextureReplacements": "false"
+        }
+       }
+      ],
+      "defaults": {
+       "game.enableTextureReplacements": "true"
+      }
+     },
+     {
+      "id": "bloom_brightness",
+      "label": "Bloom brightness",
+      "help": "How strongly bright areas glow (1.0 is full).",
+      "group": "Graphics",
+      "slider": {
+       "key": "game.bloomMultiplier",
+       "min": 0,
+       "max": 1,
+       "step": 0.1,
+       "format": "%.1f"
+      },
+      "defaults": {
+       "game.bloomMultiplier": "1.0"
+      },
+      "advanced": true
+     },
+     {
+      "id": "resampler",
+      "label": "Output resampling",
+      "help": "How the picture is scaled to your window. Area can look cleaner when the resolution is above your screen’s.",
+      "group": "Graphics",
+      "choices": [
+       {
+        "label": "Bilinear",
+        "set": {
+         "game.resampler": "0"
+        }
+       },
+       {
+        "label": "Area",
+        "set": {
+         "game.resampler": "1"
+        }
+       }
+      ],
+      "defaults": {
+       "game.resampler": "0"
+      },
+      "advanced": true
+     },
+     {
+      "id": "minimap_shadow",
+      "label": "Mini-map shadows",
+      "help": "A thick shadow around the mini-map. Can cost some speed.",
+      "group": "Graphics",
+      "choices": [
+       {
+        "label": "On",
+        "set": {
+         "game.enableMapBackground": "true"
+        }
+       },
+       {
+        "label": "Off",
+        "set": {
+         "game.enableMapBackground": "false"
+        }
+       }
+      ],
+      "defaults": {
+       "game.enableMapBackground": "true"
+      },
+      "advanced": true
+     },
+     {
+      "id": "fps",
+      "label": "Unlock frame rate",
+      "help": "Draws in-between frames for smoother motion above 30 fps. Can cause small visual glitches.",
+      "choices": [
+       {
+        "label": "Original",
+        "set": {
+         "game.enableFrameInterpolation": "0"
+        }
+       },
+       {
+        "label": "Unlocked, capped",
+        "set": {
+         "game.enableFrameInterpolation": "1"
+        }
+       },
+       {
+        "label": "Unlocked, no cap",
+        "set": {
+         "game.enableFrameInterpolation": "2"
+        }
+       }
+      ],
+      "defaults": {
+       "game.enableFrameInterpolation": "0"
+      },
+      "group": "Frame Rate"
+     },
+     {
+      "id": "fps_cap",
+      "label": "Frame rate cap",
+      "when": {
+       "game.enableFrameInterpolation": "1"
+      },
+      "choices": [
+       {
+        "label": "30 fps",
+        "set": {
+         "video.maxFrameRate": "30"
+        }
+       },
+       {
+        "label": "60 fps",
+        "set": {
+         "video.maxFrameRate": "60"
+        }
+       },
+       {
+        "label": "90 fps",
+        "set": {
+         "video.maxFrameRate": "90"
+        }
+       },
+       {
+        "label": "120 fps",
+        "set": {
+         "video.maxFrameRate": "120"
+        }
+       },
+       {
+        "label": "144 fps",
+        "set": {
+         "video.maxFrameRate": "144"
+        }
+       },
+       {
+        "label": "165 fps",
+        "set": {
+         "video.maxFrameRate": "165"
+        }
+       },
+       {
+        "label": "180 fps",
+        "set": {
+         "video.maxFrameRate": "180"
+        }
+       },
+       {
+        "label": "240 fps",
+        "set": {
+         "video.maxFrameRate": "240"
+        }
+       },
+       {
+        "label": "360 fps",
+        "set": {
+         "video.maxFrameRate": "360"
+        }
+       },
+       {
+        "label": "540 fps",
+        "set": {
+         "video.maxFrameRate": "540"
+        }
+       },
+       {
+        "label": "Custom (in-game)",
+        "set": []
+       }
+      ],
+      "defaults": {
+       "video.maxFrameRate": "240"
+      },
+      "group": "Frame Rate"
+     },
+     {
+      "id": "audio_out",
+      "label": "Speakers",
+      "help": "",
+      "group": "Audio",
+      "choices": [
+       {
+        "label": "Stereo speakers",
+        "set": {
+         "audio.outputMode": "0"
+        }
+       },
+       {
+        "label": "Headphones (spatial)",
+        "set": {
+         "audio.outputMode": "1"
+        }
+       },
+       {
+        "label": "5.1 surround",
+        "set": {
+         "audio.outputMode": "2"
+        }
+       },
+       {
+        "label": "7.1 surround",
+        "set": {
+         "audio.outputMode": "3"
+        }
+       }
+      ],
+      "defaults": {
+       "audio.outputMode": "0"
+      }
+     },
+     {
+      "id": "vol_master",
+      "label": "Master volume",
+      "help": "",
+      "group": "Audio",
+      "slider": {
+       "key": "audio.masterVolume",
+       "min": 0,
+       "max": 100,
+       "step": 5,
+       "format": "%.0f"
+      },
+      "defaults": {
+       "audio.masterVolume": "60"
+      }
+     },
+     {
+      "id": "vol_music",
+      "label": "Music volume",
+      "help": "",
+      "group": "Audio",
+      "slider": {
+       "key": "audio.mainMusicVolume",
+       "min": 0,
+       "max": 100,
+       "step": 5,
+       "format": "%.0f"
+      },
+      "defaults": {
+       "audio.mainMusicVolume": "100"
+      }
+     },
+     {
+      "id": "vol_sfx",
+      "label": "Sound effects volume",
+      "help": "",
+      "group": "Audio",
+      "slider": {
+       "key": "audio.soundEffectsVolume",
+       "min": 0,
+       "max": 100,
+       "step": 5,
+       "format": "%.0f"
+      },
+      "defaults": {
+       "audio.soundEffectsVolume": "100"
+      }
+     },
+     {
+      "id": "reverb",
+      "label": "Reverb",
+      "help": "The echo in caves and big rooms.",
+      "group": "Audio",
+      "choices": [
+       {
+        "label": "On",
+        "set": {
+         "audio.enableReverb": "true"
+        }
+       },
+       {
+        "label": "Off",
+        "set": {
+         "audio.enableReverb": "false"
+        }
+       }
+      ],
+      "defaults": {
+       "audio.enableReverb": "true"
+      }
+     },
+     {
+      "id": "low_hp",
+      "label": "Low health beeping",
+      "help": "",
+      "group": "Audio",
+      "choices": [
+       {
+        "label": "On",
+        "set": {
+         "game.noLowHpSound": "false"
+        }
+       },
+       {
+        "label": "Off",
+        "set": {
+         "game.noLowHpSound": "true"
+        }
+       }
+      ],
+      "defaults": {
+       "game.noLowHpSound": "false"
+      },
+      "advanced": true
+     },
+     {
+      "id": "mirror",
+      "label": "Mirror mode",
+      "help": "Flips the world left to right, like the Wii version.",
+      "group": "Gameplay",
+      "choices": [
+       {
+        "label": "Off",
+        "set": {
+         "game.enableMirrorMode": "false"
+        }
+       },
+       {
+        "label": "On",
+        "set": {
+         "game.enableMirrorMode": "true"
+        }
+       }
+      ],
+      "defaults": {
+       "game.enableMirrorMode": "false"
+      }
+     },
+     {
+      "id": "minimal_hud",
+      "label": "Minimal HUD",
+      "help": "Hides most of the on-screen HUD.",
+      "group": "Gameplay",
+      "choices": [
+       {
+        "label": "Off",
+        "set": {
+         "game.minimalHUD": "false"
+        }
+       },
+       {
+        "label": "On",
+        "set": {
+         "game.minimalHUD": "true"
+        }
+       }
+      ],
+      "defaults": {
+       "game.minimalHUD": "false"
+      }
+     },
+     {
+      "id": "damage",
+      "label": "Damage taken",
+      "help": "Multiplies the damage you take. Off in speedrun mode.",
+      "group": "Gameplay",
+      "choices": [
+       {
+        "label": "Normal",
+        "set": {
+         "game.damageMultiplier": "1"
+        }
+       },
+       {
+        "label": "2x",
+        "set": {
+         "game.damageMultiplier": "2"
+        }
+       },
+       {
+        "label": "3x",
+        "set": {
+         "game.damageMultiplier": "3"
+        }
+       },
+       {
+        "label": "4x",
+        "set": {
+         "game.damageMultiplier": "4"
+        }
+       },
+       {
+        "label": "8x",
+        "set": {
+         "game.damageMultiplier": "8"
+        }
+       }
+      ],
+      "defaults": {
+       "game.damageMultiplier": "1"
+      }
+     },
+     {
+      "id": "reticle",
+      "label": "Aiming reticle",
+      "help": "Shows a reticle for the bow and slingshot.",
+      "group": "Gameplay",
+      "choices": [
+       {
+        "label": "Off",
+        "set": {
+         "game.aimingReticle": "false"
+        }
+       },
+       {
+        "label": "On",
+        "set": {
+         "game.aimingReticle": "true"
+        }
+       }
+      ],
+      "defaults": {
+       "game.aimingReticle": "false"
+      }
+     },
+     {
+      "id": "tv_screen",
+      "label": "Skip the TV settings screen",
+      "help": "Skips the TV calibration screen when loading a save.",
+      "group": "Gameplay",
+      "choices": [
+       {
+        "label": "On",
+        "set": {
+         "game.hideTvSettingsScreen": "true"
+        }
+       },
+       {
+        "label": "Off",
+        "set": {
+         "game.hideTvSettingsScreen": "false"
+        }
+       }
+      ],
+      "defaults": {
+       "game.hideTvSettingsScreen": "true"
+      }
+     },
+     {
+      "id": "wallets",
+      "label": "Bigger wallets",
+      "help": "Wallet sizes like the HD version (500, 1000, 2000).",
+      "group": "Quality of Life",
+      "choices": [
+       {
+        "label": "Off",
+        "set": {
+         "game.biggerWallets": "false"
+        }
+       },
+       {
+        "label": "On",
+        "set": {
+         "game.biggerWallets": "true"
+        }
+       }
+      ],
+      "defaults": {
+       "game.biggerWallets": "false"
+      }
+     },
+     {
+      "id": "rupee_cs",
+      "label": "Skip rupee cutscenes",
+      "help": "Rupees only play their cutscene the first time.",
+      "group": "Quality of Life",
+      "choices": [
+       {
+        "label": "Off",
+        "set": {
+         "game.disableRupeeCutscenes": "false"
+        }
+       },
+       {
+        "label": "On",
+        "set": {
+         "game.disableRupeeCutscenes": "true"
+        }
+       }
+      ],
+      "defaults": {
+       "game.disableRupeeCutscenes": "false"
+      }
+     },
+     {
+      "id": "no_rupee_return",
+      "label": "Keep rupees when the wallet is full",
+      "help": "Always collect rupees, even with a full wallet.",
+      "group": "Quality of Life",
+      "choices": [
+       {
+        "label": "Off",
+        "set": {
+         "game.noReturnRupees": "false"
+        }
+       },
+       {
+        "label": "On",
+        "set": {
+         "game.noReturnRupees": "true"
+        }
+       }
+      ],
+      "defaults": {
+       "game.noReturnRupees": "false"
+      }
+     },
+     {
+      "id": "fast_transitions",
+      "label": "Faster scene transitions",
+      "help": "Shorter fades when changing maps.",
+      "group": "Quality of Life",
+      "choices": [
+       {
+        "label": "Off",
+        "set": {
+         "game.fastTransitions": "false"
+        }
+       },
+       {
+        "label": "On",
+        "set": {
+         "game.fastTransitions": "true"
+        }
+       }
+      ],
+      "defaults": {
+       "game.fastTransitions": "false"
+      }
+     },
+     {
+      "id": "fast_climb",
+      "label": "Faster climbing",
+      "help": "Quicker ladders and vines, like the HD version.",
+      "group": "Quality of Life",
+      "choices": [
+       {
+        "label": "Off",
+        "set": {
+         "game.fastClimbing": "false"
+        }
+       },
+       {
+        "label": "On",
+        "set": {
+         "game.fastClimbing": "true"
+        }
+       }
+      ],
+      "defaults": {
+       "game.fastClimbing": "false"
+      }
+     },
+     {
+      "id": "fast_tears",
+      "label": "Faster Tears of Light",
+      "help": "Tears of Light pop out faster, like the HD version.",
+      "group": "Quality of Life",
+      "choices": [
+       {
+        "label": "Off",
+        "set": {
+         "game.fastTears": "false"
+        }
+       },
+       {
+        "label": "On",
+        "set": {
+         "game.fastTears": "true"
+        }
+       }
+      ],
+      "defaults": {
+       "game.fastTears": "false"
+      }
+     },
+     {
+      "id": "autosave",
+      "label": "Autosave",
+      "help": "Saves when you reach a new area or open a dungeon door.",
+      "group": "Quality of Life",
+      "choices": [
+       {
+        "label": "Off",
+        "set": {
+         "game.autoSave": "false"
+        }
+       },
+       {
+        "label": "On",
+        "set": {
+         "game.autoSave": "true"
+        }
+       }
+      ],
+      "defaults": {
+       "game.autoSave": "false"
+      }
+     },
+     {
+      "id": "instant_saves",
+      "label": "Instant saves",
+      "help": "No wait when saving to the memory card.",
+      "group": "Quality of Life",
+      "choices": [
+       {
+        "label": "Off",
+        "set": {
+         "game.instantSaves": "false"
+        }
+       },
+       {
+        "label": "On",
+        "set": {
+         "game.instantSaves": "true"
+        }
+       }
+      ],
+      "defaults": {
+       "game.instantSaves": "false"
+      }
+     },
+     {
+      "id": "instant_text",
+      "label": "Hold B for instant text",
+      "help": "",
+      "group": "Quality of Life",
+      "choices": [
+       {
+        "label": "Off",
+        "set": {
+         "game.instantText": "false"
+        }
+       },
+       {
+        "label": "On",
+        "set": {
+         "game.instantText": "true"
+        }
+       }
+      ],
+      "defaults": {
+       "game.instantText": "false"
+      }
+     },
+     {
+      "id": "quick_transform",
+      "label": "Quick transform (R+Y)",
+      "help": "Switch between Link and Wolf Link right away.",
+      "group": "Quality of Life",
+      "choices": [
+       {
+        "label": "Off",
+        "set": {
+         "game.enableQuickTransform": "false"
+        }
+       },
+       {
+        "label": "On",
+        "set": {
+         "game.enableQuickTransform": "true"
+        }
+       }
+      ],
+      "defaults": {
+       "game.enableQuickTransform": "false"
+      }
+     },
+     {
+      "id": "suns_song",
+      "label": "Sun's Song (R+X)",
+      "help": "Wolf Link can howl to change the time of day.",
+      "group": "Quality of Life",
+      "choices": [
+       {
+        "label": "Off",
+        "set": {
+         "game.sunsSong": "false"
+        }
+       },
+       {
+        "label": "On",
+        "set": {
+         "game.sunsSong": "true"
+        }
+       }
+      ],
+      "defaults": {
+       "game.sunsSong": "false"
+      }
+     },
+     {
+      "id": "hold_mash",
+      "label": "Hold to mash",
+      "help": "Hold the button instead of mashing it.",
+      "group": "Quality of Life",
+      "choices": [
+       {
+        "label": "Off",
+        "set": {
+         "game.holdToMash": "false"
+        }
+       },
+       {
+        "label": "On",
+        "set": {
+         "game.holdToMash": "true"
+        }
+       }
+      ],
+      "defaults": {
+       "game.holdToMash": "false"
+      },
+      "advanced": true
+     },
+     {
+      "id": "no_recoil",
+      "label": "No sword recoil",
+      "help": "Link doesn't bounce back when his sword hits a wall.",
+      "group": "Quality of Life",
+      "choices": [
+       {
+        "label": "Off",
+        "set": {
+         "game.noSwordRecoil": "false"
+        }
+       },
+       {
+        "label": "On",
+        "set": {
+         "game.noSwordRecoil": "true"
+        }
+       }
+      ],
+      "defaults": {
+       "game.noSwordRecoil": "false"
+      },
+      "advanced": true
+     },
+     {
+      "id": "button_fishing",
+      "label": "Button fishing",
+      "help": "Fish with the button the rod is on.",
+      "group": "Quality of Life",
+      "choices": [
+       {
+        "label": "Off",
+        "set": {
+         "game.buttonFishing": "false"
+        }
+       },
+       {
+        "label": "On",
+        "set": {
+         "game.buttonFishing": "true"
+        }
+       }
+      ],
+      "defaults": {
+       "game.buttonFishing": "false"
+      },
+      "advanced": true
+     },
+     {
+      "id": "poe_count",
+      "label": "Poe count on the map",
+      "help": "Shows how many Poe Souls you have per region.",
+      "group": "Quality of Life",
+      "choices": [
+       {
+        "label": "Off",
+        "set": {
+         "game.enhancedMapMenus": "false"
+        }
+       },
+       {
+        "label": "On",
+        "set": {
+         "game.enhancedMapMenus": "true"
+        }
+       }
+      ],
+      "defaults": {
+       "game.enhancedMapMenus": "false"
+      },
+      "advanced": true
+     },
+     {
+      "id": "cat_fish",
+      "label": "One fish for the cat",
+      "help": "Skip catching a second fish for Sera's cat.",
+      "group": "Quality of Life",
+      "choices": [
+       {
+        "label": "Off",
+        "set": {
+         "game.no2ndFishForCat": "false"
+        }
+       },
+       {
+        "label": "On",
+        "set": {
+         "game.no2ndFishForCat": "true"
+        }
+       }
+      ],
+      "defaults": {
+       "game.no2ndFishForCat": "false"
+      },
+      "advanced": true
+     },
+     {
+      "id": "backend",
+      "label": "Graphics API",
+      "help": "Try another one if the game crashes or shows a black screen. One your PC doesn’t have falls back to Auto.",
+      "group": "Dusklight",
+      "choices": [
+       {
+        "label": "Auto",
+        "set": {
+         "backend.graphicsBackend": "auto"
+        }
+       },
+       {
+        "label": "Direct3D 12",
+        "set": {
+         "backend.graphicsBackend": "d3d12"
+        }
+       },
+       {
+        "label": "Direct3D 11",
+        "set": {
+         "backend.graphicsBackend": "d3d11"
+        }
+       },
+       {
+        "label": "Vulkan",
+        "set": {
+         "backend.graphicsBackend": "vulkan"
+        }
+       },
+       {
+        "label": "Metal",
+        "set": {
+         "backend.graphicsBackend": "metal"
+        }
+       }
+      ],
+      "defaults": {
+       "backend.graphicsBackend": "auto"
+      },
+      "advanced": true
+     },
+     {
+      "id": "updates",
+      "label": "Dusklight's own update check",
+      "help": "RecompLauncher already keeps it up to date.",
+      "group": "Dusklight",
+      "choices": [
+       {
+        "label": "On",
+        "set": {
+         "backend.checkForUpdates": "true"
+        }
+       },
+       {
+        "label": "Off",
+        "set": {
+         "backend.checkForUpdates": "false"
+        }
+       }
+      ],
+      "defaults": {
+       "backend.checkForUpdates": "true"
+      },
+      "advanced": true
+     },
+     {
+      "id": "discord",
+      "label": "Discord status",
+      "help": "Shows that you are playing on Discord.",
+      "group": "Dusklight",
+      "choices": [
+       {
+        "label": "On",
+        "set": {
+         "game.enableDiscordPresence": "true"
+        }
+       },
+       {
+        "label": "Off",
+        "set": {
+         "game.enableDiscordPresence": "false"
+        }
+       }
+      ],
+      "defaults": {
+       "game.enableDiscordPresence": "true"
+      },
+      "advanced": true
+     },
+     {
+      "id": "shader_overlay",
+      "label": "Shader compiling notice",
+      "help": "Shows a small notice while shaders are being built.",
+      "group": "Dusklight",
+      "choices": [
+       {
+        "label": "On",
+        "set": {
+         "backend.showPipelineCompilation": "true"
+        }
+       },
+       {
+        "label": "Off",
+        "set": {
+         "backend.showPipelineCompilation": "false"
+        }
+       }
+      ],
+      "defaults": {
+       "backend.showPipelineCompilation": "true"
+      },
+      "advanced": true
+     }
+    ]
+   },
+   "launcher_from": "store",
+   "copy_ids": [
+    "GZ2E01",
+    "GZ2P01",
+    "GZ2J01",
+    "RZDE01",
+    "RZDP01",
+    "RZDJ01"
+   ],
+   "support": {
+    "sdk": "none",
+    "easy_setup": "launcher",
+    "settings": "launcher",
+    "verified": "launcher"
+   },
+   "title": "the-legend-of-zelda-twilight-princess"
+  },
+  {
+   "id": "dimensionsrecomp",
+   "name": "Dimensions Recomp",
+   "game": "LEGO Dimensions",
+   "origin": "x360",
+   "order": 121,
+   "repo": "NeverCookFirst/DimensionsRecomp",
+   "version": "0.1.38",
+   "released": "2026-10-19",
+   "size": "307 MB",
+   "released_at": "2026-10-19T10:25:58Z",
+   "downloads": 22497,
+   "stars": 269,
+   "blurb": "Proof that a toys-to-life game can be recompiled. A native PC build of LEGO Dimensions, made by statically recompiling the Xbox 360 release: unlocked FPS, mod's",
+   "adds": "",
+   "description": "",
+   "needs": "Your own copy of Dimensions",
+   "credits": "",
+   "author": "NeverCookFirst",
+   "icon": "https://recompstore.com/media/pc-dimensionsrecomp-icon-1b477ba8.png",
+   "cover": "https://recompstore.com/media/pc-dimensionsrecomp-cover-bcc6bb3e.jpg",
+   "hero": "https://recompstore.com/media/pc-dimensionsrecomp-hero_web-de71a33d.jpg",
+   "logo": "https://recompstore.com/media/pc-dimensionsrecomp-logo-7fa4d76b.png",
+   "systems": [
+    "windows"
+   ],
+   "assets": {
+    "windows": "DimensionsRecompiled-Setup.exe"
+   },
+   "tags": [
+    "60 FPS",
+    "Mods",
+    "Keyboard & Mouse",
+    "Controller Support"
+   ],
+   "added": "2026-10-26T19:08:54Z",
+   "features": [
+    "60 fps unlock",
+    "Mod support",
+    "Rebindable keyboard and pad",
+    "Resolution scale and FSR",
+    "Official translations built in"
+   ],
+   "license": "MIT",
+   "genre": "adventure",
+   "media": [],
+   "issues": 27,
+   "releases": 30,
+   "first": "2026-09-10",
+   "developer_avatar": "https://recompstore.com/media/pc-dimensionsrecomp-icon-cf893e7a.png",
+   "players": 218,
+   "tag": "v0.1.38",
+   "files": {
+    "windows": {
+     "name": "DimensionsRecompiled-Setup.exe",
+     "sha256": "e9c23cd75ffce9b90e90bdc411d6b0084155cda398548baed36a0a2bf7f16d9c",
+     "scan": "yellow",
+     "reviewed": true
+    }
+   },
+   "about": {
+    "igdb": 11077,
+    "url": "https://www.igdb.com/games/lego-dimensions",
+    "name": "LEGO Dimensions",
+    "released": "2015-09-27",
+    "developer": "Traveller's Tales",
+    "publisher": "WB Games",
+    "genres": [
+     "Puzzle",
+     "Hack and slash/Beat 'em up",
+     "Adventure"
+    ],
+    "modes": [
+     "Single player",
+     "Multiplayer",
+     "Co-operative"
+    ],
+    "platforms": [
+     "PlayStation 3",
+     "PlayStation 4",
+     "Wii U",
+     "Xbox 360",
+     "Xbox One"
+    ],
+    "series": "LEGO",
+    "rating": 75,
+    "summary": "For the first time in any LEGO videogame, characters from iconic entertainment franchises join forces and battle in worlds outside of their own. In addition to the game, the LEGO Dimensions Starter Pa"
+   },
+   "archived": true,
+   "ai": {
+    "uses": [
+     "code"
+    ],
+    "by": "store"
+   },
+   "boot": {
+    "kind": "installer",
+    "installer": {
+     "then_start": "legodimensions.exe"
+    },
+    "files": {
+     "how": "self",
+     "accepts": "folder",
+     "contains": [
+      "Default.xex",
+      "GAME.DAT",
+      "GAME.HDR"
+     ],
+     "what": "Xbox 360 disc, extracted (not ISO), original release, plus Title Update 23"
+    },
+    "player_note": "Have your extracted Xbox 360 disc folder and Title Update 23 (tu00000003_00000000) ready; the installer refuses an ISO or other updates."
+   },
+   "support": {
+    "sdk": "none"
+   },
+   "title_id": "5752084B",
+   "achievements_folder": "{game}\\New folder\\content",
+   "title": "lego-dimensions"
+  },
+  {
+   "id": "brawl",
+   "name": "Super Smash Decomp",
+   "game": "Super Smash Bros. Brawl",
+   "origin": "wii",
+   "order": 227,
+   "repo": "doldecomp/brawl",
+   "version": "",
+   "released": "",
+   "size": "",
+   "released_at": "",
+   "downloads": 0,
+   "stars": 109,
+   "blurb": "A work-in-progress matching decompilation of Super Smash Bros. Brawl",
+   "adds": "",
+   "description": "( !BETA! )\nA work-in-progress decompilation of Super Smash Bros. Brawl ( Only for windows,Linux and Mac for now )\n\nThis repository does not contain any game assets or assembly whatsoever. An existing copy of the game is required.\n\nSupported versions:\n\nRSBE01_02: USA Rev 2\n\nDownload Instructions\nOn Windows, it's highly recommended to use native tooling. WSL or msys2 are not required.\nWhen running under WSL, objdiff is unable to get filesystem notifications for automatic rebuilds.\n\nInstall Python and add it to %PATH%.\nAlso available from the Windows Store.\nDownload ninja and add it to %PATH%.\nQuick install via pip: pip install ninja\n\nmacOS\nInstall ninja:\n\nbrew install ninja\nInstall wine-crossover:\n\nbrew install --cask --no-quarantine gcenx/wine/wine-crossover\nAfter OS upgrades, if macOS complains about Wine Crossover.app being unverified, you can unquarantine it using:\n\nsudo xattr -rd com.apple.quarantine '/Applications/Wine Crossover.app'\n\nLinux\nInstall ninja.\nFor non-x86(_64) platforms: Install wine from your package manager.\nFor x86(_64), wibo, a minimal 32-bit Windows binary wrapper, will be automatically downloaded and used.",
+   "needs": "SSBB Image disc/Rom",
+   "credits": "",
+   "author": "doldecomp",
+   "icon": "https://recompstore.com/media/pc-brawl-icon-dff56477.png",
+   "cover": "https://recompstore.com/media/pc-brawl-cover-c7494c05.jpg",
+   "hero": "https://recompstore.com/media/pc-brawl-hero_web-75b5a2de.jpg",
+   "logo": "https://recompstore.com/media/pc-brawl-logo-3a64f9e3.png",
+   "systems": [],
+   "assets": [],
+   "tags": [],
+   "added": "2026-10-28",
+   "features": [],
+   "license": "CC0-1.0",
+   "genre": "fighting",
+   "media": [],
+   "issues": 0,
+   "releases": 0,
+   "first": "",
+   "developer_avatar": "https://recompstore.com/media/pc-brawl-dev-icon-4d97e636.png",
+   "soon": true,
+   "about": {
+    "igdb": 1628,
+    "url": "https://www.igdb.com/games/super-smash-bros-brawl",
+    "name": "Super Smash Bros. Brawl",
+    "released": "2008-01-31",
+    "developer": "Sora",
+    "publisher": "Nintendo",
+    "genres": [
+     "Fighting",
+     "Platform"
+    ],
+    "modes": [
+     "Single player",
+     "Multiplayer",
+     "Co-operative",
+     "Split screen"
+    ],
+    "platforms": [
+     "Wii"
+    ],
+    "series": "Metroid",
+    "rating": 87,
+    "summary": "Super Smash Bros. Brawl is the third installment in the Super Smash Bros. series and the follow-up to Super Smash Bros. Melee. This edition introduces super attacks referred to as final smashes, as we"
+   },
+   "support": {
+    "sdk": "unknown"
+   },
+   "title": "super-smash-bros-brawl"
+  },
+  {
+   "id": "xerenge",
+   "name": "Xerenge",
+   "game": "Burnout Revenge",
+   "origin": "x360",
+   "order": 30,
+   "repo": "shipa-2/Xerenge",
+   "version": "0.4.19",
+   "released": "2026-11-23",
+   "size": "39 MB",
+   "released_at": "2026-11-23T17:48:22Z",
+   "downloads": 36466,
+   "stars": 380,
+   "blurb": "Burnout Revenge recompiled from the Xbox 360 version, with a new standalone renderer.",
+   "adds": "",
+   "description": "",
+   "needs": "Your own copy of Burnout Revenge (Xbox 360)",
+   "credits": "",
+   "author": "shipa-2",
+   "icon": "https://recompstore.com/media/pc-xerenge-icon-22beb3d2.png",
+   "cover": "https://recompstore.com/media/pc-xerenge-cover-44e7ac18.jpg",
+   "hero": "https://recompstore.com/media/pc-xerenge-hero_web-5cb5895a.jpg",
+   "logo": "https://recompstore.com/media/pc-xerenge-logo-c3caad1b.png",
+   "systems": [
+    "windows",
+    "linux",
+    "macos",
+    "android"
+   ],
+   "assets": {
+    "windows": "Burnout_Revenge_Installer-win-amd64.exe",
+    "linux": "Burnout_Revenge_Installer-x86_64.AppImage",
+    "macos": "Burnout_Revenge_Installer-macos-arm64.zip",
+    "android": "Burnout_Revenge-android-arm64.apk"
+   },
+   "tags": [],
+   "added": "2026-10-31T09:12:03Z",
+   "features": [],
+   "license": "GPL-3.0",
+   "genre": "racing",
+   "media": [],
+   "issues": 28,
+   "releases": 13,
+   "first": "2026-09-26",
+   "dev": "shipa-2",
+   "android_package": "com.xerenge.burnout",
+   "android_version_code": 1,
+   "android_version": "0.1",
+   "android_min_sdk": 29,
+   "android_abis": [
+    "arm64-v8a"
+   ],
+   "android_sig": "d4186e92285ae45037ac084bf587393e213baa744d9ef01aded80db76a892920",
+   "android_tag": "v0.4.19",
+   "android_size": "24 MB",
+   "developer_avatar": "https://recompstore.com/media/pc-xerenge-icon-4b1dc09a.png",
+   "players": 281,
+   "tag": "v0.4.19",
+   "files": {
+    "windows": {
+     "name": "Burnout_Revenge_Installer-win-amd64.exe",
+     "sha256": "f8f3fffb2b2fc8816d42ac68e71c6df9a9b234913ee29e1983833094d8792c0e",
+     "scan": "red"
+    }
+   },
+   "about": {
+    "igdb": 2626,
+    "url": "https://www.igdb.com/games/burnout-revenge",
+    "name": "Burnout Revenge",
+    "released": "2005-09-13",
+    "developer": "Criterion Games",
+    "publisher": "Electronic Arts",
+    "genres": [
+     "Racing"
+    ],
+    "modes": [
+     "Single player",
+     "Multiplayer"
+    ],
+    "platforms": [
+     "Xbox",
+     "Xbox 360",
+     "PlayStation 2"
+    ],
+    "rating": 84,
+    "summary": "In Burnout Revenge, players compete in a range of racing game types with different aims. These take place within rush-hour traffic, and include circuit racing, Road Rage (where players cause as many r"
+   },
+   "ai": {
+    "uses": [
+     "code"
+    ],
+    "by": "store"
+   },
+   "boot": {
+    "kind": "installer",
+    "player_note": "The installer asks for your Burnout Revenge files. Use folders whose path has only plain letters and numbers: no accents (like ç or ã) and no brackets, or it can’t find the game files."
+   },
+   "support": {
+    "sdk": "none"
+   },
+   "title_id": "454107DC",
+   "achievements_folder": "%DOCUMENTS%\\burnout",
+   "title": "burnout-revenge"
+  },
+  {
+   "id": "wwe13-recomp",
+   "name": "WWE '13 Recomp",
+   "game": "WWE '13",
+   "origin": "x360",
+   "order": 26,
+   "repo": "PromethenDev/wwe13-recomp",
+   "version": "1.7.0",
+   "released": "2026-11-23",
+   "size": "235 MB",
+   "released_at": "2026-11-23T08:11:00Z",
+   "downloads": 24617,
+   "stars": 136,
+   "blurb": "WWE '13 recompiled to run natively on PC.",
+   "adds": "",
+   "description": "",
+   "needs": "Your own copy of WWE '13 (Xbox 360)",
+   "credits": "",
+   "author": "PromethenDev",
+   "icon": "https://recompstore.com/media/pc-wwe13-recomp-icon-9fdf3ff9.png",
+   "cover": "https://recompstore.com/media/pc-wwe13-recomp-cover-02d0cd47.jpg",
+   "hero": "https://recompstore.com/media/pc-wwe13-recomp-hero_web-27d5c10e.jpg",
+   "logo": "https://recompstore.com/media/pc-wwe13-recomp-logo-4b42a05a.png",
+   "systems": [
+    "windows"
+   ],
+   "assets": {
+    "windows": "WWE13-Recomp-*.zip"
+   },
+   "tags": [
+    "60 FPS",
+    "Controller Support"
+   ],
+   "added": "2026-10-26",
+   "features": [
+    "60 fps everywhere option",
+    "Up to 1440p rendering",
+    "DLC and creations",
+    "Keyboard controls"
+   ],
+   "license": "",
+   "genre": "fighting",
+   "media": [],
+   "issues": 52,
+   "releases": 8,
+   "first": "2026-10-02",
+   "developer_avatar": "https://recompstore.com/media/pc-wwe13-recomp-icon-b8cc1f84.png",
+   "players": 158,
+   "tag": "v1.7.0",
+   "files": {
+    "windows": {
+     "name": "WWE13-Recomp-v1.7.0-x64.zip",
+     "sha256": "d05731db5c00213669b15314f8321812ee3d13c131faea0cd80b55222e4dc6d3",
+     "scan": "green"
+    }
+   },
+   "about": {
+    "igdb": 5295,
+    "url": "https://www.igdb.com/games/wwe-13",
+    "name": "WWE '13",
+    "released": "2012-10-30",
+    "developer": "Yuke's",
+    "publisher": "2K Sports, THQ, 2K",
+    "genres": [
+     "Fighting",
+     "Platform",
+     "Sport",
+     "Strategy"
+    ],
+    "modes": [
+     "Single player",
+     "Multiplayer",
+     "Split screen"
+    ],
+    "platforms": [
+     "PlayStation 3",
+     "Wii",
+     "Xbox 360"
+    ],
+    "series": "WWE",
+    "rating": 74,
+    "summary": "WWE ’13 transforms WWE gameplay through the introduction of WWE Live, completely changing the way players experience the videogame’s audio and presentation elements. Predator Technology returns to fur"
+   },
+   "ai": {
+    "uses": [
+     "code"
+    ],
+    "by": "store"
+   },
+   "boot": {
+    "kind": "portable",
+    "start": "WWE13 Launcher.exe",
+    "start_is": "launcher",
+    "files": {
+     "how": "folder",
+     "folder": "WWE 13",
+     "accepts": "folder or iso",
+     "extract": "xdvdfs",
+     "contains": [
+      "default.xex"
+     ],
+     "what": "Your WWE '13 Xbox 360 disc image (.iso) or its extracted files"
+    },
+    "player_note": "Add the title update in the game's own launcher.",
+    "settings": {
+     "note": "shortened"
+    }
+   },
+   "support": {
+    "sdk": "none",
+    "easy_setup": "launcher",
+    "settings": "launcher"
+   },
+   "title_id": "545108B4",
+   "achievements_folder": "{game}\\userdata",
+   "title": "wwe-13"
+  }
+ ]
+}

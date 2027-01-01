@@ -1,0 +1,153 @@
+/* Iris – basics: variables (--h), fonts, sizes (font sizes, radii), colors/themes, body and background (formerly in styles.css; mind the order of the files in index.html and overlay.html) */
+@property --h {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 200;
+}
+/* Fonts are local (src/fonts, see the license there): Iris needs no network and loads nothing from Google */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('../fonts/inter-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('../fonts/inter-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Michroma';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/michroma-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Michroma';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/michroma-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Uniform sizes: font sizes (scale) and corner radii. Titles from 52 px are tuned individually and are set directly in the code. */
+:root {
+  --fs-2xs: 12px;
+  --fs-xs: 15px;
+  --fs-s: 17px;
+  --fs-m: 19px;
+  --fs-l: 22px;
+  --fs-xl: 26px;
+  --fs-2xl: 30px;
+  --fs-3xl: 38px;
+  --fs-4xl: 48px;
+  --r-xs: 4px;
+  --r-s: 12px;
+  --r-m: 20px;
+  --r-l: 28px;
+  --r-xl: 36px;
+  --r-pill: 999px;
+}
+:root {
+  --bg1: #0c1729;
+  --bg2: #12335c;
+  --ink: #eaf2ff;
+  --ink2: #a9bbd6;
+  --accent: #0074e0;
+  --cyan: #6fd3f5;
+  --card: rgba(22, 38, 64, 0.9);
+  --hexfill: #16263f;
+  --hexstroke: #3f8fbf;
+  --fade: #0e1b31;
+  /* tints of surfaces and shadows (as color-mix with transparent): a theme sets its own, so none stays blue */
+  --shade: #0c1729;
+  --muted: #7f8ca5;
+  --l1: 34%;
+  --l2: 22%;
+  --toast: #eaf2ff;
+  --toastink: #0c1729;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  background: linear-gradient(160deg, var(--bg1), var(--bg2));
+  color: var(--ink);
+  font-family: Inter, system-ui, sans-serif;
+}
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+button:focus-visible {
+  outline: 4px solid var(--cyan);
+  outline-offset: 3px;
+}
+#stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: center;
+  overflow: hidden;
+  padding: 44px 96px 40px;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(160deg, var(--bg1), var(--bg2));
+  transition: --h 0.6s;
+}
+
+/* Logo (logo.js): five shades of the accent color from light to dark, dark joints, the ring in the light color */
+/* The logo takes the colors of the page, also where an area has its own --accent/--cyan (the startup animation "Reactor"):
+   it flies into the header at the end and must look the same there */
+:root {
+  --logo-accent: var(--accent);
+  --logo-cyan: var(--cyan);
+}
+/* overflow: nothing may cut the tips of the ring, which reaches almost to the edge of the viewBox */
+.ilogo {
+  overflow: visible;
+  --gedge: color-mix(in srgb, var(--logo-accent) 16%, #01050a);
+}
+.ilogo polygon[class^='gf'] {
+  stroke: var(--gedge);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.ilogo .gf0 {
+  fill: color-mix(in srgb, var(--logo-cyan) 45%, #fff);
+}
+.ilogo .gf1 {
+  fill: var(--logo-cyan);
+}
+.ilogo .gf2 {
+  fill: color-mix(in srgb, var(--logo-cyan) 62%, var(--logo-accent));
+}
+.ilogo .gf3 {
+  fill: var(--logo-accent);
+}
+.ilogo .gf4 {
+  fill: color-mix(in srgb, var(--logo-accent) 68%, #000);
+}
+.ilogo .gring {
+  fill: none;
+  stroke: var(--logo-cyan);
+  stroke-width: 3.6;
+  stroke-linecap: round;
+}

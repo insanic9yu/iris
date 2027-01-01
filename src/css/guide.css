@@ -1,0 +1,117 @@
+/* Iris – guide menu of a game (src/guide/). Classes: .gb-*. Three looks: .gb-blade (guide-menu.js, below),
+   .gb-deck (guide-deck.js) and .gb-orbit (guide-orbit.js), at the end of this file. */
+#gmenu.gb { display: block; backdrop-filter: none; }
+#gmenu.gb.gb-blade { background: linear-gradient(90deg, color-mix(in srgb, var(--shade) 86%, transparent), color-mix(in srgb, var(--shade) 40%, transparent) 45%, color-mix(in srgb, var(--shade) 12%, transparent)); }
+.gb-panel { position: absolute; left: 32px; top: 32px; bottom: 32px; width: 620px; display: flex; flex-direction: column; gap: 18px; padding: 32px; border-radius: var(--r-xl); background: linear-gradient(var(--card), var(--card)) var(--shade); box-shadow: 0 24px 60px rgba(0, 0, 0, .4); animation: gbIn .22s cubic-bezier(.2, .8, .3, 1) backwards; }
+@keyframes gbIn { from { opacity: 0; transform: translateX(-26px); } }
+/* blade: only over the game, the Iris window has its own clock there */
+.gb-clock { display: none; position: absolute; right: 48px; top: 40px; font: 400 30px Michroma, sans-serif; color: var(--ink); text-shadow: 0 2px 12px rgba(0, 0, 0, .6); }
+html.blade .gb-blade .gb-clock { display: block; }
+.gb-ic { width: 30px; height: 30px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.gb-head { display: flex; gap: 22px; align-items: center; min-height: 100px; }
+.gb-cover { width: 92px; height: 122px; flex: none; object-fit: cover; border-radius: 16px; }
+.gb-hd { min-width: 0; }
+.gb-k, .gb-name, .gb-group { text-transform: uppercase; font: 400 var(--fs-2xs) Michroma, sans-serif; letter-spacing: 5px; color: var(--ink2); }
+.gb-title { font: 600 var(--fs-3xl) Inter, sans-serif; margin: 8px 0 4px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.gb-sub { font-size: var(--fs-s); color: var(--ink2); }
+.gb-top { display: flex; gap: 12px; }
+.gb-btn, .gb-row { color: var(--ink); background: color-mix(in srgb, var(--muted) 14%, transparent); border-radius: 20px; font: 600 var(--fs-l) Inter, sans-serif; transition: box-shadow .15s, background .15s; }
+.gb-btn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 12px; height: 68px; }
+.gb-btn.danger, .gb-row.danger { color: #ff6a5c; }
+.gb-btn.foc, .gb-row.foc { box-shadow: 0 0 0 4px var(--cyan); background: color-mix(in srgb, var(--cyan) 20%, transparent); }
+.gb-btn.danger.foc, .gb-row.danger.foc { box-shadow: 0 0 0 4px #e8392b; background: rgba(232, 57, 43, .16); }
+/* the bar of the areas looks and moves like the top bar of Iris (own values: the overlay does not load glass.css) */
+.gb-nav { position: relative; flex: none; padding: 7px; border-radius: var(--r-pill); background: linear-gradient(180deg, rgba(255, 255, 255, .08), transparent 45%), color-mix(in srgb, var(--muted) 12%, transparent); box-shadow: inset 0 1px 1px color-mix(in srgb, var(--cyan) 34%, transparent), inset 0 -1px 2px color-mix(in srgb, var(--cyan) 8%, transparent), 0 10px 30px rgba(0, 0, 0, .25); }
+.gb-tabs { display: flex; justify-content: space-between; gap: 4px; }
+.gb-tab { position: relative; z-index: 1; padding: 15px 18px; border-radius: var(--r-pill); font: 600 var(--fs-s) Inter, sans-serif; letter-spacing: 1.6px; text-transform: uppercase; color: var(--ink); transition: color .25s; }
+.gb-tab.on { color: #fff; }
+.gb-pill { position: absolute; left: 0; top: 7px; bottom: 7px; width: 0; border-radius: var(--r-pill); pointer-events: none; background: linear-gradient(180deg, rgba(255, 255, 255, .38), rgba(255, 255, 255, 0) 55%), color-mix(in srgb, var(--accent) 82%, transparent); box-shadow: inset 0 1px 1px rgba(255, 255, 255, .55), inset 0 -2px 6px rgba(255, 255, 255, .12), 0 6px 18px color-mix(in srgb, var(--accent) 40%, transparent); transition: transform .55s cubic-bezier(.32, .72, 0, 1), width .55s cubic-bezier(.32, .72, 0, 1), filter .3s; }
+.gb-pill.swim { filter: brightness(1.12) saturate(1.2); }
+.gb-pill.still { transition: none; }
+/* the list takes the rest; the padding leaves room for the focus glow, which must not be clipped */
+.gb-list { flex: 1; min-height: 0; overflow: hidden; margin: -8px -10px; padding: 8px 10px; }
+.gb-list.more { mask-image: linear-gradient(#000 88%, transparent); }
+.gb-list.less { mask-image: linear-gradient(transparent, #000 34px); }
+.gb-list.less.more { mask-image: linear-gradient(transparent, #000 34px, #000 88%, transparent); }
+.gb-in { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 2px 0; transition: transform .2s ease-out; }
+.gb-name { margin: 0 2px; }
+.gb-group { margin: 8px 2px 0; }
+.gb-row { flex: none; display: flex; align-items: center; gap: 18px; width: 100%; min-height: 74px; padding: 10px 20px; text-align: left; }
+.gb-n { flex: 1; min-width: 0; display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: left; }
+.gb-n small { display: block; overflow: hidden; text-overflow: ellipsis; font-size: var(--fs-s); font-weight: 500; color: var(--ink2); }
+.gb-note { margin: 12px 4px; font-size: var(--fs-m); line-height: 1.5; color: var(--ink2); }
+.gb-av { width: 48px; height: 48px; flex: none; border-radius: 50%; background: color-mix(in srgb, var(--muted) 30%, transparent); }
+.gb-av img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.gb-av.talk { box-shadow: 0 0 0 3px var(--shade), 0 0 0 6px var(--cyan); }
+.gb-tag { flex: none; padding: 6px 14px; border-radius: var(--r-pill); font-size: var(--fs-xs); background: color-mix(in srgb, var(--cyan) 18%, transparent); color: var(--cyan); }
+.gb-bar { display: block; flex: none; width: 120px; height: 6px; border-radius: var(--r-pill); overflow: hidden; background: color-mix(in srgb, var(--muted) 30%, transparent); }
+.gb-bar.wide { width: 100%; margin-top: 8px; }
+.gb-bar i { display: block; height: 100%; background: var(--cyan); }
+.gb-mini:empty { display: none; }
+.gb-now { display: flex; align-items: center; gap: 18px; padding: 14px 20px 14px 14px; border-radius: 20px; background: color-mix(in srgb, var(--muted) 14%, transparent); color: var(--ink); font: 600 var(--fs-m) Inter, sans-serif; }
+.gb-art { display: grid; place-items: center; width: 62px; height: 62px; flex: none; overflow: hidden; border-radius: 12px; background: color-mix(in srgb, var(--cyan) 22%, transparent); }
+.gb-art img { width: 100%; height: 100%; object-fit: cover; }
+.gb-art i { font-style: normal; font-size: var(--fs-xl); }
+.gb-hints { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; min-height: 30px; font-size: var(--fs-s); font-weight: 600; color: var(--ink2); }
+.gb-hint { display: flex; align-items: center; gap: 9px; flex: none; }
+.gb-hint b { display: grid; place-items: center; min-width: 30px; height: 30px; padding: 0 6px; border-radius: var(--r-pill); font-size: var(--fs-2xs); color: #fff; background: color-mix(in srgb, var(--muted) 35%, transparent); }
+.gb-flash { color: var(--cyan); }
+
+/* ---------- Command deck ---------- */
+/* in the Iris window almost opaque, over the game it stays visible behind the panels */
+#gmenu.gb.gb-deck { background: color-mix(in srgb, var(--shade) 94%, transparent); }
+html.blade #gmenu.gb.gb-deck { background: color-mix(in srgb, var(--shade) 56%, transparent); }
+html.blade[data-guide="1"] body::before { background: color-mix(in srgb, var(--shade) 40%, transparent); }
+.gb-deck .gb-clock { display: block; left: 80px; right: auto; top: 54px; font-size: 52px; }
+.gb-bumps { position: absolute; right: 80px; top: 68px; display: flex; gap: 34px; font-size: var(--fs-s); font-weight: 600; color: var(--ink2); }
+.gb-card { position: absolute; display: flex; flex-direction: column; gap: 14px; padding: 30px 32px; border-radius: var(--r-xl); background: linear-gradient(var(--card), var(--card)) var(--shade); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--cyan) 14%, transparent), 0 24px 60px rgba(0, 0, 0, .4); animation: ovDeck .2s ease-out backwards; }
+.gb-card.on { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--cyan) 55%, transparent), 0 24px 60px rgba(0, 0, 0, .4); }
+@keyframes ovDeck { from { opacity: 0; transform: translateY(14px); } }
+.gb-p-play { left: 80px; top: 140px; width: 560px; height: 830px; }
+.gb-p-friends { left: 668px; top: 140px; width: 580px; height: 830px; }
+.gb-p-voice { left: 1276px; top: 140px; width: 564px; height: 460px; }
+.gb-p-music { left: 1276px; top: 628px; width: 564px; height: 342px; }
+.gb-ph, .gb-pm { display: flex; flex-direction: column; gap: 18px; }
+.gb-ph:empty, .gb-pm:empty { display: none; }
+.gb-card .gb-row { min-height: 68px; }
+.gb-hero { display: block; width: 100%; height: 300px; object-fit: cover; border-radius: 20px; background: linear-gradient(150deg, color-mix(in srgb, var(--cyan) 22%, transparent), color-mix(in srgb, var(--muted) 8%, transparent)); }
+.gb-p-play .gb-title { margin-top: 0; }
+.gb-p-play .gb-ph { flex: none; }
+/* full width, or two in a line (.half) */
+.gb-list.gb-split .gb-in { flex-direction: row; flex-wrap: wrap; }
+.gb-list.gb-split .gb-row { justify-content: center; gap: 12px; width: 100%; min-height: 72px; }
+.gb-list.gb-split .gb-row .gb-n { flex: none; }
+.gb-list.gb-split .gb-row.half { width: calc(50% - 5px); }
+.gb-p-music .gb-now { padding: 8px 16px 8px 8px; }
+.gb-p-music .gb-now .gb-hint { display: none; }
+/* little room: title and value of a row in one line */
+.gb-p-music .gb-row { min-height: 54px; padding: 6px 20px; font-size: var(--fs-m); }
+.gb-p-music .gb-row .gb-n { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; }
+.gb-p-music .gb-row small { min-width: 0; white-space: nowrap; }
+.gb-deck > .gb-hints { position: absolute; left: 80px; right: 80px; bottom: 44px; gap: 34px; }
+
+/* ---------- Orbit dock ---------- */
+#gmenu.gb.gb-orbit { background: color-mix(in srgb, var(--shade) 90%, transparent); }
+html.blade #gmenu.gb.gb-orbit, html.blade[data-guide="2"] body::before { background: linear-gradient(0deg, color-mix(in srgb, var(--shade) 78%, transparent), color-mix(in srgb, var(--shade) 20%, transparent) 55%, color-mix(in srgb, var(--shade) 8%, transparent)); }
+.gb-game, .gb-orbit .gb-clock { display: flex; align-items: center; gap: 20px; position: absolute; top: 36px; height: 86px; border-radius: var(--r-pill); background: linear-gradient(var(--card), var(--card)) var(--shade); box-shadow: 0 16px 40px rgba(0, 0, 0, .35); }
+.gb-game { left: 40px; max-width: 720px; padding: 0 34px 0 14px; font: 600 var(--fs-l) Inter, sans-serif; color: var(--ink); }
+.gb-game img { width: 58px; height: 58px; flex: none; border-radius: 50%; object-fit: cover; }
+.gb-game > .gb-n:first-child { padding-left: 20px; }
+.gb-orbit .gb-clock { right: 40px; padding: 0 32px; text-shadow: none; }
+.gb-float { position: absolute; left: 560px; bottom: 296px; width: 800px; max-height: 640px; display: flex; flex-direction: column; gap: 16px; padding: 28px 30px; border-radius: var(--r-xl); background: linear-gradient(var(--card), var(--card)) var(--shade); box-shadow: 0 24px 60px rgba(0, 0, 0, .4); }
+.gb-float .gb-list { flex: 0 1 auto; }
+.gb-float.bare { left: 0; right: 0; width: max-content; margin: 0 auto; padding: 16px 30px; border-radius: var(--r-pill); }
+.gb-float.bare .gb-list { display: none; }
+.gb-dot { position: absolute; bottom: 254px; width: 24px; height: 24px; margin-left: -12px; border-radius: 6px; background: var(--cyan); transform: rotate(45deg); transition: left .18s ease-out; }
+.gb-dot.off { display: none; }
+.gb-dockwrap { position: absolute; left: 0; right: 0; bottom: 44px; display: flex; justify-content: center; }
+.gb-dock { position: relative; display: flex; gap: 34px; padding: 30px 56px 24px; border-radius: 110px; background: linear-gradient(var(--card), var(--card)) var(--shade); box-shadow: 0 24px 60px rgba(0, 0, 0, .45); animation: ovDeck .2s ease-out backwards; }
+.gb-orb { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 12px; width: 112px; font: 600 var(--fs-s) Inter, sans-serif; color: var(--ink2); white-space: nowrap; }
+.gb-ball { position: relative; display: grid; place-items: center; width: 78px; height: 78px; margin: 9px 0; border-radius: 50%; background: color-mix(in srgb, var(--muted) 16%, transparent); color: var(--ink); transition: transform .15s ease-out, box-shadow .15s, background .15s; }
+.gb-ball i { position: absolute; right: -4px; top: -4px; display: grid; place-items: center; min-width: 28px; height: 28px; padding: 0 6px; border-radius: var(--r-pill); font: 700 var(--fs-2xs) Inter, sans-serif; font-style: normal; background: var(--cyan); color: var(--shade); }
+.gb-orb.on { color: var(--ink); }
+.gb-orb.on .gb-ball { background: var(--cyan); color: var(--shade); transform: scale(1.22); }
+.gb-orb.on .gb-ball i { background: var(--ink); }
+.gb-orb.foc .gb-ball { box-shadow: 0 0 0 7px color-mix(in srgb, var(--cyan) 30%, transparent), 0 0 34px color-mix(in srgb, var(--cyan) 55%, transparent); }
+.gb-orb.danger .gb-ball { color: #ff6a5c; }
+.gb-orb.on.danger .gb-ball { background: #e8392b; color: #fff; }

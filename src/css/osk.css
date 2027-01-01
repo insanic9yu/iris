@@ -1,0 +1,23 @@
+/* On-screen keyboard (formerly in osk.js) */
+
+#osk{position:absolute;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:center;padding:0 0 34px;background:linear-gradient(transparent,color-mix(in srgb, var(--shade) 72%, transparent) 38%);pointer-events:auto}
+.osk-box{width:1540px;padding:22px 26px 18px;border-radius:34px;background:var(--card);backdrop-filter:blur(18px);box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.osk-pv{height:62px;margin-bottom:14px;padding:0 24px;display:flex;align-items:center;border-radius:var(--r-m);font:600 var(--fs-2xl) Inter,sans-serif;background:color-mix(in srgb, var(--muted) 18%, transparent);color:var(--ink);white-space:pre;overflow:hidden}
+.osk-pv .ph{color:var(--ink2);opacity:.7}
+.osk-pv .cr{display:inline-block;width:3px;height:36px;margin:0 1px;background:var(--cyan);animation:oskBlink 1s steps(1) infinite}
+@keyframes oskBlink{50%{opacity:0}}
+.osk-r{display:flex;gap:8px;margin-top:8px}
+.osk-k{flex:1 1 0;height:66px;border-radius:18px;font:600 var(--fs-xl) Inter,sans-serif;color:var(--ink);background:color-mix(in srgb, var(--muted) 16%, transparent);display:grid;place-items:center;user-select:none;cursor:pointer;transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .15s,background .15s}
+.osk-k.sp{background:color-mix(in srgb, var(--muted) 28%, transparent);font-size:var(--fs-xl)}
+.osk-k.ok{background:var(--accent);color:#fff}
+.osk-k.on{background:color-mix(in srgb, var(--cyan) 30%, transparent)}
+.osk-k.foc{box-shadow:0 0 0 4px var(--cyan);background:color-mix(in srgb, var(--cyan) 26%, transparent);transform:scale(1.07);position:relative;z-index:1}
+.osk-k.ok.foc{background:var(--accent)}
+.osk-h{margin-top:14px;text-align:center;font-size:var(--fs-l);color:var(--ink2)}
+.osk-h b{display:inline-grid;place-items:center;min-width:30px;height:30px;margin:0 6px 0 16px;padding:0 6px;border-radius:15px;background:var(--accent);color:#fff;font-size:var(--fs-s)}
+.osk-sug{display:none;gap:10px;margin:-4px 0 6px}
+.osk-sug.on{display:flex}
+.osk-s{flex:1 1 0;min-width:0;height:58px;padding:0 20px;border-radius:29px;display:flex;align-items:center;gap:10px;background:color-mix(in srgb, var(--cyan) 12%, transparent);color:var(--ink);font:600 var(--fs-l) Inter,sans-serif;cursor:pointer;transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .15s,background .15s}
+.osk-s span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto;min-width:0}
+.osk-s em{font-style:normal;font-weight:500;font-size:var(--fs-s);color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto;min-width:0}
+.osk-s.foc{box-shadow:0 0 0 4px var(--cyan);background:color-mix(in srgb, var(--cyan) 26%, transparent);transform:scale(1.04);position:relative;z-index:1}

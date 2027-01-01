@@ -1,0 +1,3 @@
+# Prettier only formats JavaScript (npm run format). In addition to .gitignore:
+package-lock.json
+helper/
