@@ -4,7 +4,8 @@ Where Iris is going. There are no dates here on purpose: Iris is a side project,
 
 ## Now
 
-- **First release with an installer** on the [Releases](https://github.com/insanic9yu/iris/releases) page, so nobody has to build Iris from source to try it.
+The first test version with an installer is out: [Iris 0.1.0](https://github.com/insanic9yu/iris/releases/tag/v0.1.0).
+
 - **Testing on other hardware**, **help wanted**: Windows handhelds (ROG Ally, Legion Go, MSI Claw), Windows 10, Windows in other languages than German, other graphics cards. Install it, use it, and report what breaks.
 
 ## Next

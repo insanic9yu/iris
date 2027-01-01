@@ -26,6 +26,10 @@ Everything about using Iris: controls, the areas, how games are found, started a
 
 ## 1. Getting started and requirements
 
+The easiest way is the installer from the [Releases](https://github.com/insanic9yu/iris/releases) page; how to install and update is in the [README](../README.md#install). It needs nothing else.
+
+To run Iris from the source code instead:
+
 ```
 cd <project folder>\Iris
 npm install      # only the first time or when package.json changes
