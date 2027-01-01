@@ -89,6 +89,12 @@
         ]
       }
     ],
+    "extraFiles": [
+      {
+        "from": "LICENSE",
+        "to": "LICENSE.txt"
+      }
+    ],
     "asarUnpack": [
       "modules/altstore/scraper-host.js",
       "modules/altstore/scrapers/**/*"

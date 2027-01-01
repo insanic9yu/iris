@@ -67,7 +67,17 @@ So I started Iris to solve my own problem. The longer I worked on it, the more f
 
 ## Getting started
 
-Iris runs on **Windows**. Pre-built installers will appear on the [Releases](https://github.com/insanic9yu/iris/releases) page. Until then, build it yourself:
+Iris runs on **Windows**.
+
+### Install
+
+1. Download the installer (`.exe`) from the [Releases](https://github.com/insanic9yu/iris/releases) page.
+2. Run it. The installer is **not signed yet**, so Windows SmartScreen may show "Windows protected your PC". If you downloaded the file from the page above and want to install it, choose **More info → Run anyway**.
+3. To check the download first, compare its SHA-256 with the one in the release notes (in PowerShell: `Get-FileHash <file>`).
+
+**Updates:** Iris does not update itself and does not tell you about new versions yet. Look at the [Releases](https://github.com/insanic9yu/iris/releases) page now and then, quit Iris, and run the new installer over the old version. Your library, settings and sign-ins are stored separately in `%APPDATA%\Iris` and stay.
+
+### Build it yourself
 
 1. Install [Node.js](https://nodejs.org) (LTS), [Git](https://git-scm.com) and [Rust](https://rustup.rs) with the Visual Studio Build Tools ("Desktop development with C++").
 2. Get the code and start Iris:
